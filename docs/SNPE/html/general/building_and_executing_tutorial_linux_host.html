@@ -1,0 +1,711 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>SNPE Building and Executing a Model Tutorial for Linux Host &mdash; Snapdragon Neural Processing Engine SDK</title>
+  
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/custom_css.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="SNPE Tutorial for Linux Target Device from Linux Host" href="building_and_executing_tutorial_linux_host_linux_target.html" />
+    <link rel="prev" title="SNPE Building and Executing Your Model Tutorial" href="building_and_executing_tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Qualcomm® Neural Processing SDK
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setup.html">Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="usergroup6.html">Tutorials and Examples</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="building_and_executing_tutorial.html">SNPE Building and Executing Your Model Tutorial</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">SNPE Building and Executing a Model Tutorial for Linux Host</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#part-1-tutorial-setup">Part 1: Tutorial Setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#part-2-download-your-model">Part 2: Download Your Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#part-3-preparing-input-data-no-action-required">Part 3: Preparing Input Data (No action required)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#part-4-build-the-dlc-file">Part 4: Build the <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#optional-part-5-quantization">(Optional) Part 5: Quantization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#part-6-transfer-files-to-the-target-device">Part 6: Transfer files to the target device</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="building_and_executing_tutorial_windows_host.html">SNPE Building and Executing Your Model for Windows Host</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_setup.html">Tutorials Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="snpe2_migration_guidelines.html">SNPE1 to SNPE2 Migration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usergroup7.html">Running Nets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usergroup8.html">Code Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usergroup9.html">Application Tips</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup1.html">Network Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup5.html">Input Data and Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup10.html">Benchmarking and Accuracy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup11.html">Debug Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="revision_history.html">Revision History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appx_ref.html">References</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Qualcomm® Neural Processing SDK</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="usergroup6.html">Tutorials and Examples</a> &raquo;</li>
+        
+          <li><a href="building_and_executing_tutorial.html">SNPE Building and Executing Your Model Tutorial</a> &raquo;</li>
+        
+      <li>SNPE Building and Executing a Model Tutorial for Linux Host</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="snpe-building-and-executing-a-model-tutorial-for-linux-host">
+<h1>SNPE Building and Executing a Model Tutorial for Linux Host<a class="headerlink" href="#snpe-building-and-executing-a-model-tutorial-for-linux-host" title="Permalink to this heading">¶</a></h1>
+<p>This guide will teach you how to build and execute an AI model using the Qualcomm Neural Processing SDK (aka SNPE).</p>
+<ol class="arabic simple">
+<li><p>Install and set up SNPE</p></li>
+<li><p>Download your model</p></li>
+<li><p>Download and prepare your input data</p></li>
+<li><p>Build your model into a <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> file</p></li>
+<li><p>(Optional) Quantize your model</p></li>
+<li><p>Transfer your model and SNPE files to your target device</p></li>
+<li><p>Execute your model with <code class="docutils literal notranslate"><span class="pre">snpe-net-run</span></code></p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throughout this tutorial, we define many environment variables, so it is very helpful to keep the same terminal from the Setup steps all the way to the end.</p>
+</div>
+<div class="section" id="part-1-tutorial-setup">
+<h2>Part 1: Tutorial Setup<a class="headerlink" href="#part-1-tutorial-setup" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Follow the instructions in the <a class="reference external" href="setup_linux.html">Setup</a> to install SNPE.</p>
+<ol class="loweralpha simple">
+<li><p>Make sure to install the optional Tensorflow dependency as this tutorial will use a Tensorflow model. If you are using another model, ensure you install the proper framework libraries in <strong>Part 3</strong> of the Setup.</p></li>
+</ol>
+</li>
+</ol>
+<div class="section" id="optional-getting-a-new-terminal-if-yours-closed">
+<h3>(OPTIONAL) Getting a new terminal if yours closed<a class="headerlink" href="#optional-getting-a-new-terminal-if-yours-closed" title="Permalink to this heading">¶</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>You only have to do this if you need to create a new terminal instance because your running one closed.</strong></p>
+</div>
+<ol class="arabic">
+<li><p>Open a new terminal (<code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Alt</span> <span class="pre">+</span> <span class="pre">T</span></code> on Ubuntu).</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$SNPE_ROOT</span></code> to verify that <code class="docutils literal notranslate"><span class="pre">SNPE_ROOT</span></code> is set to the folder just inside the <code class="docutils literal notranslate"><span class="pre">qairt</span></code> folder (Ex. <code class="docutils literal notranslate"><span class="pre">.../qairt/2.22.6.240515</span></code>).</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">SNPE_ROOT</span></code> is not set:</p>
+<ol class="loweralpha">
+<li><p>Navigate to <code class="docutils literal notranslate"><span class="pre">qairt/&lt;SNPE_ROOT_LOCATION&gt;/bin</span></code>.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">envsetup.sh</span></code> to set the environment variable.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These changes will only apply to the current terminal session.</p>
+</div>
+</li>
+<li><p>Check again by running <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$SNPE_ROOT</span></code>.</p></li>
+</ol>
+</li>
+<li><p>Ensure you are in the proper virtual environment for Python.</p>
+<ol class="loweralpha simple">
+<li><p>If you are not in a <code class="docutils literal notranslate"><span class="pre">venv</span></code>, see Step 2 of Setup to install / activate your environment.</p></li>
+</ol>
+</li>
+</ol>
+</div>
+</div>
+<div class="section" id="part-2-download-your-model">
+<h2>Part 2: Download Your Model<a class="headerlink" href="#part-2-download-your-model" title="Permalink to this heading">¶</a></h2>
+<p>The framework used to generate your model impacts several parts of the process. Each model has specific dependencies in the Setup which must be installed, has a different way of formatting the model data, and has unique optimizations. Throughout these steps we will be using an example Tensorflow model called <code class="docutils literal notranslate"><span class="pre">Inception_V3</span></code> which classifies images. If you want to use another model, just replace any instances where <code class="docutils literal notranslate"><span class="pre">Inception_V3</span></code> is used, and pay attention to callouts indicating what to do (ex. using other flags or model-specific tools instead of Tensorflow-specific tools).</p>
+<ol class="arabic">
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">show</span> <span class="pre">tensorflow</span></code> to verify that <code class="docutils literal notranslate"><span class="pre">tensorflow</span></code> is installed properly.</p>
+<ol class="loweralpha simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">tensorflow</span></code> is not found, follow the steps in Part 3: Install Model Frameworks of the <a class="reference external" href="setup_linux.html">Setup</a> to install Tensorflow.</p></li>
+</ol>
+</li>
+<li><p>Run these 3 commands to set the <code class="docutils literal notranslate"><span class="pre">TENSORFLOW_HOME</span></code> environment variable.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">tensorflowLocation</span><span class="o">=</span><span class="k">$(</span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>show<span class="w"> </span>tensorflow<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;^Location: &#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $2}&#39;</span><span class="k">)</span><span class="p">;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">TENSORFLOW_HOME</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">tensorflowLocation</span><span class="si">}</span><span class="s2">/tensorflow&quot;</span><span class="p">;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export TENSORFLOW_HOME=</span><span class="si">${</span><span class="nv">TENSORFLOW_HOME</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">TENSORFLOW_HOME</span></code> is needed in this tutorial because the example data generation script (<code class="docutils literal notranslate"><span class="pre">setup_inceptionv3.py</span></code>) uses TensorFlow utilities like <code class="docutils literal notranslate"><span class="pre">optimize_for_inference.py</span></code>, which are present in the TensorFlow installation directory.</p>
+</div>
+</li>
+<li><p>Verify that the <code class="docutils literal notranslate"><span class="pre">TENSORFLOW_HOME</span></code> variable is set correctly by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">$TENSORFLOW_HOME</span>
+</pre></div>
+</div>
+</li>
+<li><p>Navigate to the folder we will use to store our example data by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span>/examples/Models/InceptionV3/data
+</pre></div>
+</div>
+</li>
+<li><p>Use the pre-packaged example script to download the model and prepare some example input data:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span>/examples/Models/InceptionV3/scripts/setup_inceptionv3_snpe.py<span class="w"> </span>-a<span class="w"> </span>.<span class="w"> </span>-d
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>This script will:</p>
+<ul>
+<li><p>Download the InceptionV3 Model: <code class="docutils literal notranslate"><span class="pre">${SNPE_ROOT}/examples/Models/InceptionV3/data/inception_v3_2016_08_28_frozen.pb.tar.gz</span></code>.</p></li>
+<li><p>Download sample image data of various objects and their expected outputs: <code class="docutils literal notranslate"><span class="pre">${SNPE_ROOT}/examples/Models/InceptionV3/data</span></code>.</p></li>
+<li><p>Normalize the image data into the proper format for the model to process at: <code class="docutils literal notranslate"><span class="pre">${SNPE_ROOT}/examples/Models/InceptionV3/data/cropped</span></code>.</p></li>
+</ul>
+</li>
+<li><p>For your use case, you can download your model and input data using any methods you wish. Remember though, based on your model type, you will need to install the proper framework files in the <a class="reference external" href="setup_linux.html">Setup</a>.</p></li>
+</ul>
+</li>
+<li><p>Verify that the zipped model was downloaded by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>inception_v3*
+</pre></div>
+</div>
+<p>You should see the zipped model file <code class="docutils literal notranslate"><span class="pre">inception_v3_2016_08_28_frozen.pb.tar.gz</span></code>.</p>
+</li>
+<li><p>Unzip the model:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-xzf<span class="w"> </span>inception_v3_2016_08_28_frozen.pb.tar.gz
+</pre></div>
+</div>
+</li>
+<li><p>Verify the model is unzipped by running</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>*.pb
+</pre></div>
+</div>
+<p>You should see <code class="docutils literal notranslate"><span class="pre">inception_v3_2016_08_28_frozen.pb</span></code>.</p>
+</li>
+</ol>
+</div>
+<div class="section" id="part-3-preparing-input-data-no-action-required">
+<h2>Part 3: Preparing Input Data (No action required)<a class="headerlink" href="#part-3-preparing-input-data-no-action-required" title="Permalink to this heading">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The example <code class="docutils literal notranslate"><span class="pre">setup_inceptionv3_snpe.py</span></code> script you just called handles downloading and preparing your input data for the Inception V3 model, <strong>so you do not need to do anything in this section to use that model.</strong></p>
+<p>That being said, if you are using your own model or just want to understand how the preparation is happening behind the scenes, read these steps.</p>
+</div>
+<p>There are several sub-scripts located in <code class="docutils literal notranslate"><span class="pre">${SNPE_ROOT}\examples\Models\InceptionV3\scripts</span></code> which help prepare input data for our model:</p>
+<ol class="arabic">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">setup_inceptionv3_snpe.py</span></code> script downloads <code class="docutils literal notranslate"><span class="pre">.jpg</span></code> files as input data (since Inception V3 is an image classification model).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">setup_inceptionv3_snpe.py</span></code> then calls <code class="docutils literal notranslate"><span class="pre">create_inceptionv3_raws.py</span></code> to convert the compressed <code class="docutils literal notranslate"><span class="pre">.jpg</span></code> images into cropped binary <code class="docutils literal notranslate"><span class="pre">.raw</span></code> files with the proper shape for the model: <code class="docutils literal notranslate"><span class="pre">(1,299,299)</span></code>.</p></li>
+<li><p>These <code class="docutils literal notranslate"><span class="pre">.raw</span></code> files are then saved to a folder called <code class="docutils literal notranslate"><span class="pre">cropped</span></code>.</p>
+<ul class="simple">
+<li><p>This folder contains formatted files which can be used by your AI model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cropped</span></code> also contains <code class="docutils literal notranslate"><span class="pre">raw_list.txt</span></code> which indicates file paths to sample data which should be used to help quantize your model. (This is used by <code class="docutils literal notranslate"><span class="pre">--input_list</span></code> in a future optional step).</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can see the <code class="docutils literal notranslate"><span class="pre">.jpg</span></code> files and the <code class="docutils literal notranslate"><span class="pre">cropped</span></code> folder by running <code class="docutils literal notranslate"><span class="pre">ls</span></code>.</p>
+</div>
+</li>
+</ol>
+<p>For a real world scenario, you would need to follow these steps to download and prepare your input data:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>Download the input data. (Similar to how <code class="docutils literal notranslate"><span class="pre">setup_inceptionv3_snpe.py</span></code> does with the <code class="docutils literal notranslate"><span class="pre">-d</span></code> flag).</p></li>
+<li><p>Write custom code to normalize the data into a format your model can interpret. (Similar to how <code class="docutils literal notranslate"><span class="pre">create_inceptionv3_raws.py</span></code> generates the <code class="docutils literal notranslate"><span class="pre">cropped</span></code> folder).</p>
+<ul class="simple">
+<li><p>This may also be where you would choose to generate the equivalent of <code class="docutils literal notranslate"><span class="pre">cropped\raw_list.txt</span></code> to provide paths to calibration data for quantization (which is required for DSP, HTP, and AIP processors).</p></li>
+</ul>
+</li>
+<li><p>Run the normalization code on your input data. (Similar to us calling <code class="docutils literal notranslate"><span class="pre">setup_inceptionv3_snpe.py</span></code>).</p></li>
+<li><p>Note the folder with the prepared input data for later.</p>
+<ul class="simple">
+<li><p><strong>We will need to transfer the input data to the target device in Part 5.</strong></p></li>
+</ul>
+</li>
+</ol>
+</div></blockquote>
+</div>
+<div class="section" id="part-4-build-the-dlc-file">
+<h2>Part 4: Build the <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> File<a class="headerlink" href="#part-4-build-the-dlc-file" title="Permalink to this heading">¶</a></h2>
+<p>In order to use the model on a target device, we must convert it into a <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> file which can be interpreted by SNPE backends. This is done using the <code class="docutils literal notranslate"><span class="pre">qairt-converter</span></code>.</p>
+<ol class="arabic">
+<li><p>Run the following to see which architecture, OS, and gcc version you have:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uname<span class="w"> </span>-m
+cat<span class="w"> </span>/etc/os-release
+gcc<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>You should see an output like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>x86_64
+<span class="nv">PRETTY_NAME</span><span class="o">=</span><span class="s2">&quot;Ubuntu 22.04.4 LTS&quot;</span>
+<span class="nv">NAME</span><span class="o">=</span><span class="s2">&quot;Ubuntu&quot;</span>
+<span class="nv">VERSION_ID</span><span class="o">=</span><span class="s2">&quot;22.04&quot;</span>
+<span class="nv">VERSION</span><span class="o">=</span><span class="s2">&quot;22.04.4 LTS (Jammy Jellyfish)&quot;</span>
+<span class="nv">VERSION_CODENAME</span><span class="o">=</span>jammy
+<span class="nv">ID</span><span class="o">=</span>ubuntu
+<span class="nv">ID_LIKE</span><span class="o">=</span>debian
+<span class="nv">HOME_URL</span><span class="o">=</span><span class="s2">&quot;https://www.ubuntu.com/&quot;</span>
+<span class="nv">SUPPORT_URL</span><span class="o">=</span><span class="s2">&quot;https://help.ubuntu.com/&quot;</span>
+<span class="nv">BUG_REPORT_URL</span><span class="o">=</span><span class="s2">&quot;https://bugs.launchpad.net/ubuntu/&quot;</span>
+<span class="nv">PRIVACY_POLICY_URL</span><span class="o">=</span><span class="s2">&quot;https://www.ubuntu.com/legal/terms-and-policies/privacy-policy&quot;</span>
+<span class="nv">UBUNTU_CODENAME</span><span class="o">=</span>jammy
+gcc<span class="w"> </span><span class="o">(</span>Ubuntu<span class="w"> </span><span class="m">11</span>.4.0-1ubuntu1~22.04<span class="o">)</span><span class="w"> </span><span class="m">11</span>.4.0
+</pre></div>
+</div>
+</li>
+<li><p>Based on your host machine’s architecture, OS, and gcc version, choose the proper folder:</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Operating System</strong></p></th>
+<th class="head"><p><strong>Architecture</strong></p></th>
+<th class="head"><p><strong>GCC Version</strong></p></th>
+<th class="head"><p><strong>Folder Name</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Linux (64-bit)</p></td>
+<td><p>x86_64</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>x86_64-linux-clang</p></td>
+</tr>
+<tr class="row-odd"><td><p>Android (64-bit devices)</p></td>
+<td><p>arm64</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>aarch64-android</p></td>
+</tr>
+<tr class="row-even"><td><p>QNX (Qualcomm)</p></td>
+<td><p>arm64</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>aarch64-qnx¹</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenEmbedded Linux</p></td>
+<td><p>arm64</p></td>
+<td><p>11.2</p></td>
+<td><p>aarch64-oe-linux-gcc11.2</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenEmbedded Linux</p></td>
+<td><p>arm64</p></td>
+<td><p>9.3</p></td>
+<td><p>aarch64-oe-linux-gcc9.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenEmbedded Linux</p></td>
+<td><p>arm64</p></td>
+<td><p>8.2</p></td>
+<td><p>aarch64-oe-linux-gcc8.2</p></td>
+</tr>
+<tr class="row-even"><td><p>Ubuntu Linux</p></td>
+<td><p>arm64</p></td>
+<td><p>9.4</p></td>
+<td><p>aarch64-ubuntu-gcc9.4</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p>Run the following command with the corresponding folder from above to set your <code class="docutils literal notranslate"><span class="pre">HOST_MACHINE_ARCH</span></code>, for example:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">HOST_MACHINE_ARCH</span><span class="o">=</span><span class="s2">&quot;x86_64-linux-clang&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set a CLI variable for the <a class="reference external" href="tools.html#qairt-converter">qairt-converter</a> tool. This unified tool supports all model frameworks via different flags.</p>
+<ol class="loweralpha">
+<li><p>See the <a class="reference external" href="tools.html#qairt-converter">reference docs</a> for more details about how to configure <code class="docutils literal notranslate"><span class="pre">qairt-converter</span></code> for other model frameworks. For this tutorial we will show how to use it for Tensorflow.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">SNPE_CONVERTER_TOOL</span><span class="o">=</span><span class="s2">&quot;qairt-converter&quot;</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</li>
+<li><p><strong>(Optional)</strong> Inspect your model file to learn information you can pass into flags later on.</p>
+<ul>
+<li><p>For this tutorial, we have already pre-filled the values for the flags we recommend.</p></li>
+<li><p>You can use the following python script as an example of how to inspect your model file. Each model framework will likely have similar functions for interpreting their files.</p></li>
+<li><p>You can run the example inspection code below by following these steps:</p>
+<ol class="arabic simple">
+<li><p>Create a new file named <code class="docutils literal notranslate"><span class="pre">tensorflow-info.py</span></code> in the same folder as <code class="docutils literal notranslate"><span class="pre">inception_v3_2016_08_28_frozen.pb</span></code> (located by default at <code class="docutils literal notranslate"><span class="pre">${SNPE_ROOT}\examples\Models\InceptionV3\data</span></code>).</p></li>
+<li><p>Copy the code into a file named <code class="docutils literal notranslate"><span class="pre">tensorflow-info.py</span></code>.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">tensorflow-info.py</span></code>.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
+
+<span class="n">model_filename</span> <span class="o">=</span> <span class="s1">&#39;inception_v3_2016_08_28_frozen.pb&#39;</span>
+
+<span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">gfile</span><span class="o">.</span><span class="n">GFile</span><span class="p">(</span><span class="n">model_filename</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">graph_def</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">GraphDef</span><span class="p">()</span>
+    <span class="n">graph_def</span><span class="o">.</span><span class="n">ParseFromString</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+
+<span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span><span class="o">.</span><span class="n">as_default</span><span class="p">()</span> <span class="k">as</span> <span class="n">graph</span><span class="p">:</span>
+    <span class="n">tf</span><span class="o">.</span><span class="n">import_graph_def</span><span class="p">(</span><span class="n">graph_def</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+
+    <span class="c1"># Print all placeholder/input nodes:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Input nodes (Placeholders):&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">get_operations</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">op</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">&quot;Placeholder&quot;</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">op</span><span class="o">.</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+    <span class="c1"># Optionally print output nodes (typical types are Softmax, Reshape, etc.)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Possible output nodes:&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">get_operations</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">op</span><span class="o">.</span><span class="n">type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;Softmax&quot;</span><span class="p">,</span> <span class="s2">&quot;Reshape&quot;</span><span class="p">,</span> <span class="s2">&quot;Identity&quot;</span><span class="p">]:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">op</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">op</span><span class="o">.</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Run the following command to build the <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> file:</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The flags required to interpret a model vary slightly based on the input file type, but the data passed in should be similar.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>qairt-converter<span class="w"> </span><span class="se">\</span>
+--input_network<span class="w"> </span>inception_v3_2016_08_28_frozen.pb<span class="w"> </span><span class="se">\</span>
+--desired_input_shape<span class="w"> </span><span class="s1">&#39;input&#39;</span><span class="w"> </span><span class="m">1</span>,299,299,3<span class="w"> </span><span class="se">\</span>
+--out_tensor_node<span class="w"> </span><span class="s1">&#39;InceptionV3/Predictions/Reshape_1&#39;</span><span class="w"> </span><span class="se">\</span>
+--source_model_input_layout<span class="w"> </span><span class="s1">&#39;input&#39;</span><span class="w"> </span>NHWC<span class="w"> </span><span class="se">\</span>
+--output_path<span class="w"> </span>inception_v3_model.dlc
+</pre></div>
+</div>
+<p>Let’s break down what the flags are doing:</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 35%" />
+<col style="width: 15%" />
+<col style="width: 10%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Field Name</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+<th class="head"><p><strong>Type</strong></p></th>
+<th class="head"><p><strong>Required?</strong></p></th>
+<th class="head"><p><strong>Example</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--input_network</span></code></p></td>
+<td><p>Path to the source TensorFlow model file (<code class="docutils literal notranslate"><span class="pre">.pb</span></code>). This is the original model you want to convert into a <code class="docutils literal notranslate"><span class="pre">.dlc</span></code>.</p></td>
+<td><p>String</p></td>
+<td><p>✅ Yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inception_v3_2016_08_28_frozen.pb</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--desired_input_shape</span></code></p></td>
+<td><p>Specifies the input tensor name and its shape in the format <code class="docutils literal notranslate"><span class="pre">'name'</span> <span class="pre">N,H,W,C</span></code>. <code class="docutils literal notranslate"><span class="pre">N</span></code> is batch size, <code class="docutils literal notranslate"><span class="pre">H</span></code> is height, <code class="docutils literal notranslate"><span class="pre">W</span></code> is width, <code class="docutils literal notranslate"><span class="pre">C</span></code> is the number of channels. <strong>Required for TensorFlow and PyTorch models.</strong></p></td>
+<td><p>String, Shape</p></td>
+<td><p>✅ Yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'input'</span> <span class="pre">1,299,299,3</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--out_tensor_node</span></code></p></td>
+<td><p>The name of the output tensor node from the model. Determines which tensor is used as the model’s final output. <strong>Required for TensorFlow models.</strong></p></td>
+<td><p>String</p></td>
+<td><p>✅ Yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'InceptionV3/Predictions/Reshape_1'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--source_model_input_layout</span></code></p></td>
+<td><p>Describes the layout format of the input tensor data. For TensorFlow models, it’s typically <code class="docutils literal notranslate"><span class="pre">NHWC</span></code> (batch, height, width, channels).</p></td>
+<td><p>String</p></td>
+<td><p>❌ No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'input'</span> <span class="pre">NHWC</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--output_path</span></code></p></td>
+<td><p>The destination path and filename for the generated <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> file. If omitted, the tool will generate a default based on the input file.</p></td>
+<td><p>String</p></td>
+<td><p>❌ No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inception_v3_model.dlc</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p>Verify that the <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> file generated properly by running</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>*.dlc
+</pre></div>
+</div>
+<p>You should see a file named <code class="docutils literal notranslate"><span class="pre">inception_v3_model.dlc</span></code>.</p>
+</li>
+</ol>
+</div>
+<div class="section" id="optional-part-5-quantization">
+<h2>(Optional) Part 5: Quantization<a class="headerlink" href="#optional-part-5-quantization" title="Permalink to this heading">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Quantization is <strong>required</strong> for DSP, HTP and AIP targets.</p>
+</div>
+<p>Quantization is an optional step that allows you to reduce the size of your model from full precision (32 bits) to a smaller bit size (8 bits by default).</p>
+<p>In order to quantize your model, you will need several things:</p>
+<ul class="simple">
+<li><p>Training data to help calibrate the quantized model. This shows the quantizer how the model uses the data, and which weights are more important to the output than others.</p></li>
+<li><p>A file containing a list of file paths to the calibration data. In our case, we named that file <code class="docutils literal notranslate"><span class="pre">raw_list.txt</span></code>.</p></li>
+</ul>
+<p>For this tutorial, we have already generated both of these in the <code class="docutils literal notranslate"><span class="pre">${SNPE_ROOT}\examples\Models\InceptionV3\data\cropped</span></code> folder via the <code class="docutils literal notranslate"><span class="pre">${SNPE_ROOT}\examples\Models\InceptionV3\scripts\setup_inceptionv3.py</span></code> script.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <strong>“Step 3: Preparing Input Data”</strong> of this tutorial for how to generate the <code class="docutils literal notranslate"><span class="pre">raw_list.txt</span></code> file and the input data that <code class="docutils literal notranslate"><span class="pre">raw_list.txt</span></code> points to.</p>
+</div>
+<ol class="arabic">
+<li><p>Go to the folder containing your model and input data by running this command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span><span class="se">\e</span>xamples<span class="se">\M</span>odels<span class="se">\I</span>nceptionV3<span class="se">\d</span>ata
+</pre></div>
+</div>
+</li>
+<li><p>Run the following command using <code class="docutils literal notranslate"><span class="pre">qairt-quantizer</span></code> to quantize your model:</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>For this tutorial, we have our quantized <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> overwrite our original <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> file to simplify the tutorial (as most of the remaining instructions are the same regardless of whether the model was quantized or not). In practice, it may be worth using a different name like <code class="docutils literal notranslate"><span class="pre">inception_v3_quantized.dlc</span></code> for the quantized model.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>qairt-quantizer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input_dlc<span class="w"> </span>inception_v3_model.dlc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input_list<span class="w"> </span><span class="nv">$SNPE_ROOT</span>/examples/Models/InceptionV3/data/cropped/raw_list.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output_dlc<span class="w"> </span>inception_v3_model.dlc
+</pre></div>
+</div>
+</li>
+</ol>
+<p>Here’s what the command flags above do:</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 41%" />
+<col style="width: 14%" />
+<col style="width: 9%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required?</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--input_dlc</span></code></p></td>
+<td><p>Path to the original <strong>unquantized</strong> <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> model that you want to quantize. This is the input model.</p></td>
+<td><p>String (file path)</p></td>
+<td><p>✅ Yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inception_v3_model.dlc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--input_list</span></code></p></td>
+<td><p>Path to a <strong>text file</strong> listing the raw input data files used for calibration during quantization. Each line in the file should point to one or more raw input binaries.</p></td>
+<td><p>String (file path)</p></td>
+<td><p>✅ Yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$SNPE_ROOT/examples/Models/InceptionV3/data/cropped/raw_list.txt</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--output_dlc</span></code></p></td>
+<td><p>Destination path and filename for the <strong>quantized</strong> <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> model. If omitted, a file named <code class="docutils literal notranslate"><span class="pre">&lt;original_name&gt;_quantized.dlc</span></code> will be automatically created.</p></td>
+<td><p>String (file path)</p></td>
+<td><p>❌ No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inception_v3_model_quantized.dlc</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>There are many flags which can determine how quantization is done for your model (ex. changing the output bit size). See the <a class="reference external" href="tools.html#qairt-quantizer">reference material</a> for more details on how you can quantize your model.</p>
+</div>
+<div class="section" id="part-6-transfer-files-to-the-target-device">
+<h2>Part 6: Transfer files to the target device<a class="headerlink" href="#part-6-transfer-files-to-the-target-device" title="Permalink to this heading">¶</a></h2>
+<p>Based on the operating system for your <strong>target device</strong>, choose one of the following guides to follow:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="building_and_executing_tutorial_linux_host_linux_target.html">Linux Target</a></p></li>
+<li><p><a class="reference external" href="building_and_executing_tutorial_linux_host_windows_target.html">Windows Target</a></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Keep your terminal! You will need the environment variables you have set up.</p>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="building_and_executing_tutorial_linux_host_linux_target.html" class="btn btn-neutral float-right" title="SNPE Tutorial for Linux Target Device from Linux Host" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="building_and_executing_tutorial.html" class="btn btn-neutral float-left" title="SNPE Building and Executing Your Model Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2023, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

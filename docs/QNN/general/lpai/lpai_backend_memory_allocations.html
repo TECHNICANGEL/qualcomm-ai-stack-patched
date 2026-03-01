@@ -1,0 +1,423 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>QNN LPAI Memory Allocations &mdash; Qualcomm® AI Engine Direct</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> Qualcomm® AI Engine Direct
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setup.html">Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../backend.html">Backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../op_packages.html">Op Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../converters.html">Converters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quantization.html">Quantization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../applyencodings.html">QAIRT Quantization Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operations.html">Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tflite_delegate.html">QNN TFLite Delegate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../revision_history.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Qualcomm® AI Engine Direct</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>QNN LPAI Memory Allocations</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="qnn-lpai-memory-allocations">
+<span id="id1"></span><h1>QNN LPAI Memory Allocations<a class="headerlink" href="#qnn-lpai-memory-allocations" title="Permalink to this heading">¶</a></h1>
+<p>There are three types of memory pools used by the LPAI runtime:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#scratch-memory">Scratch Memory</a></p></li>
+<li><p><a class="reference internal" href="#persistent-memory">Persistent Memory</a></p></li>
+<li><p><a class="reference internal" href="#get-memory-alignment-requirements">Get Memory Alignment Requirements</a></p></li>
+<li><p><a class="reference internal" href="#io-memory">IO Memory</a></p></li>
+</ul>
+<p>Each serves a distinct purpose in managing memory during network execution.</p>
+<div class="section" id="scratch-memory">
+<h2>Scratch Memory<a class="headerlink" href="#scratch-memory" title="Permalink to this heading">¶</a></h2>
+<p>Scratch memory is used to hold <strong>intermediate results</strong> during network execution that <strong>can be reused</strong> (i.e., overwritten). This memory is essential for optimizing performance and minimizing memory footprint during inference.</p>
+<p>Key characteristics:</p>
+<ul class="simple">
+<li><p>The user must allocate this memory pool by querying the <strong>QNN API</strong> for the scratch memory requirements specific to their model.</p></li>
+<li><p>The allocated memory is passed into the <strong>LPAI Backend</strong>.</p></li>
+<li><p>All tensors using scratch memory are <strong>memory-planned offline</strong>, ensuring proper <strong>alignment</strong> and efficient access.</p></li>
+</ul>
+<div class="section" id="querying-scratch-memory-requirements">
+<h3>Querying Scratch Memory Requirements<a class="headerlink" href="#querying-scratch-memory-requirements" title="Permalink to this heading">¶</a></h3>
+<p>The following code snippet demonstrates how to query the required scratch memory size using the QNN LPAI API:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// Create QNN LPAI custom property</span>
+<span class="linenos"> 2</span><span class="n">QnnLpaiGraph_CustomProperty_t</span><span class="w"> </span><span class="n">customGraphProp</span><span class="p">;</span>
+<span class="linenos"> 3</span><span class="n">customGraphProp</span><span class="p">.</span><span class="n">option</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">QNN_LPAI_GRAPH_GET_PROP_SCRATCH_MEM_SIZE</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="n">customGraphProp</span><span class="p">.</span><span class="n">property</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scratchSize</span><span class="p">;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="c1">// Create QNN property</span>
+<span class="linenos"> 7</span><span class="n">QnnGraph_Property_t</span><span class="w"> </span><span class="n">graphProp</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="n">graphProp</span><span class="p">.</span><span class="n">option</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">QNN_GRAPH_PROPERTY_OPTION_CUSTOM</span><span class="p">;</span>
+<span class="linenos"> 9</span><span class="n">graphProp</span><span class="p">.</span><span class="n">customProperty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">customGraphProp</span><span class="p">;</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="c1">// Prepare property pointer array</span>
+<span class="linenos">12</span><span class="n">QnnGraph_Property_t</span><span class="w"> </span><span class="o">*</span><span class="n">graphPropPtrs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span><span class="w">  </span><span class="c1">// graphPropPtrs[1] is nullptr</span>
+<span class="linenos">13</span><span class="n">graphPropPtrs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">graphProp</span><span class="p">;</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="c1">// Query the graph for scratch memory size</span>
+<span class="linenos">16</span><span class="n">QnnGraph_getProperty</span><span class="p">(</span><span class="n">graphHandle</span><span class="p">,</span><span class="w"> </span><span class="n">graphPropPtrs</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="allocating-and-configuring-scratch-memory">
+<h3>Allocating and Configuring Scratch Memory<a class="headerlink" href="#allocating-and-configuring-scratch-memory" title="Permalink to this heading">¶</a></h3>
+<p>Once the memory requirements are retrieved, it is the user’s responsibility to allocate the memory and pass the pointer back to the backend using the <cite>QnnGraph_setConfig()</cite> API:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// Create LPAI memory configuration</span>
+<span class="linenos"> 2</span><span class="n">QnnLpaiGraph_Mem_t</span><span class="w"> </span><span class="n">lpaiGraphMem</span><span class="p">;</span>
+<span class="linenos"> 3</span><span class="n">lpaiGraphMem</span><span class="p">.</span><span class="n">memType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memType</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="n">lpaiGraphMem</span><span class="p">.</span><span class="n">size</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">scratchSize</span><span class="p">;</span>
+<span class="linenos"> 5</span><span class="n">lpaiGraphMem</span><span class="p">.</span><span class="n">addr</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">scratchBuffer</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="c1">// Create QNN LPAI custom config</span>
+<span class="linenos"> 8</span><span class="n">QnnLpaiGraph_CustomConfig_t</span><span class="w"> </span><span class="n">customGraphCfg</span><span class="p">;</span>
+<span class="linenos"> 9</span><span class="n">customGraphCfg</span><span class="p">.</span><span class="n">option</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QNN_LPAI_GRAPH_SET_CFG_SCRATCH_MEM</span><span class="p">;</span>
+<span class="linenos">10</span><span class="n">customGraphCfg</span><span class="p">.</span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">lpaiGraphMem</span><span class="p">;</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="c1">// Create QNN config</span>
+<span class="linenos">13</span><span class="n">QnnGraph_Config_t</span><span class="w"> </span><span class="n">graphConfig</span><span class="p">;</span>
+<span class="linenos">14</span><span class="n">graphConfig</span><span class="p">.</span><span class="n">option</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">QNN_GRAPH_CONFIG_OPTION_CUSTOM</span><span class="p">;</span>
+<span class="linenos">15</span><span class="n">graphConfig</span><span class="p">.</span><span class="n">customConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">customGraphCfg</span><span class="p">;</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="c1">// Prepare config pointer array</span>
+<span class="linenos">18</span><span class="n">QnnGraph_Config_t</span><span class="w"> </span><span class="o">*</span><span class="n">graphCfgPtrs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span><span class="w">  </span><span class="c1">// graphCfgPtrs[1] is nullptr</span>
+<span class="linenos">19</span><span class="n">graphCfgPtrs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">graphConfig</span><span class="p">;</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="c1">// Set the configuration for the graph</span>
+<span class="linenos">22</span><span class="n">QnnGraph_setConfig</span><span class="p">(</span><span class="n">graphHandle</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QnnGraph_Config_t</span><span class="w"> </span><span class="o">**</span><span class="p">)</span><span class="n">graphCfgPtrs</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>Explanation</strong>:</p>
+<ul class="simple">
+<li><p><cite>QnnLpaiGraph_CustomProperty_t</cite> is used to specify the custom property type for LPAI.</p></li>
+<li><p><cite>QNN_LPAI_GRAPH_GET_PROP_SCRATCH_MEM_SIZE</cite> is the option used to request the scratch memory size.</p></li>
+<li><p>The <cite>graphPropPtrs</cite> array is passed to <cite>QnnGraph_getProperty()</cite> to retrieve the required memory size.</p></li>
+<li><p>The retrieved <cite>scratchSize</cite> is used to allocate memory, which is then passed</p></li>
+</ul>
+</div>
+</div>
+<div class="section" id="persistent-memory">
+<h2>Persistent Memory<a class="headerlink" href="#persistent-memory" title="Permalink to this heading">¶</a></h2>
+<p>Persistent memory holds <strong>intermediate results</strong> that <strong>cannot be reused</strong> during execution (i.e., they persist across operations). This type of memory is essential for maintaining state across time steps or layers in models such as RNNs.</p>
+<p>Key characteristics:</p>
+<ul class="simple">
+<li><p>A typical example is the <strong>RNN operator</strong>, where tensors store the <strong>previous state</strong>.</p></li>
+<li><p>Like scratch memory, the user must allocate this pool by querying the <strong>QNN API</strong> for persistent memory requirements.</p></li>
+<li><p>These tensors are also <strong>memory-planned offline</strong> with proper <strong>alignment</strong> to ensure efficient access.</p></li>
+</ul>
+<div class="section" id="querying-persistent-memory-requirements">
+<h3>Querying Persistent Memory Requirements<a class="headerlink" href="#querying-persistent-memory-requirements" title="Permalink to this heading">¶</a></h3>
+<p>The following code snippet demonstrates how to query the required persistent memory size using the QNN LPAI API:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// Create QNN LPAI custom property</span>
+<span class="linenos"> 2</span><span class="n">QnnLpaiGraph_CustomProperty_t</span><span class="w"> </span><span class="n">customGraphProp</span><span class="p">;</span>
+<span class="linenos"> 3</span><span class="n">customGraphProp</span><span class="p">.</span><span class="n">option</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">QNN_LPAI_GRAPH_GET_PROP_PERSISTENT_MEM_SIZE</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="n">customGraphProp</span><span class="p">.</span><span class="n">property</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">persistentSize</span><span class="p">;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="c1">// Create QNN property</span>
+<span class="linenos"> 7</span><span class="n">QnnGraph_Property_t</span><span class="w"> </span><span class="n">graphProp</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="n">graphProp</span><span class="p">.</span><span class="n">option</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">QNN_GRAPH_PROPERTY_OPTION_CUSTOM</span><span class="p">;</span>
+<span class="linenos"> 9</span><span class="n">graphProp</span><span class="p">.</span><span class="n">customProperty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">customGraphProp</span><span class="p">;</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="c1">// Prepare property pointer array</span>
+<span class="linenos">12</span><span class="n">QnnGraph_Property_t</span><span class="w"> </span><span class="o">*</span><span class="n">graphPropPtrs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span><span class="w">  </span><span class="c1">// graphPropPtrs[1] is nullptr</span>
+<span class="linenos">13</span><span class="n">graphPropPtrs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">graphProp</span><span class="p">;</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="c1">// Query the graph for persistent memory size</span>
+<span class="linenos">16</span><span class="n">QnnGraph_getProperty</span><span class="p">(</span><span class="n">graphHandle</span><span class="p">,</span><span class="w"> </span><span class="n">graphPropPtrs</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="allocating-and-configuring-persistent-memory">
+<h3>Allocating and Configuring Persistent Memory<a class="headerlink" href="#allocating-and-configuring-persistent-memory" title="Permalink to this heading">¶</a></h3>
+<p>Once the memory requirements are retrieved, it is the user’s responsibility to allocate the memory and pass the pointer back to the backend using the <cite>QnnGraph_setConfig()</cite> API:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// Create LPAI memory configuration</span>
+<span class="linenos"> 2</span><span class="n">QnnLpaiGraph_Mem_t</span><span class="w"> </span><span class="n">lpaiGraphMem</span><span class="p">;</span>
+<span class="linenos"> 3</span><span class="n">lpaiGraphMem</span><span class="p">.</span><span class="n">memType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memType</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="n">lpaiGraphMem</span><span class="p">.</span><span class="n">size</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">persistentSize</span><span class="p">;</span>
+<span class="linenos"> 5</span><span class="n">lpaiGraphMem</span><span class="p">.</span><span class="n">addr</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">persistentBuffer</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="c1">// Create QNN LPAI custom config</span>
+<span class="linenos"> 8</span><span class="n">QnnLpaiGraph_CustomConfig_t</span><span class="w"> </span><span class="n">customGraphCfg</span><span class="p">;</span>
+<span class="linenos"> 9</span><span class="n">customGraphCfg</span><span class="p">.</span><span class="n">option</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QNN_LPAI_GRAPH_SET_CFG_PERSISTENT_MEM</span><span class="p">;</span>
+<span class="linenos">10</span><span class="n">customGraphCfg</span><span class="p">.</span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">lpaiGraphMem</span><span class="p">;</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="c1">// Create QNN config</span>
+<span class="linenos">13</span><span class="n">QnnGraph_Config_t</span><span class="w"> </span><span class="n">graphConfig</span><span class="p">;</span>
+<span class="linenos">14</span><span class="n">graphConfig</span><span class="p">.</span><span class="n">option</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">QNN_GRAPH_CONFIG_OPTION_CUSTOM</span><span class="p">;</span>
+<span class="linenos">15</span><span class="n">graphConfig</span><span class="p">.</span><span class="n">customConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">customGraphCfg</span><span class="p">;</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="c1">// Prepare config pointer array</span>
+<span class="linenos">18</span><span class="n">QnnGraph_Config_t</span><span class="w"> </span><span class="o">*</span><span class="n">graphCfgPtrs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span><span class="w">  </span><span class="c1">// graphCfgPtrs[1] is nullptr</span>
+<span class="linenos">19</span><span class="n">graphCfgPtrs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">graphConfig</span><span class="p">;</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="c1">// Set the configuration for the graph</span>
+<span class="linenos">22</span><span class="n">QnnGraph_setConfig</span><span class="p">(</span><span class="n">graphHandle</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QnnGraph_Config_t</span><span class="w"> </span><span class="o">**</span><span class="p">)</span><span class="n">graphCfgPtrs</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>Explanation</strong>:</p>
+<ul class="simple">
+<li><p><cite>QnnLpaiGraph_CustomProperty_t</cite> is used to define a custom property specific to LPAI.</p></li>
+<li><p><cite>QNN_LPAI_GRAPH_GET_PROP_PERSISTENT_MEM_SIZE</cite> is the option used to request the persistent memory size.</p></li>
+<li><p>The <cite>QnnGraph_getProperty()</cite> function retrieves the required size, which is then used to allocate memory.</p></li>
+<li><p><cite>QnnGraph_setConfig()</cite> is used to pass the allocated memory back to the backend before finalizing the graph.</p></li>
+</ul>
+</div>
+</div>
+<div class="section" id="get-memory-alignment-requirements">
+<h2>Get Memory Alignment Requirements<a class="headerlink" href="#get-memory-alignment-requirements" title="Permalink to this heading">¶</a></h2>
+<p>Before passing memory buffers to the LPAI Backend, the <strong>starting address must be correctly aligned</strong>. This ensures compatibility with hardware requirements and optimal performance.</p>
+<p>To retrieve the alignment requirements for memory buffers, use the following QNN LPAI API call:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">QnnLpaiBackend_BufferAlignmentReq_t</span><span class="w"> </span><span class="n">bufferAlignmentReq</span><span class="p">;</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="c1">// Create QNN LPAI backend custom property</span>
+<span class="linenos"> 4</span><span class="n">QnnLpaiBackend_CustomProperty_t</span><span class="w"> </span><span class="n">customBackendProp</span><span class="p">;</span>
+<span class="linenos"> 5</span><span class="n">customBackendProp</span><span class="p">.</span><span class="n">option</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">QNN_LPAI_BACKEND_GET_PROP_ALIGNMENT_REQ</span><span class="p">;</span>
+<span class="linenos"> 6</span><span class="n">customBackendProp</span><span class="p">.</span><span class="n">property</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">bufferAlignmentReq</span><span class="p">;</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="c1">// Create QNN property</span>
+<span class="linenos"> 9</span><span class="n">QnnBackend_Property_t</span><span class="w"> </span><span class="n">backendProp</span><span class="p">;</span>
+<span class="linenos">10</span><span class="n">backendProp</span><span class="p">.</span><span class="n">option</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">QNN_BACKEND_PROPERTY_OPTION_CUSTOM</span><span class="p">;</span>
+<span class="linenos">11</span><span class="n">backendProp</span><span class="p">.</span><span class="n">customProperty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">customBackendProp</span><span class="p">;</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="c1">// Prepare property pointer array</span>
+<span class="linenos">14</span><span class="n">QnnBackend_Property_t</span><span class="w"> </span><span class="o">*</span><span class="n">backendPropPtrs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span><span class="w">  </span><span class="c1">// backendPropPtrs[1] is nullptr</span>
+<span class="linenos">15</span><span class="n">backendPropPtrs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">backendProp</span><span class="p">;</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="c1">// Query the backend for alignment requirements</span>
+<span class="linenos">18</span><span class="n">QnnBackend_getProperty</span><span class="p">(</span><span class="n">backendHandle</span><span class="p">,</span><span class="w"> </span><span class="n">backendPropPtrs</span><span class="p">);</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">21</span><span class="w">  </span><span class="o">*</span><span class="n">startAddrAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bufferAlignmentReq</span><span class="p">.</span><span class="n">startAddrAlignment</span><span class="p">;</span>
+<span class="linenos">22</span><span class="w">  </span><span class="o">*</span><span class="n">sizeAlignment</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">bufferAlignmentReq</span><span class="p">.</span><span class="n">sizeAlignment</span><span class="p">;</span>
+<span class="linenos">23</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Explanation</strong>:</p>
+<ul class="simple">
+<li><p><cite>QnnLpaiBackend_BufferAlignmentReq_t</cite> holds the alignment requirements for memory buffers.</p></li>
+<li><p><cite>QNN_LPAI_BACKEND_GET_PROP_ALIGNMENT_REQ</cite> is the custom property option used to query alignment constraints.</p></li>
+<li><p>The <cite>QnnBackend_getProperty()</cite> function retrieves the alignment values, which are then stored in <cite>startAddrAlignment</cite> and <cite>sizeAlignment</cite>.</p></li>
+<li><p>These values must be respected when allocating memory buffers for input, output, scratch, or persistent memory.</p></li>
+</ul>
+</div>
+<div class="section" id="io-memory">
+<h2>IO Memory<a class="headerlink" href="#io-memory" title="Permalink to this heading">¶</a></h2>
+<p>IO memory contains the <strong>input and output tensors</strong>.</p>
+<ul class="simple">
+<li><p>This memory can be <strong>user-provided</strong> or <strong>planned into the scratch memory pool</strong>.</p></li>
+<li><p>By default, input/output tensors are planned into scratch memory.</p></li>
+<li><p>If the user provides the input/output buffer, the <strong>starting address must be correctly aligned</strong> before passing it to the LPAI Backend.</p></li>
+</ul>
+</div>
+<div class="section" id="allocations">
+<h2>Allocations<a class="headerlink" href="#allocations" title="Permalink to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Both <strong>persistent</strong> and <strong>scratch</strong> memory buffers must be provided to LPAI <strong>before</strong> calling <cite>QnnGraph_finalize()</cite>.</p></li>
+<li><p>These buffers must remain <strong>accessible</strong> for the <strong>entire lifetime</strong> of the LPAI instance, until <cite>QnnContext_free(Context)</cite> is called.</p></li>
+<li><p>The <strong>scratch memory buffer</strong> may be <strong>replaced</strong> during runtime, but there must always be an accessible buffer available.</p></li>
+</ul>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2025, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

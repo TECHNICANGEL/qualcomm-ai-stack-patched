@@ -1,0 +1,2052 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>How to Use the Sample App &mdash; Qualcomm® AI Engine Direct</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Sample App Tutorial" href="../sample_app.html" />
+    <link rel="prev" title="CNN to QNN for Windows Host on Windows Target" href="qnn_tutorial_windows_host_windows_target.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> Qualcomm® AI Engine Direct
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setup.html">Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../backend.html">Backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../op_packages.html">Op Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../converters.html">Converters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quantization.html">Quantization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../applyencodings.html">QAIRT Quantization Specification</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../tutorials.html#getting-started">Getting Started</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial_convert_execute_cnn_model.html">Tutorial: Converting and executing a CNN model with QNN</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">How to Use the Sample App</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#questions-to-answer">Questions to Answer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#default-configuration">Default Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#final-notes-before-starting">Final Notes Before Starting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#part-0-configuring-your-system">Part 0: Configuring Your System</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#part-1-select-your-backend-s-op-package">Part 1: Select Your Backend’s Op Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#part-2-build-a-model">Part 2: Build a Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#part-3-build-the-qnn-sample-app">Part 3: Build the QNN Sample App</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#part-4-moving-the-app-and-binaries-to-the-target-device">Part 4: Moving the app and binaries to the target device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#part-5-run-the-qnn-sample-app">Part 5: Run the QNN Sample App</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#conclusion">Conclusion</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../sample_app.html">Sample App Tutorial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../saver/saver_tutorial.html">Saver Tutorial: Save execution sequence with Saver and replay on a backend</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials.html#advanced">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials.html#custom-operators">Custom Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials.html#windows">Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials.html#migrating">Migrating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials.html#lora-low-rank-adaptation">LoRA (Low Rank Adaptation)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operations.html">Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tflite_delegate.html">QNN TFLite Delegate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../revision_history.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Qualcomm® AI Engine Direct</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../tutorials.html">Tutorials</a> &raquo;</li>
+        
+      <li>How to Use the Sample App</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="how-to-use-the-sample-app">
+<h1>How to Use the Sample App<a class="headerlink" href="#how-to-use-the-sample-app" title="Permalink to this heading">¶</a></h1>
+<p>In this tutorial we will walk you from start to finish getting a model working with the QNN Sample App. The Sample App provides a reference implementation for how to use the QNN API to execute inferences on your target device with your model. After you understand how to build the app and use it, you can use its implementation as a starting point for allowing your own on-target application to interact with your model.</p>
+<p>The recommended developer flow is:</p>
+<ol class="arabic simple">
+<li><p>Follow these steps to prove you can:</p>
+<ol class="arabic simple">
+<li><p>Execute your model on the target device.</p></li>
+<li><p>Build and use an app on your target device.</p></li>
+</ol>
+</li>
+<li><p>Adapt sections of the Sample App into your on-device application for your use case (or add your own logic to expand the Sample App based on your needs).</p>
+<ol class="arabic simple">
+<li><p>You should read the code in the Sample App to understand what is going on. You can use the API docs to identify how you can change the code for your use case.</p></li>
+</ol>
+</li>
+</ol>
+<p>This tutorial as a whole is designed to show you how to use QNN across different host devices, target devices, and situations. In order to provide actionable commands for all of those paths, this tutorial is structured like a “choose your own adventure” where you will frequently be able to choose the steps that are relevant for your situation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throughout this tutorial, we frequently use commands and environment variables to help you take the right actions. If any command does not work for you, we recommend you copy it and any errors into an AI chat of your choosing and ask the AI to explain what the command is doing and why it was not working for you.</p>
+</div>
+<p>Before you start taking actions, it’s important for you to note down the configuration(s) you want to support. Having those written down ahead of time will help you choose the right paths through this tutorial for your situation. You can also use the default configuration (underneath these questions) if you aren’t sure yet what configuration you want.</p>
+<div class="section" id="questions-to-answer">
+<h2>Questions to Answer<a class="headerlink" href="#questions-to-answer" title="Permalink to this heading">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you don’t know what answers to give, you can skip past these questions and use the default configuration underneath.</p>
+</div>
+<ol class="arabic simple">
+<li><p>What AI model do you want to use?</p>
+<ol class="arabic simple">
+<li><p>Qualcomm’s software allows you to work with your own models, or use models from various popular frameworks. You can also explore <a class="reference external" href="https://aihub.qualcomm.com/">Qualcomm’s AI Hub</a> to find models for your use case.</p></li>
+<li><p>Example model: <a class="reference external" href="https://github.com/onnx/models/tree/main/validated/vision/classification/efficientnet-lite4/model">EfficientNet Lite</a></p></li>
+</ol>
+</li>
+<li><p>Which AI framework is the model using?</p>
+<ol class="arabic simple">
+<li><p>You can usually tell what framework a model was built with by looking at the file extension of it.</p></li>
+<li><p>Ex. <a class="reference external" href="https://onnx.ai/">ONNX</a> (<code class="docutils literal notranslate"><span class="pre">.onnx</span></code>), <a class="reference external" href="https://www.tensorflow.org/">Tensorflow</a> (<code class="docutils literal notranslate"><span class="pre">.pb</span></code>, <code class="docutils literal notranslate"><span class="pre">.tflite</span></code> for TensforflowLite format), <a class="reference external" href="https://pytorch.org/">PyTorch</a> (<code class="docutils literal notranslate"><span class="pre">.pt</span></code>) etc.</p></li>
+</ol>
+</li>
+<li><p>What is the architecture and OS of your host machine?</p>
+<ol class="arabic simple">
+<li><p>You can run the following commands to learn more about your device:</p>
+<ol class="arabic simple">
+<li><p>On Linux: <code class="docutils literal notranslate"><span class="pre">uname</span> <span class="pre">-a</span></code> for architecture and <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/etc/os-release</span></code> for the OS.</p></li>
+<li><p>On Windows: <code class="docutils literal notranslate"><span class="pre">systeminfo</span></code> for architecture and <code class="docutils literal notranslate"><span class="pre">Get-ComputerInfo</span> <span class="pre">|</span> <span class="pre">Select-Object</span> <span class="pre">WindowsProductName,</span> <span class="pre">WindowsVersion,</span> <span class="pre">OsArchitecture,</span> <span class="pre">OsName</span></code> for the OS.</p></li>
+</ol>
+</li>
+<li><p>Ex. <code class="docutils literal notranslate"><span class="pre">x86_64</span></code> <code class="docutils literal notranslate"><span class="pre">Ubuntu</span> <span class="pre">22.04</span></code></p></li>
+</ol>
+</li>
+<li><p>What is the architecture and OS of your target device?</p>
+<ol class="arabic simple">
+<li><p>See the previous question for commands you can run to investigate this.</p></li>
+<li><p>Ex. <code class="docutils literal notranslate"><span class="pre">ARM</span> <span class="pre">64</span></code> <code class="docutils literal notranslate"><span class="pre">Android</span></code></p></li>
+</ol>
+</li>
+<li><p>Which processor(s) on the target device do you want to use for your AI models? (Ex. CPU, GPU, HTP, DSP, etc.)</p>
+<ol class="arabic simple">
+<li><p>This choice is mostly based on the specs of your target device and what processors it has available.</p></li>
+<li><p>Ex. <code class="docutils literal notranslate"><span class="pre">CPU</span></code></p></li>
+</ol>
+</li>
+</ol>
+</div>
+<div class="section" id="default-configuration">
+<h2>Default Configuration<a class="headerlink" href="#default-configuration" title="Permalink to this heading">¶</a></h2>
+<p>You can use this to experience the QNN workflow for running inferences with a model on a target device:</p>
+<ol class="arabic simple">
+<li><p>Model: <a class="reference external" href="https://github.com/onnx/models/tree/main/validated/vision/classification/efficientnet-lite4/model">EfficientNet Lite</a></p></li>
+<li><p>Framework: ONNX</p></li>
+<li><p>Host machine architecture and OS: Use your current dev computer (either Linux or Windows, there is no support for Mac as a host machine)</p></li>
+<li><p>Target device: The same as your host device (testing locally)</p></li>
+<li><p>Processor(s): CPU</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When you are presented with choices going forward, refer back to your answers to these questions.</p>
+</div>
+</div>
+<div class="section" id="final-notes-before-starting">
+<h2>Final Notes Before Starting<a class="headerlink" href="#final-notes-before-starting" title="Permalink to this heading">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>As of now, the steps in this guide are written primarily for a Linux host machine. These are still the right sequence of steps for Windows. To use this with a Windows machine, you should:</p>
+<ol class="arabic simple">
+<li><p>Use <a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/install">WSL</a> to be able to use linux-style commands. Alternatively, you can use an AI chat along with the below rules to adapt commands to Powershell equivalents - the overall flow will be equivalent.</p></li>
+<li><p>Follow the <a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/windows_setup.html">Windows Setup</a> steps before any of these steps.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">.dll</span></code> equivalents of any <code class="docutils literal notranslate"><span class="pre">.so</span></code> file. Note: The filename will be different, as the Linux equivalents normally start with <code class="docutils literal notranslate"><span class="pre">lib</span></code>, while the Windows ones do not.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">qnn-sample-app.exe</span></code> instead of the <code class="docutils literal notranslate"><span class="pre">qnn-sample-app</span></code>.</p></li>
+</ol>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Keep in mind that all steps below are <strong>required</strong> unless they explicitly say they are “(optional)”.</p>
+</div>
+</div>
+<div class="section" id="part-0-configuring-your-system">
+<h2>Part 0: Configuring Your System<a class="headerlink" href="#part-0-configuring-your-system" title="Permalink to this heading">¶</a></h2>
+<p>This section is required to ensure you have the proper permissions, software, and environment variables to work with the QNN SDK and API.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Step 3 below defines an aliased function <code class="docutils literal notranslate"><span class="pre">setenvvar</span></code> that we will use extensively throughout this tutorial to set, log, and persist the values across terminal sessions, so ensure you follow those steps.</p>
+</div>
+<ul>
+<li><p><strong>Step 1:</strong> (Optional, but recommended) Create a user with proper permissions</p>
+<p>This step helps you create a non-privileged user with access to <code class="docutils literal notranslate"><span class="pre">sudo</span></code>. While you don’t <em>need</em> a custom user, it is recommended to avoid giving installation scripts privileged access. The other advantage to creating this user is it makes a clean workspace you can access anytime with only files relevant to your QNN development. We will call the user we create <code class="docutils literal notranslate"><span class="pre">qnn</span></code>.</p>
+<ul>
+<li><p><strong>Step 1.1:</strong> Create <code class="docutils literal notranslate"><span class="pre">qnn</span></code> user, adding it to the <code class="docutils literal notranslate"><span class="pre">sudo</span></code> group at the same time</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>useradd<span class="w"> </span>-mUs<span class="w"> </span><span class="nv">$SHELL</span><span class="w"> </span>-G<span class="w"> </span>sudo<span class="w"> </span>qnn
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 1.2:</strong> Set the <code class="docutils literal notranslate"><span class="pre">qnn</span></code> user’s password</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>passwd<span class="w"> </span>qnn
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 1.3:</strong> Login to the <code class="docutils literal notranslate"><span class="pre">qnn</span></code> user</p>
+<p>You’ll need to run this command every time you want to login to the <code class="docutils literal notranslate"><span class="pre">qnn</span></code> user for QNN development.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>su<span class="w"> </span>-l<span class="w"> </span>qnn
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 2:</strong> Download and extract the <a class="reference external" href="https://www.qualcomm.com/developer/software/neural-processing-sdk-for-ai">Qualcomm QNN SDK</a></p>
+<p>In order to work with QNN, you’ll need the SDK. The steps below detail how to obtain and extract it.</p>
+<ul>
+<li><p><strong>Step 2.1:</strong> Visit the <a class="reference external" href="https://www.qualcomm.com/developer/software/neural-processing-sdk-for-ai">Qualcomm QNN SDK</a> website.</p></li>
+<li><p><strong>Step 2.2:</strong> Right-click the “Get software” button, and click “Copy link” (or a similar button).</p>
+<div class="figure align-default">
+<img alt="Right-click the Get software button and copy the link." src="../../_static/resources/tutorial_sample_app_linux_part0_step2_2.png" />
+</div>
+</li>
+<li><p><strong>Step 2.3:</strong> Enter <code class="docutils literal notranslate"><span class="pre">wget</span> <span class="pre">&lt;paste&gt;</span></code> into the terminal, replacing <code class="docutils literal notranslate"><span class="pre">&lt;paste&gt;</span></code> with the URL you just copied.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://softwarecenter.qualcomm.com/api/download/software/sdks/Qualcomm_AI_Runtime_Community/All/2.34.0.250424/v2.34.0.250424.zip
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2.4:</strong> Extract the zip file by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unzip<span class="w"> </span>v*.*.*.*.zip
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 3:</strong> Setup your QNN development environment</p>
+<p>The steps below explain how to setup your system and terminal environment to work with the QNN tools.</p>
+<ul>
+<li><p><strong>Step 3.1:</strong> Enter the newly created <code class="docutils literal notranslate"><span class="pre">qairt</span></code>’s <code class="docutils literal notranslate"><span class="pre">bin</span></code> directory.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>qairt/*/bin
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3.2:</strong> Create an alias for creating environment variables</p>
+<p>In this guide we’ll be using environment variables often. We’re going to create the alias <code class="docutils literal notranslate"><span class="pre">setenvvar</span></code> to facilitate setting and saving them. New environment variables will be saved/loaded from the new <code class="docutils literal notranslate"><span class="pre">~/.qnn_vars</span></code> file.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;alias setenvvar=&#39;function _setenvvar(){ VAR_NAME=\&quot;\$1\&quot;; VAR_VALUE=\&quot;\$2\&quot;; FILE=\&quot;\$HOME/.qnn_vars\&quot;; touch \&quot;\$FILE\&quot;; grep -q \&quot;^export \$VAR_NAME=\&quot; \&quot;\$FILE\&quot; &amp;&amp; sed -i \&quot;s|^export \$VAR_NAME=.*|export \$VAR_NAME=\\\&quot;\$VAR_VALUE\\\&quot;|\&quot; \&quot;\$FILE\&quot; || echo \&quot;export \$VAR_NAME=\\\&quot;\$VAR_VALUE\\\&quot;\&quot; &gt;&gt; \&quot;\$FILE\&quot;; export \$VAR_NAME=\&quot;\$VAR_VALUE\&quot;; echo \&quot;\$VAR_NAME set to \$VAR_VALUE\&quot;; }; _setenvvar&#39;&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;source \$HOME/.qnn_vars&quot;</span><span class="w">  </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3.3:</strong> Grab the appropriate “target” for your target architecture / platform</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Target</p></th>
+<th class="head"><p>Architecture</p></th>
+<th class="head"><p>OS/Platform</p></th>
+<th class="head"><p>Toolchain</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x86_64-linux-clang</span></code></p></td>
+<td><p>x86_64 (64-bit)</p></td>
+<td><p>Linux</p></td>
+<td><p>Clang</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-android</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>Android</p></td>
+<td><p>Android NDK toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-qnx</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>QNX</p></td>
+<td><p>QNX SDK toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-oe-linux-gcc11.2</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>OpenEmbedded Linux</p></td>
+<td><p>GCC 11.2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-oe-linux-gcc9.3</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>OpenEmbedded Linux</p></td>
+<td><p>GCC 9.3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-oe-linux-gcc8.2</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>OpenEmbedded Linux</p></td>
+<td><p>GCC 8.2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-ubuntu-gcc9.4</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>Ubuntu Linux</p></td>
+<td><p>GCC 9.4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-ubuntu-gcc7.5</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>Ubuntu Linux</p></td>
+<td><p>GCC 7.5</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p><strong>Step 3.4:</strong> Save the target to an environment variable</p>
+<p>Ensure you’re using the value you obtained from the above step here.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_TARGET_ARCH_AND_OS<span class="w"> </span><span class="s2">&quot;x86_64-linux-clang&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3.5:</strong> Add <code class="docutils literal notranslate"><span class="pre">envsetup.sh</span></code> to your local <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file and reload it.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;source </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/envsetup.sh&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">INFO</span><span class="p">]</span> <span class="n">QAIRT_SDK_ROOT</span><span class="o">=/</span><span class="n">home</span><span class="o">/</span><span class="n">qnn</span><span class="o">/</span><span class="n">qairt</span><span class="o">/</span><span class="mf">2.36.0.250627</span>
+<span class="p">[</span><span class="n">WARN</span><span class="p">]</span> <span class="n">QNN_SDK_ROOT</span><span class="o">/</span><span class="n">SNPE_ROOT</span> <span class="nb">set</span> <span class="n">to</span> <span class="n">QAIRT_SDK_ROOT</span> <span class="k">for</span> <span class="n">backwards</span> <span class="n">compatibility</span> <span class="ow">and</span> <span class="n">will</span> <span class="n">be</span> <span class="n">deprecated</span> <span class="ow">in</span> <span class="n">a</span> <span class="n">future</span> <span class="n">release</span><span class="o">.</span>
+<span class="p">[</span><span class="n">INFO</span><span class="p">]</span> <span class="n">QAIRT</span> <span class="n">SDK</span> <span class="n">environment</span> <span class="n">setup</span> <span class="n">complete</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3.6:</strong> Install the remaining dependencies via <code class="docutils literal notranslate"><span class="pre">check-linux-dependency.sh</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This script will prompt you press enter 2-3 times to confirm additional downloads.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/bin/check-linux-dependency.sh
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3.7:</strong> (If you are cross-compiling to a Linux or Ubuntu device) Set one of the following cross-compiler environment variables based on your target device.</p>
+<ol class="arabic">
+<li><p>Based on your target device’s OS, architecture, and GCC version pick one of the following environment variables to set:</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If none of these apply, you can likely skip this section. This is specifically to set a cross compiler for specific target devices to help build the sample-app executable.</p>
+</div>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>OS</p></th>
+<th class="head"><p>Architecture</p></th>
+<th class="head"><p>GCC Version</p></th>
+<th class="head"><p>Variable Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>OE Linux</p></td>
+<td><p>ARM64</p></td>
+<td><p>11.2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LINUX_OE_AARCH64_GCC_112</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>OE Linux</p></td>
+<td><p>ARM64</p></td>
+<td><p>9.3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LINUX_OE_AARCH64_GCC_93</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>OE Linux</p></td>
+<td><p>ARM64</p></td>
+<td><p>8.2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LINUX_OE_AARCH64_GCC_82</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Ubuntu Linux</p></td>
+<td><p>ARM64</p></td>
+<td><p>7.5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UBUNTU_AARCH64_GCC_75</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Ubuntu Linux</p></td>
+<td><p>ARM64</p></td>
+<td><p>9.4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UBUNTU_AARCH64_GCC_94</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p>Download the corresponding cross-compiler from ARM (or use a Qualcomm provided one if you have received one).</p>
+<ol class="loweralpha simple">
+<li><p>Go to this page: <a class="reference external" href="https://developer.arm.com/downloads/-/gnu-a">https://developer.arm.com/downloads/-/gnu-a</a></p></li>
+<li><p>Search for the GCC version from the above table (ex. Ctrl + F, then search for “8.2”)</p></li>
+<li><p>Find the latest download with that version number.</p></li>
+<li><p>Scan the download section for the proper compiler for your host machine and target device.</p>
+<ol class="arabic simple">
+<li><p>There will be multiple sections for each type of host machine and each supported OS for your target device.</p></li>
+<li><p>If you cannot find a cross-compiler for your target device, you may want to ask for help in the <a class="reference external" href="https://discord.com/invite/qualcommdevelopernetwork">Qualcomm Developer Discord</a> to identify the proper cross-compiler for the host machine and target device you are working with.</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><p>Set the environment variable for your cross-compiler by running the following command with your chosen variable name:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>YOUR_ENV_VARIABLE_NAME_FROM_ABOVE<span class="w"> </span><span class="s2">&quot;/path/to/installed/cross/compiler&quot;</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="part-1-select-your-backend-s-op-package">
+<h2>Part 1: Select Your Backend’s Op Package<a class="headerlink" href="#part-1-select-your-backend-s-op-package" title="Permalink to this heading">¶</a></h2>
+<p>All models have a series of operations (like <code class="docutils literal notranslate"><span class="pre">Add</span></code> or <code class="docutils literal notranslate"><span class="pre">Conv2D</span></code>) which transform input data to perform an inference. These operations need an operation package (or “op package” for short) to tell the specific processor (ex. CPU or GPU) how to execute the math. The QNN SDK provides op packages for the following backends across various target devices.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For details on which framework operations are supported on which backends, see <a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/SupportedOps.html">this page</a>.</p>
+<p>Optionally, if you would like to define your own custom op package, you can learn how to do so <a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/op_packages.html">here</a>. You will need to pass any custom op packages into the sample app in addition to the default op packages for your backend. Defining your own ops is highly involved and is device dependent.</p>
+</div>
+<p>Choose the target backend you want to use for executing inferences with your model and follow all steps within, your options are:</p>
+<ul>
+<li><p>CPU</p></li>
+<li><p>GPU</p></li>
+<li><p>HTP</p></li>
+<li><p>DSP</p></li>
+<li><p><strong>Option 1:</strong> CPU Backend</p>
+<ul>
+<li><p><strong>Step 1:</strong> Enter the <code class="docutils literal notranslate"><span class="pre">OpPackage/CPU</span></code> directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/OpPackage/CPU
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Build for target</p>
+<ul>
+<li><p><strong>Sub-Option 1:</strong> Linux target</p>
+<ul>
+<li><p><strong>Step 2.1:</strong> Build the package.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>cpu_x86
+</pre></div>
+</div>
+<p>This will produce an Op Package library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/OpPackage/CPU/libs/x86_64-linux-clang/libQnnCpuOpPackageExample.so
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/home/qnn/qairt/2.36.0.250627/examples/QNN/OpPackage/CPU/libs/x86_64-linux-clang/libQnnCpuOpPackageExample.so:<span class="w"> </span>ELF<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>LSB<span class="w"> </span>shared<span class="w"> </span>object,<span class="w"> </span>x86-64,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SYSV<span class="o">)</span>,<span class="w"> </span>dynamically<span class="w"> </span>linked,<span class="w"> </span>BuildID<span class="o">[</span>sha1<span class="o">]=</span>53ed9d4cdc432d86511fcce06148c0048802a0c9,<span class="w"> </span>not<span class="w"> </span>stripped
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2.2:</strong> Save the Op Package path to <code class="docutils literal notranslate"><span class="pre">QNN_OP_PACKAGE</span></code> for later</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_OP_PACKAGE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/OpPackage/CPU/libs/x86_64-linux-clang/libQnnCpuOpPackageExample.so&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Sub-Option 2:</strong> Android target</p>
+<ul>
+<li><p><strong>Step 1:</strong> The Android NDK Toolchain is required for this section. If you have not installed it already, do so by running these commands:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Download the Android NDK</span>
+wget<span class="w"> </span>https://dl.google.com/android/repository/android-ndk-r26c-linux.zip
+<span class="c1"># Unzip the NDK.</span>
+unzip<span class="w"> </span>android-ndk-r26c-linux.zip
+<span class="c1"># Add ANDROID_NDK_ROOT to your exports.</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export ANDROID_NDK_ROOT=&#39;</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/android-ndk-r26c&#39;&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="c1"># Add ANDROID_NDK_ROOT to your PATH.</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export PATH=&quot;${ANDROID_NDK_ROOT}:${PATH}&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="c1"># Reload ~/.bashrc.</span>
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+<span class="c1"># Verify your environment variables.</span>
+<span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/bin/envcheck<span class="w"> </span>-n
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2.1:</strong> Build the package</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>cpu_android
+</pre></div>
+</div>
+<p>This will produce an Op Package library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/OpPackage/CPU/libs/aarch64-android/libQnnCpuOpPackageExample.so
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/home/qnn/qairt/2.36.0.250627/examples/QNN/OpPackage/CPU/libs/aarch64-android/libQnnCpuOpPackageExample.so:<span class="w"> </span>ELF<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>LSB<span class="w"> </span>shared<span class="w"> </span>object,<span class="w"> </span>ARM<span class="w"> </span>aarch64,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SYSV<span class="o">)</span>,<span class="w"> </span>dynamically<span class="w"> </span>linked,<span class="w"> </span>BuildID<span class="o">[</span>sha1<span class="o">]=</span>23c94257457f9881b2ce553ddf831ee1f7d8267f,<span class="w"> </span>stripped
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2.2:</strong> Save the Op Package path to <code class="docutils literal notranslate"><span class="pre">QNN_OP_PACKAGE</span></code> for later</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_OP_PACKAGE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/OpPackage/CPU/libs/aarch64-android/libQnnCpuOpPackageExample.so&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 2:</strong> GPU Backend</p>
+<ul>
+<li><p><strong>Step 1:</strong> The Android NDK Toolchain is required for this section. If you have not installed it already, do so by running these commands:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Download the Android NDK</span>
+wget<span class="w"> </span>https://dl.google.com/android/repository/android-ndk-r26c-linux.zip
+<span class="c1"># Unzip the NDK.</span>
+unzip<span class="w"> </span>android-ndk-r26c-linux.zip
+<span class="c1"># Add ANDROID_NDK_ROOT to your exports.</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export ANDROID_NDK_ROOT=&#39;</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/android-ndk-r26c&#39;&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="c1"># Add ANDROID_NDK_ROOT to your PATH.</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export PATH=&quot;${ANDROID_NDK_ROOT}:${PATH}&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="c1"># Reload ~/.bashrc.</span>
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+<span class="c1"># Verify your environment variables.</span>
+<span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/bin/envcheck<span class="w"> </span>-n
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p><strong>Step 2:</strong> Enter the <code class="docutils literal notranslate"><span class="pre">OpPackage/GPU</span></code> directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/OpPackage/GPU
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3:</strong> Build the package</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make
+</pre></div>
+</div>
+<p>This will produce an Op Package library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/OpPackage/GPU/libs/aarch64-android/libQnnGpuOpPackageExample.so
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/home/qnn/qairt/2.36.0.250627/examples/QNN/OpPackage/GPU/libs/aarch64-android/libQnnGpuOpPackageExample.so:<span class="w"> </span>ELF<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>LSB<span class="w"> </span>shared<span class="w"> </span>object,<span class="w"> </span>ARM<span class="w"> </span>aarch64,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SYSV<span class="o">)</span>,<span class="w"> </span>dynamically<span class="w"> </span>linked,<span class="w"> </span>BuildID<span class="o">[</span>sha1<span class="o">]=</span>ef778a6032b9356996897e88fa8809e742c81638,<span class="w"> </span>stripped
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 4:</strong> Save the Op Package path to <code class="docutils literal notranslate"><span class="pre">QNN_OP_PACKAGE</span></code> for later</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_OP_PACKAGE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/OpPackage/GPU/libs/aarch64-android/libQnnGpuOpPackageExample.so&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 3:</strong> HTP Backend</p>
+<p>Choose one of the below sections based on your target device’s architecture (HTP Emulation (x86_64), HTP Hexagon V##, or HTP ARM) and follow the instructions within. The options are:</p>
+<ul>
+<li><p>HTP Emulation (x86_64)</p></li>
+<li><p>HTP Hexagon V##</p></li>
+<li><p>HTP ARM</p></li>
+<li><p><strong>Sub-Option 1:</strong> HTP Emulation (x86_64)</p>
+<ul>
+<li><p><strong>Step 1:</strong> Set HTP related environment variables</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">X86_CXX</span></code></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>X86_CXX<span class="w"> </span><span class="s2">&quot;/usr/bin/clang++&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">QNN_INCLUDE</span></code></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_INCLUDE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/include/QNN&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HEXAGON_SDK_ROOT</span></code></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Ensure you’re editing <code class="docutils literal notranslate"><span class="pre">&lt;path-to-hexagon-sdk&gt;</span></code> and replacing it with the path to the root of your local <a class="reference external" href="https://www.qualcomm.com/developer/software/hexagon-npu-sdk#hexagon">Hexagon SDK</a>.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>HEXAGON_SDK_ROOT<span class="w"> </span><span class="s2">&quot;&lt;path-to-hexagon-sdk&gt;&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 2:</strong> Enter the <code class="docutils literal notranslate"><span class="pre">OpPackage/HTP</span></code> directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/OpPackage/HTP
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3:</strong> Build the package</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>htp_x86
+</pre></div>
+</div>
+<p>This will produce an Op Package library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/OpPackage/HTP/build/x86_64-linux-clang/libQnnHtpOpPackageExample.so
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 4:</strong> Save the Op Package path to <code class="docutils literal notranslate"><span class="pre">QNN_OP_PACKAGE</span></code> for later</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_OP_PACKAGE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/OpPackage/HTP/build/x86_64-linux-clang/libQnnHtpOpPackageExample.so&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Sub-Option 2:</strong> HTP Hexagon V##</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This backend supports Hexagon <strong>v68</strong>, <strong>v69</strong>, <strong>v73</strong>, <strong>v75</strong>, and <strong>v79</strong>.</p>
+</div>
+<ul>
+<li><p><strong>Step 1:</strong> Set all 3 of the following HTP related environment variables:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">QNN_INCLUDE</span></code></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_INCLUDE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/include/QNN&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HEXAGON_SDK_ROOT</span></code></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Ensure you’re editing <code class="docutils literal notranslate"><span class="pre">&lt;path-to-hexagon-sdk&gt;</span></code> and replacing it with the path to the root of your local <a class="reference external" href="https://www.qualcomm.com/developer/software/hexagon-npu-sdk#hexagon">Hexagon SDK</a>.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>HEXAGON_SDK_ROOT<span class="w"> </span><span class="s2">&quot;&lt;path-to-hexagon-sdk&gt;&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HEXAGON_VERSION</span></code></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Edit <code class="docutils literal notranslate"><span class="pre">68</span></code> below with your target version of Hexagon.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>HEXAGON_VERSION<span class="w"> </span><span class="s2">&quot;68&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 2:</strong> Enter the <code class="docutils literal notranslate"><span class="pre">OpPackage/HTP</span></code> directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/OpPackage/HTP
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3:</strong> Build the package</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>htp_v<span class="si">${</span><span class="nv">HEXAGON_VERSION</span><span class="si">}</span>
+</pre></div>
+</div>
+<p>This will produce an Op Package library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/OpPackage/HTP/build/hexagon-v</span><span class="si">${</span><span class="nv">HEXAGON_VERSION</span><span class="si">}</span><span class="s2">/libQnnHtpOpPackageExample.so&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 4:</strong> Save the Op Package path to <code class="docutils literal notranslate"><span class="pre">QNN_OP_PACKAGE</span></code> for later</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_OP_PACKAGE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/OpPackage/HTP/build/hexagon-v</span><span class="si">${</span><span class="nv">HEXAGON_VERSION</span><span class="si">}</span><span class="s2">/libQnnHtpOpPackageExample.so&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Sub-Option 3:</strong> HTP ARM</p>
+<ul>
+<li><p><strong>Step 1:</strong> The Android NDK Toolchain is required for this section. If you have not installed it already, do so by running these commands:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Download the Android NDK</span>
+wget<span class="w"> </span>https://dl.google.com/android/repository/android-ndk-r26c-linux.zip
+<span class="c1"># Unzip the NDK.</span>
+unzip<span class="w"> </span>android-ndk-r26c-linux.zip
+<span class="c1"># Add ANDROID_NDK_ROOT to your exports.</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export ANDROID_NDK_ROOT=&#39;</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/android-ndk-r26c&#39;&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="c1"># Add ANDROID_NDK_ROOT to your PATH.</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export PATH=&quot;${ANDROID_NDK_ROOT}:${PATH}&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="c1"># Reload ~/.bashrc.</span>
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+<span class="c1"># Verify your environment variables.</span>
+<span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/bin/envcheck<span class="w"> </span>-n
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p><strong>Step 2:</strong> Set HTP related environment variables</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">QNN_INCLUDE</span></code></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_INCLUDE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/include/QNN&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 3:</strong> Enter the <code class="docutils literal notranslate"><span class="pre">OpPackage/HTP</span></code> directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/OpPackage/HTP
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 4:</strong> Build the package</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>htp_aarch64
+</pre></div>
+</div>
+<p>This will produce an Op Package library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/OpPackage/HTP/build/aarch64-android/libQnnHtpOpPackageExample.so&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 5:</strong> Save the Op Package path to <code class="docutils literal notranslate"><span class="pre">QNN_OP_PACKAGE</span></code> for later</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_OP_PACKAGE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/OpPackage/HTP/build/aarch64-android/libQnnHtpOpPackageExample.so&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 4:</strong> DSP Backend</p>
+<ul>
+<li><p><strong>Step 1:</strong> Set all of the following DSP related environment variables:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">QNN_INCLUDE</span></code></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_INCLUDE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/include/QNN&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HEXAGON_SDK_ROOT</span></code></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>HEXAGON_SDK_ROOT<span class="w"> </span><span class="s2">&quot;&lt;path-to-hexagon-sdk&gt;&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 2:</strong> Enter the <code class="docutils literal notranslate"><span class="pre">OpPackage/DSP</span></code> directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/OpPackage/DSP
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3:</strong> Build the package</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make
+</pre></div>
+</div>
+<p>This will produce an Op Package library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/OpPackage/DSP/build/DSP/libQnnDspOpPackageExample.so&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 4:</strong> Save the Op Package path to <code class="docutils literal notranslate"><span class="pre">QNN_OP_PACKAGE</span></code> for later</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_OP_PACKAGE<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/OpPackage/DSP/build/DSP/libQnnDspOpPackageExample.so&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="part-2-build-a-model">
+<h2>Part 2: Build a Model<a class="headerlink" href="#part-2-build-a-model" title="Permalink to this heading">¶</a></h2>
+<p>In order to execute an inference using your model on your target device, you need to convert it into a format that your target device can interpret.</p>
+<p>In this section we’ll build a model for use with QNN.</p>
+<p>Choose which type of model / conversion you would like to do, your options are:</p>
+<ol class="arabic simple">
+<li><p>Use the example pre-converted Tensorflow model <strong>(this skips the conversion steps)</strong></p></li>
+<li><p>Build with an example ONNX Model (Recommended to see the conversion steps)</p></li>
+<li><p>Build your own model or use a pre-built model (ex. Tensorflow, PyTorch)</p></li>
+</ol>
+<p>Skim to the <strong>Option</strong> you chose below and follow all steps within:</p>
+<ul>
+<li><p><strong>Option 1:</strong> Use the example pre-converted Tensorflow model <strong>(this skips the conversion steps)</strong></p>
+<p>Choose the option that corresponds with your target device’s OS and architecture:</p>
+<ul>
+<li><p><strong>Sub-Option 1:</strong> Linux (x86_64)</p>
+<ul>
+<li><p><strong>Step 1:</strong> Build</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/bin/x86_64-linux-clang/qnn-model-lib-generator<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/converter/models/qnn_model_float.cpp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/converter/models/qnn_model_float.bin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/example_libs<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-t<span class="w"> </span>x86_64-linux-clang
+</pre></div>
+</div>
+<p>This will produce a model library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/example_libs/x86_64-linux-clang/libqnn_model_float.so&quot;</span>
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/home/qnn/qairt/2.36.0.250627/examples/QNN/example_libs/x86_64-linux-clang/libqnn_model_float.so:<span class="w"> </span>ELF<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>LSB<span class="w"> </span>shared<span class="w"> </span>object,<span class="w"> </span>x86-64,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SYSV<span class="o">)</span>,<span class="w"> </span>dynamically<span class="w"> </span>linked,<span class="w"> </span>BuildID<span class="o">[</span>sha1<span class="o">]=</span>d1418529133bd47dd700990f1c1dc851aabfa5aa,<span class="w"> </span>stripped
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Save model path</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_MODEL_PATH<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/example_libs/x86_64-linux-clang/libqnn_model_float.so&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3:</strong> Save input list path</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_INPUT_LIST<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/converter/models/input_list_float.txt&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Sub-Option 2:</strong> Android (aarch64)</p>
+<ul>
+<li><p><strong>Step 1:</strong> Build</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/bin/x86_64-linux-clang/qnn-model-lib-generator<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/converter/models/qnn_model_float.cpp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/converter/models/qnn_model_float.bin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/example_libs<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-t<span class="w"> </span>aarch64-android
+</pre></div>
+</div>
+<p>This will produce a model library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/example_libs/aarch64-android/libqnn_model_float.so&quot;</span>
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/home/qnn/qairt/2.36.0.250627/examples/QNN/example_libs/aarch64-android/libqnn_model_float.so:<span class="w"> </span>ELF<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>LSB<span class="w"> </span>shared<span class="w"> </span>object,<span class="w"> </span>ARM<span class="w"> </span>aarch64,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SYSV<span class="o">)</span>,<span class="w"> </span>dynamically<span class="w"> </span>linked,<span class="w"> </span>BuildID<span class="o">[</span>sha1<span class="o">]=</span>6d82f8ab9fdd8cfd7147fd314ad69a0aa0875f0a,<span class="w"> </span>stripped
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Save model path</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_MODEL_PATH<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/example_libs/aarch64-android/libqnn_model_float.so&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3:</strong> Save input list path</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_INPUT_LIST<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/converter/models/input_list_float.txt&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 2:</strong> Build with an example ONNX Model</p>
+<ul>
+<li><p><strong>Step 1:</strong> Enter the models directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/Models
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Install numpy, onnx, aimet_onnx, onnxsim, and pandas.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip3<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>onnx<span class="w"> </span>aimet_onnx<span class="w"> </span>onnxsim<span class="w"> </span>pandas
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3:</strong> Obtain an ONNX Model</p>
+<p>You can use whichever model you want, but as an example this guide uses <a class="reference external" href="https://github.com/onnx/models/tree/main/validated/vision/classification/efficientnet-lite4/model">EfficientNet Lite</a>. You’ll likely want a packaged model (like <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code> or <code class="docutils literal notranslate"><span class="pre">.zip</span></code>) to have access to both the model files and sample input data.</p>
+<ul>
+<li><p><strong>Step 3.1:</strong> Grab the download link for <a class="reference external" href="https://github.com/onnx/models/tree/main/validated/vision/classification/efficientnet-lite4/model">EfficientNet Lite</a></p>
+<ol class="arabic simple">
+<li><p>Navigate to <a class="reference external" href="https://github.com/onnx/models/tree/main/validated/vision/classification/efficientnet-lite4/model">EfficientNet Lite</a> in your web browser.</p></li>
+<li><p>Left-click <code class="docutils literal notranslate"><span class="pre">efficientnet-lite4-11.tar.gz</span></code>.</p></li>
+<li><p>Right-click “Raw” in the top-right and click “Copy link address”.</p></li>
+</ol>
+</li>
+<li><p><strong>Step 3.2:</strong> Download the model using wget.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/onnx/models/raw/refs/heads/main/validated/vision/classification/efficientnet-lite4/model/efficientnet-lite4-11.tar.gz
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3.3:</strong> Extract the model package.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-xf<span class="w"> </span>*.tar.gz
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 4:</strong> Save model path to an environment variable</p>
+<p>In this step we want to save the model path to an environment variable for future use. This is the file that ends in <code class="docutils literal notranslate"><span class="pre">.onnx</span></code>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>ONNX_MODEL_PATH<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/Models/efficientnet-lite4/efficientnet-lite4.onnx&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 5:</strong> Get model dimensions and name</p>
+<ul>
+<li><p><strong>Step 5.1:</strong> Retrieve model dimensions and name</p>
+<p>Run this script to get the input name and dimensions</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">python3</span> <span class="o">-</span><span class="n">c</span> <span class="s2">&quot;import os, onnx, onnxruntime; </span><span class="se">\</span>
+<span class="s2">f = os.environ[&#39;ONNX_MODEL_PATH&#39;]; </span><span class="se">\</span>
+<span class="s2">m = onnx.load(f); </span><span class="se">\</span>
+<span class="s2">s = onnxruntime.InferenceSession(f); </span><span class="se">\</span>
+<span class="s2">lines = [f&#39;ONNX Input: name=</span><span class="si">{i.name}</span><span class="s2">, shape={[d.dim_value for d in i.type.tensor_type.shape.dim]}</span><span class="se">\n</span><span class="s2">&#39; for i in m.graph.input]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">);</span> \
+<span class="nb">open</span><span class="p">(</span><span class="s1">&#39;input_name_and_dim.txt&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>You can access these values later by looking at <code class="docutils literal notranslate"><span class="pre">input_name_and_dim.txt</span></code></p>
+</li>
+<li><p><strong>Step 5.2:</strong> Save model dimensions and name to environment variables</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">eval</span><span class="w"> </span><span class="k">$(</span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;s/ONNX Input: name=\([^,]*\), shape=\[\(.*\)\]/setenvvar ONNX_INPUT_NAME &quot;\1&quot;; setenvvar ONNX_INPUT_DIMENSIONS &quot;\2&quot;/p&#39;</span><span class="w"> </span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span>/input_name_and_dim.txt<span class="k">)</span>
+</pre></div>
+</div>
+<p>You should see the following output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ONNX_INPUT_NAME<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>images:0
+ONNX_INPUT_DIMENSIONS<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span><span class="m">1</span>,<span class="w"> </span><span class="m">224</span>,<span class="w"> </span><span class="m">224</span>,<span class="w"> </span><span class="m">3</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 6:</strong> Create input_list.txt</p>
+<p>For running the model and performing quantized conversions we need input data. The QNN tools expect this data to be in a raw format, and the paths defined in a text file.</p>
+<ul>
+<li><p><strong>Step 6.1:</strong> Convert inputs to raw</p>
+<p>If your input data is in Protobuf format (<code class="docutils literal notranslate"><span class="pre">*.pb</span></code>) it’s going to need to be converted.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This script assumes data in a path of <code class="docutils literal notranslate"><span class="pre">${ONNX_MODEL_PATH%/*}/test_data_set_*/input_0.pb</span></code>, edit it to suit your path if needed.</p>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">python3</span> <span class="o">-</span><span class="n">c</span> <span class="s1">&#39;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">struct</span><span class="o">,</span><span class="w"> </span><span class="nn">glob</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span>
+<span class="n">onnx_model_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;ONNX_MODEL_PATH&quot;</span><span class="p">]</span>
+<span class="n">base_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">onnx_model_path</span><span class="p">)</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_dir</span><span class="p">,</span> <span class="s2">&quot;test_data_set_*/input_0.pb&quot;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">pb</span> <span class="ow">in</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">pattern</span><span class="p">):</span>
+    <span class="n">tensor</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">TensorProto</span><span class="p">()</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">pb</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">tensor</span><span class="o">.</span><span class="n">ParseFromString</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+    <span class="n">arr</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">numpy_helper</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">raw_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">pb</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;.raw&quot;</span>
+    <span class="n">arr</span><span class="o">.</span><span class="n">tofile</span><span class="p">(</span><span class="n">raw_path</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Wrote&quot;</span><span class="p">,</span> <span class="n">raw_path</span><span class="p">,</span> <span class="n">arr</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">arr</span><span class="o">.</span><span class="n">nbytes</span><span class="p">,</span> <span class="s2">&quot;bytes&quot;</span><span class="p">)</span>
+<span class="s1">&#39;</span>
+</pre></div>
+</div>
+<p>You should see the following output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Wrote<span class="w"> </span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/test_data_set_0/input_0.raw<span class="w"> </span><span class="o">(</span><span class="m">1</span>,<span class="w"> </span><span class="m">224</span>,<span class="w"> </span><span class="m">224</span>,<span class="w"> </span><span class="m">3</span><span class="o">)</span><span class="w"> </span><span class="m">602112</span><span class="w"> </span>bytes
+Wrote<span class="w"> </span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/test_data_set_2/input_0.raw<span class="w"> </span><span class="o">(</span><span class="m">1</span>,<span class="w"> </span><span class="m">224</span>,<span class="w"> </span><span class="m">224</span>,<span class="w"> </span><span class="m">3</span><span class="o">)</span><span class="w"> </span><span class="m">602112</span><span class="w"> </span>bytes
+Wrote<span class="w"> </span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/test_data_set_1/input_0.raw<span class="w"> </span><span class="o">(</span><span class="m">1</span>,<span class="w"> </span><span class="m">224</span>,<span class="w"> </span><span class="m">224</span>,<span class="w"> </span><span class="m">3</span><span class="o">)</span><span class="w"> </span><span class="m">602112</span><span class="w"> </span>bytes
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 6.2:</strong> Create a file containing every input path</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;^d&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $9}&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-vE<span class="w"> </span><span class="s1">&#39;^\.\.?$&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-v<span class="w"> </span><span class="nv">dir</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="s1">&#39;{print dir &quot;/&quot; $0 &quot;/input_0.raw&quot;}&#39;</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">/input_list.txt&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 6.3:</strong> Save <code class="docutils literal notranslate"><span class="pre">input_list.txt</span></code> to an environment variable</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_INPUT_LIST<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">/input_list.txt&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 7:</strong> Convert the model</p>
+<p>In this step you must decide if you’d like full precision (usually 32bit) or quantized (usually 8 or 16bit). Some platforms like DSP only work with quantized models, what you want will generally depend on your use-case.</p>
+<p>Choose whether you want to use full precision (32bit) or if you want to quantize your model (required for DSP and HTP target backends, optional for others):</p>
+<ul>
+<li><p><strong>Option 1:</strong> Full Precision</p>
+<ul>
+<li><p><strong>Step 7.1:</strong> Convert the model</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/bin/x86_64-linux-clang/qnn-onnx-converter<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input_network<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_INPUT_NAME</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_INPUT_DIMENSIONS</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-l<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_INPUT_NAME</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>NHWC<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output_path<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%.*</span><span class="si">}</span><span class="s2">_qnn_model.cpp&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 7.2:</strong> Save path to model for later use</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We don’t want to save the file extension as we’ll be using the variable to reference both the <code class="docutils literal notranslate"><span class="pre">.bin</span></code> and <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> files.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>ONNX_CONVERTED_PATH<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%.*</span><span class="si">}</span><span class="s2">_qnn_model&quot;</span>
+</pre></div>
+</div>
+<p>You should see the following output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ONNX_CONVERTED_PATH<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/efficientnet-lite4_qnn_model
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 2:</strong> Quantized (Required for DSP and HTP backends)</p>
+<ul>
+<li><p><strong>Step 7.1:</strong> Run the quantized conversion</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/bin/x86_64-linux-clang/qnn-onnx-converter<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input_network<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input_list<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">/input_list.txt&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_INPUT_NAME</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_INPUT_DIMENSIONS</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--weights_bitwidth<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--act_bitwidth<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output_path<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%.*</span><span class="si">}</span><span class="s2">_qnn_quantized_model.cpp&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--float_bitwidth<span class="w"> </span><span class="m">16</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 7.2:</strong> Save path to model for later use</p>
+<p>We don’t want to save the file extension as we’ll be using the variable to reference both the <code class="docutils literal notranslate"><span class="pre">.bin</span></code> and <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> files.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>ONNX_CONVERTED_PATH<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%.*</span><span class="si">}</span><span class="s2">_qnn_quantized_model&quot;</span>
+</pre></div>
+</div>
+<p>You should see the following output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ONNX_CONVERTED_PATH<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/efficientnet-lite4_qnn_model
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 8:</strong> Build your model for your target device</p>
+<ul>
+<li><p><strong>Step 8.1:</strong> Build the model library</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/bin/x86_64-linux-clang/qnn-model-lib-generator&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_CONVERTED_PATH</span><span class="si">}</span><span class="s2">.cpp&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-b<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_CONVERTED_PATH</span><span class="si">}</span><span class="s2">.bin&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">**/**model_libs&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-t<span class="w"> </span><span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span>
+</pre></div>
+</div>
+<p>This will produce a model library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">**/**model_libs/</span><span class="si">${</span><span class="nv">QNN_TARGET</span><span class="si">}</span><span class="s2">**/libefficientnet-lite4_qnn_model.so**&quot;</span>
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/model_libs/x86_64-linux-clang/libefficientnet-lite4_qnn_model.so:<span class="w"> </span>ELF<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>LSB<span class="w"> </span>shared<span class="w"> </span>object,<span class="w"> </span>x86-64,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SYSV<span class="o">)</span>,<span class="w"> </span>dynamically<span class="w"> </span>linked,<span class="w"> </span>BuildID<span class="o">[</span>sha1<span class="o">]=</span>e01f1bdc899414b3c4abfc7730b19ca295b4f577,<span class="w"> </span>stripped
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 8.2:</strong> Save model path</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_MODEL_PATH<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ONNX_MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">**/**model_libs/</span><span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span><span class="s2">**/libefficientnet-lite4_qnn_model.so**&quot;</span>
+</pre></div>
+</div>
+<p>You should see the following output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>QNN_MODEL_PATH<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/model_libs/x86_64-linux-clang/libefficientnet-lite4_qnn_model.so
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 3:</strong> Build your own model or use a pre-built model (ex. Tensorflow, PyTorch)</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you have already converted your model (ex. because you followed the steps in the <a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/tutorial_convert_execute_cnn_model.html">CNN to QNN tutorial</a>), still follow the below steps 1-6 and step 8.4 to set the <code class="docutils literal notranslate"><span class="pre">QNN_MODEL_PATH</span></code> variable.</p>
+</div>
+<ul>
+<li><p><strong>Step 1:</strong> Enter the models directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/Models
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Install dependencies</p>
+<ul>
+<li><p><strong>Step 2.1:</strong> Install numpy and pandas (required by most model frameworks).</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip3<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>pandas
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2.2:</strong> Choose which version of AIMET you need based on your model:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Framework</p></th>
+<th class="head"><p>Package Name</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PyTorch</p></td>
+<td><p><a class="reference external" href="https://pypi.org/project/aimet-torch/">aimet-torch</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>ONNX</p></td>
+<td><p><a class="reference external" href="https://pypi.org/project/aimet-onnx/">aimet-onnx</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Tensorflow</p></td>
+<td><p><a class="reference external" href="https://pypi.org/project/aimet-tensorflow/">aimet-tensorflow</a></p></td>
+<td><p>You may need to directly install the Tensorflow version of <a class="reference external" href="https://github.com/quic/aimet/releases">AIMET from GitHub</a>.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p><strong>Step 2.3:</strong> Install the aimet version you need, for example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pip3</span> <span class="n">install</span> <span class="n">aimet</span><span class="o">-</span><span class="n">torch</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2.4:</strong> Choose which framework files are relevant to you:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Package</p></th>
+<th class="head"><p>Version</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/torch/">PyTorch (torch)</a></p></td>
+<td><p>1.13.1</p></td>
+<td><p>PyTorch is used for building and training deep learning models with a focus on flexibility and speed. Used with .pt files. <strong>Install by downloading the proper binary `here &lt;https://pytorch.org/get-started/previous-versions/#v1130&gt;`__ if pip install does not work.</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/torchvision/">Torchvision (torchvision)</a></p></td>
+<td><p>0.14.1</p></td>
+<td><p>Torchvision is used for computer vision tasks with PyTorch, providing datasets, model architectures, and image transforms.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/tensorflow/">TensorFlow (tensorflow)</a></p></td>
+<td><p>2.10.1</p></td>
+<td><p>Tensorflow is used for building and training machine learning models, particularly deep learning models. Used with .pb files. NOTE: The <code class="docutils literal notranslate"><span class="pre">envcheck</span></code> script will incorrectly say this file is not installed on Ubuntu.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/tflite/">TFLite (tflite)</a></p></td>
+<td><p>2.3.0</p></td>
+<td><p>TFLite is used for running TensorFlow models on mobile and edge devices with optimized performance. Used with .tflite files.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/onnx/">ONNX (onnx)</a></p></td>
+<td><p>1.12.0</p></td>
+<td><p>ONNX stands for Open Neural Network Exchange. It is used for defining and exchanging deep learning models between different frameworks. Used with .onnx files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/onnxruntime/">ONNX Runtime (onnxruntime)</a></p></td>
+<td><p>1.17.1</p></td>
+<td><p>ONNX stands for Open Neural Network Exchange. It is used for running ONNX models with high performance across various hardware platforms. Used with .onnx files.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/onnxsim/">ONNX Simplifier (onnxsim)</a></p></td>
+<td><p>0.4.36</p></td>
+<td><p>Onnxsim is used for simplifying ONNX models to reduce complexity and improve inference efficiency. Used with .onnx files.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p><strong>Step 2.5:</strong> Install the framework specific packages from above, for example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pip3</span> <span class="n">install</span> <span class="n">tensorflow</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 3:</strong> Obtain Your Model</p>
+<p>You will need to install both your model file and input data to test with. You can <a class="reference external" href="https://aihub.qualcomm.com/ecosystem">find models here</a> or bring your own. You’ll likely want a packaged model (like <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code> or <code class="docutils literal notranslate"><span class="pre">.zip</span></code>) to have access to sample input data.</p>
+<ul>
+<li><p><strong>Step 3.1:</strong> Download the model, for example:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/onnx/models/raw/refs/heads/main/validated/vision/classification/efficientnet-lite4/model/efficientnet-lite4-11.tar.gz
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3.2:</strong> Extract the model.</p></li>
+<li><p><strong>Step 3.3:</strong> Download any test data you will want to use.</p></li>
+</ul>
+</li>
+<li><p><strong>Step 4:</strong> Save model path to an environment variable</p>
+<p>In this step we want to save the model path to an environment variable for future use. This is the file that ends in <code class="docutils literal notranslate"><span class="pre">.onnx</span></code>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>MODEL_PATH<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/Models/efficientnet-lite4/efficientnet-lite4.onnx&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 5:</strong> Get model dimensions and name</p>
+<p>Later we will need the model dimensions (ex. <code class="docutils literal notranslate"><span class="pre">1,299,299,1</span></code> for our Tensorflow example) and the name of the layer we want to output during inference (ex. <code class="docutils literal notranslate"><span class="pre">Reshape_1</span></code>). The way to identify these values varies from framework to framework. So, we recommend you use AI to generate a script to help inspect your model files (or hand-code an interpreter using the model framework package).</p>
+<ul>
+<li><p><strong>Step 5.1:</strong> Generate code to inspect your model’s dimensions and layer names.</p>
+<ul>
+<li><p><strong>Step 5.1.1:</strong> Update the “MODEL FRAMEWORK” value and copy this into an AI chat (like ChatGPT) to generate a script you can use to inspect your model:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">MODEL</span> <span class="n">FRAMEWORK</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">INSERT</span> <span class="n">MODEL</span> <span class="n">FRAMEWORK</span> <span class="n">HERE</span><span class="o">&gt;</span>
+<span class="n">TARGET</span> <span class="n">OS</span> <span class="n">TO</span> <span class="n">RUN</span> <span class="n">THIS</span> <span class="n">IN</span><span class="p">:</span> <span class="n">Linux</span> <span class="p">(</span><span class="n">Ubuntu</span><span class="p">)</span>
+
+<span class="n">Please</span> <span class="n">generate</span> <span class="n">a</span> <span class="n">python</span> <span class="n">script</span> <span class="n">to</span> <span class="n">inspect</span> <span class="n">the</span> <span class="n">model</span> <span class="n">dimensions</span> <span class="ow">and</span> <span class="n">layers</span> <span class="k">for</span> <span class="n">my</span> <span class="n">model</span> <span class="n">file</span> <span class="n">that</span> <span class="ow">is</span> <span class="n">using</span> <span class="n">the</span> <span class="n">MODEL</span> <span class="n">FRAMEWORK</span> <span class="n">specified</span> <span class="n">above</span><span class="o">.</span>
+<span class="n">Use</span> <span class="n">the</span> <span class="n">same</span> <span class="n">environment</span> <span class="n">variables</span> <span class="k">as</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">example</span> <span class="n">below</span> <span class="o">-</span> <span class="n">they</span> <span class="n">will</span> <span class="n">be</span> <span class="nb">set</span> <span class="n">to</span> <span class="n">the</span> <span class="n">proper</span> <span class="n">values</span> <span class="k">for</span> <span class="n">my</span> <span class="n">model</span><span class="o">.</span>
+<span class="n">Also</span> <span class="n">use</span> <span class="n">the</span> <span class="n">same</span> <span class="n">output</span> <span class="n">file</span><span class="o">.</span>
+
+<span class="n">Here</span> <span class="ow">is</span> <span class="n">an</span> <span class="n">example</span> <span class="n">of</span> <span class="n">how</span> <span class="n">this</span> <span class="n">script</span> <span class="n">should</span> <span class="n">be</span> <span class="n">implemented</span> <span class="k">for</span> <span class="n">ONNX</span><span class="p">:</span>
+<span class="n">python3</span> <span class="o">-</span><span class="n">c</span> <span class="s2">&quot;import os, onnx, onnxruntime; </span><span class="se">\</span>
+<span class="s2">f = os.environ[&#39;MODEL_PATH&#39;]; </span><span class="se">\</span>
+<span class="s2">m = onnx.load(f); </span><span class="se">\</span>
+<span class="s2">s = onnxruntime.InferenceSession(f); </span><span class="se">\</span>
+<span class="s2">lines = [f&#39;Input: name=</span><span class="si">{i.name}</span><span class="s2">, shape={[d.dim_value for d in i.type.tensor_type.shape.dim]}</span><span class="se">\n</span><span class="s2">&#39; for i in m.graph.input]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">);</span> \
+<span class="nb">open</span><span class="p">(</span><span class="s1">&#39;input_name_and_dim.txt&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 5.1.2:</strong> Run your script to inspect your model file.</p>
+<p>You should be able to find the name and shape later by looking at <code class="docutils literal notranslate"><span class="pre">input_name_and_dim.txt</span></code>.</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 5.2:</strong> Save model dimensions and name to environment variables</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">eval</span><span class="w"> </span><span class="k">$(</span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;s/Input: name=\([^,]*\), shape=\[\(.*\)\]/setenvvar INPUT_NAME &quot;\1&quot;; setenvvar INPUT_DIMENSIONS &quot;\2&quot;/p&#39;</span><span class="w"> </span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span>/input_name_and_dim.txt<span class="k">)</span>
+</pre></div>
+</div>
+<p>You should see the following output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>INPUT_NAME<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>images:0
+INPUT_DIMENSIONS<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span><span class="m">1</span>,<span class="w"> </span><span class="m">224</span>,<span class="w"> </span><span class="m">224</span>,<span class="w"> </span><span class="m">3</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 6:</strong> Create <code class="docutils literal notranslate"><span class="pre">input_list.txt</span></code></p>
+<p>For running the model and performing quantized conversions we need input data. The QNN tools expect this data to be in a raw format, and the paths defined in a text file.</p>
+<ul>
+<li><p><strong>Step 6.1:</strong> Convert inputs to .raw (Optional - may be needed if your inputs are not .raw files)</p>
+<p>This is only required if your input files are protobuf files (<code class="docutils literal notranslate"><span class="pre">.pb</span></code>).</p>
+<ul>
+<li><p><strong>Step 6.1.1:</strong> Update the “MODEL FRAMEWORK” value and copy this into an AI chat (like ChatGPT) to generate a script you can use to convert your input data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">MODEL</span> <span class="n">FRAMEWORK</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">INSERT</span> <span class="n">MODEL</span> <span class="n">FRAMEWORK</span> <span class="n">HERE</span><span class="o">&gt;</span>
+<span class="n">TEST_DATA_FORMAT</span><span class="p">:</span> <span class="n">test_data_set_</span><span class="o">*/</span><span class="n">input_0</span><span class="o">.</span><span class="n">pb</span>
+<span class="n">TARGET</span> <span class="n">OS</span> <span class="n">TO</span> <span class="n">RUN</span> <span class="n">THIS</span> <span class="n">IN</span><span class="p">:</span> <span class="n">Linux</span> <span class="p">(</span><span class="n">Ubuntu</span><span class="p">)</span>
+
+<span class="n">Please</span> <span class="n">generate</span> <span class="n">a</span> <span class="n">python</span> <span class="n">script</span> <span class="n">to</span> <span class="n">convert</span> <span class="nb">input</span> <span class="n">files</span> <span class="k">for</span> <span class="n">my</span> <span class="n">model</span> <span class="n">located</span> <span class="n">at</span> <span class="n">TEST_DATA_FORMAT</span> <span class="n">into</span> <span class="n">the</span> <span class="o">.</span><span class="n">raw</span> <span class="nb">format</span><span class="o">..</span>
+<span class="n">Use</span> <span class="n">the</span> <span class="n">same</span> <span class="n">environment</span> <span class="n">variables</span> <span class="k">as</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">example</span> <span class="n">below</span> <span class="o">-</span> <span class="n">they</span> <span class="n">will</span> <span class="n">be</span> <span class="nb">set</span> <span class="n">to</span> <span class="n">the</span> <span class="n">proper</span> <span class="n">values</span> <span class="k">for</span> <span class="n">my</span> <span class="n">model</span><span class="o">.</span>
+<span class="n">Also</span> <span class="n">use</span> <span class="n">the</span> <span class="n">same</span> <span class="n">output</span> <span class="n">file</span><span class="o">.</span>
+
+<span class="n">Here</span> <span class="ow">is</span> <span class="n">an</span> <span class="n">example</span> <span class="n">of</span> <span class="n">how</span> <span class="n">this</span> <span class="n">script</span> <span class="n">should</span> <span class="n">be</span> <span class="n">implemented</span> <span class="k">for</span> <span class="n">ONNX</span><span class="p">:</span>
+<span class="n">python3</span> <span class="o">-</span><span class="n">c</span> <span class="s1">&#39;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">struct</span><span class="o">,</span><span class="w"> </span><span class="nn">glob</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span>
+<span class="n">model_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;MODEL_PATH&quot;</span><span class="p">]</span>
+<span class="n">base_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">model_path</span><span class="p">)</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_dir</span><span class="p">,</span> <span class="s2">&quot;test_data_set_*/input_0.pb&quot;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">pb</span> <span class="ow">in</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">pattern</span><span class="p">):</span>
+    <span class="n">tensor</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">TensorProto</span><span class="p">()</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">pb</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">tensor</span><span class="o">.</span><span class="n">ParseFromString</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+    <span class="n">arr</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">numpy_helper</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">raw_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">pb</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;.raw&quot;</span>
+    <span class="n">arr</span><span class="o">.</span><span class="n">tofile</span><span class="p">(</span><span class="n">raw_path</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Wrote&quot;</span><span class="p">,</span> <span class="n">raw_path</span><span class="p">,</span> <span class="n">arr</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">arr</span><span class="o">.</span><span class="n">nbytes</span><span class="p">,</span> <span class="s2">&quot;bytes&quot;</span><span class="p">)</span>
+<span class="s1">&#39;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 6.2:</strong> Create an <code class="docutils literal notranslate"><span class="pre">input_list.txt</span></code> file containing every input path</p>
+<p>We need to create a list of inputs (<code class="docutils literal notranslate"><span class="pre">input_list.txt</span></code>) to use for quantization. The following command assumes all directories are input directories containing “input_0.raw”, outputs list to <code class="docutils literal notranslate"><span class="pre">input_list.txt</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;^d&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $9}&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-vE<span class="w"> </span><span class="s1">&#39;^\.\.?$&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-v<span class="w"> </span><span class="nv">dir</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="s1">&#39;{print dir &quot;/&quot; $0 &quot;/input_0.raw&quot;}&#39;</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">/input_list.txt&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 6.3:</strong> Save <code class="docutils literal notranslate"><span class="pre">input_list.txt</span></code> to an environment variable</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_INPUT_LIST<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">/input_list.txt&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 7:</strong> Convert the model</p>
+<p>In this step you must decide if you’d like full precision (usually 32bit) or quantized (usually 8 or 16bit). For DSP and HTP, you MUST use quantized models. Besides that, what you want will generally depend on your use-case.</p>
+<ul>
+<li><p><strong>Option 1:</strong> Full Precision</p>
+<ul>
+<li><p><strong>Step 7.1:</strong> Choose the right converter for your situation</p>
+<ul>
+<li><p><strong>Step 7.1.1:</strong> Based on your model framework, choose which tool matches:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Model Framework</p></th>
+<th class="head"><p>Tool Name</p></th>
+<th class="head"><p>Link to docs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ONNX</p></td>
+<td><p>qnn-onnx-converter</p></td>
+<td><p><a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/general_tools.html#qnn-onnx-converter">Link</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>PyTorch</p></td>
+<td><p>qnn-pytorch-converter</p></td>
+<td><p><a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/general_tools.html#qnn-pytorch-converter">Link</a></p></td>
+</tr>
+<tr class="row-even"><td><p>TensorFlow</p></td>
+<td><p>qnn-tensorflow-converter</p></td>
+<td><p><a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/general_tools.html#qnn-tensorflow-converter">Link</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>TensorFlow Lite</p></td>
+<td><p>qnn-tflite-converter</p></td>
+<td><p><a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/general_tools.html#qnn-tflite-converter">Link</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Other</p></td>
+<td><p>See the Tools page for other options</p></td>
+<td><p><a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/general_tools.html">Link</a></p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p><strong>Step 7.1.2:</strong> Set an environment variable with the tool name by running:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">setenvvar</span> <span class="n">QNN_CONVERTER</span> <span class="s2">&quot;your_converter_name&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 7.2:</strong> Convert the model</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/bin/x86_64-linux-clang/<span class="si">${</span><span class="nv">QNN_CONVERTER</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input_network<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">INPUT_NAME</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">INPUT_DIMENSIONS</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-l<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">INPUT_NAME</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>NHWC<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output_path<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%.*</span><span class="si">}</span><span class="s2">_qnn_model.cpp&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 7.3:</strong> Save path to model for later use</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We don’t want to save the file extension as we’ll be using the variable to reference both the <code class="docutils literal notranslate"><span class="pre">.bin</span></code> and <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> files.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>CONVERTED_PATH<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%.*</span><span class="si">}</span><span class="s2">_qnn_model&quot;</span>
+</pre></div>
+</div>
+<p>You should see the following output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>CONVERTED_PATH<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/efficientnet-lite4_qnn_model
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 2:</strong> Quantized</p>
+<ul>
+<li><p><strong>Step 7.1:</strong> Run the quantized conversion</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/bin/x86_64-linux-clang/qnn-onnx-converter<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input_network<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input_list<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">/input_list.txt&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">INPUT_NAME</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">INPUT_DIMENSIONS</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--weights_bitwidth<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--act_bitwidth<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output_path<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%.*</span><span class="si">}</span><span class="s2">_qnn_quantized_model.cpp&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--float_bitwidth<span class="w"> </span><span class="m">16</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 7.2:</strong> Save path to model for later use</p>
+<p>We don’t want to save the file extension as we’ll be using the variable to reference both the <code class="docutils literal notranslate"><span class="pre">.bin</span></code> and <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> files.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>CONVERTED_PATH<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%.*</span><span class="si">}</span><span class="s2">_qnn_quantized_model&quot;</span>
+</pre></div>
+</div>
+<p>You should see the following output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>CONVERTED_PATH<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/efficientnet-lite4_qnn_model
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 8:</strong> Build your model for your target device</p>
+<ul>
+<li><p><strong>Step 8.1:</strong> Grab the appropriate “target” for your target architecture / platform</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Target</p></th>
+<th class="head"><p>Architecture</p></th>
+<th class="head"><p>OS/Platform</p></th>
+<th class="head"><p>Toolchain</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x86_64-linux-clang</span></code></p></td>
+<td><p>x86_64 (64-bit)</p></td>
+<td><p>Linux</p></td>
+<td><p>Clang</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-android</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>Android</p></td>
+<td><p>Android NDK toolchain</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-qnx</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>QNX</p></td>
+<td><p>QNX SDK toolchain</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-oe-linux-gcc11.2</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>OpenEmbedded Linux</p></td>
+<td><p>GCC 11.2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-oe-linux-gcc9.3</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>OpenEmbedded Linux</p></td>
+<td><p>GCC 9.3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-oe-linux-gcc8.2</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>OpenEmbedded Linux</p></td>
+<td><p>GCC 8.2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-ubuntu-gcc9.4</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>Ubuntu Linux</p></td>
+<td><p>GCC 9.4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aarch64-ubuntu-gcc7.5</span></code></p></td>
+<td><p>ARM64</p></td>
+<td><p>Ubuntu Linux</p></td>
+<td><p>GCC 7.5</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p><strong>Step 8.2:</strong> Save the target to an environment variable</p>
+<p>Ensure you’re using the value you obtained from <strong>Step 7.1</strong> here.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_TARGET<span class="w"> </span><span class="s2">&quot;x86_64-linux-clang&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 8.3:</strong> Build the model library</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/bin/x86_64-linux-clang/qnn-model-lib-generator&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">CONVERTED_PATH</span><span class="si">}</span><span class="s2">.cpp&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-b<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">CONVERTED_PATH</span><span class="si">}</span><span class="s2">.bin&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">**/**model_libs&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-t<span class="w"> </span><span class="si">${</span><span class="nv">QNN_TARGET</span><span class="si">}</span>
+</pre></div>
+</div>
+<p>This will produce a model library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">**/**model_libs/</span><span class="si">${</span><span class="nv">QNN_TARGET</span><span class="si">}</span><span class="s2">**/libefficientnet-lite4_qnn_model.so**&quot;</span>
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/model_libs/x86_64-linux-clang/libefficientnet-lite4_qnn_model.so:<span class="w"> </span>ELF<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>LSB<span class="w"> </span>shared<span class="w"> </span>object,<span class="w"> </span>x86-64,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SYSV<span class="o">)</span>,<span class="w"> </span>dynamically<span class="w"> </span>linked,<span class="w"> </span>BuildID<span class="o">[</span>sha1<span class="o">]=</span>e01f1bdc899414b3c4abfc7730b19ca295b4f577,<span class="w"> </span>stripped
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 8.4:</strong> Save model path</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_MODEL_PATH<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">MODEL_PATH</span><span class="p">%/*</span><span class="si">}</span><span class="s2">**/**model_libs/</span><span class="si">${</span><span class="nv">QNN_TARGET</span><span class="si">}</span><span class="s2">**/libefficientnet-lite4_qnn_model.so**&quot;</span>
+</pre></div>
+</div>
+<p>You should see something like the following output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>QNN_MODEL_PATH<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>/home/qnn/qairt/2.36.0.250627/examples/Models/efficientnet-lite4/model_libs/x86_64-linux-clang/libefficientnet-lite4_qnn_model.so
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="part-3-build-the-qnn-sample-app">
+<h2>Part 3: Build the QNN Sample App<a class="headerlink" href="#part-3-build-the-qnn-sample-app" title="Permalink to this heading">¶</a></h2>
+<p>Now that our environment’s setup, we have the Op Package, and an example model, we’re ready to build the QNN Sample App. The app is installed as part of downloading the QNN SDK.</p>
+<ul>
+<li><p><strong>Step 1:</strong> Enter the <code class="docutils literal notranslate"><span class="pre">Sample</span> <span class="pre">App</span></code> example directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Build the app by following the instructions for one of the below target device architectures:</p>
+<ul>
+<li><p><strong>Option 1:</strong> Linux (x86_64)</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>all_x86
+</pre></div>
+</div>
+<p>This will produce a model library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/Sample App/Sample App/bin/x86_64-linux-clang/qnn-sample-app&quot;</span>
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/home/qnn/qairt/2.36.0.250627/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/x86_64-linux-clang/qnn-sample-app:<span class="w"> </span>ELF<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>LSB<span class="w"> </span>pie<span class="w"> </span>executable,<span class="w"> </span>x86-64,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SYSV<span class="o">)</span>,<span class="w"> </span>dynamically<span class="w"> </span>linked,<span class="w"> </span>interpreter<span class="w"> </span>/lib64/ld-linux-x86-64.so.2,<span class="w"> </span>BuildID<span class="o">[</span>sha1<span class="o">]=</span>caf1c3dd8976d65cd655e2c0f63e16ca5d226772,<span class="w"> </span><span class="k">for</span><span class="w"> </span>GNU/Linux<span class="w"> </span><span class="m">3</span>.2.0,<span class="w"> </span>not<span class="w"> </span>stripped
+</pre></div>
+</div>
+</li>
+<li><p><strong>Option 2:</strong> Android (aarch64)</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>all_android
+</pre></div>
+</div>
+<p>This will produce a model library which can be checked via the <code class="docutils literal notranslate"><span class="pre">file</span></code> command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/Sample App/Sample App/bin/aarch64-android/qnn-sample-app&quot;</span>
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/home/qnn/qairt/2.36.0.250627/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/aarch64-android/qnn-sample-app:<span class="w"> </span>ELF<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>LSB<span class="w"> </span>pie<span class="w"> </span>executable,<span class="w"> </span>ARM<span class="w"> </span>aarch64,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SYSV<span class="o">)</span>,<span class="w"> </span>dynamically<span class="w"> </span>linked,<span class="w"> </span>interpreter<span class="w"> </span>/system/bin/linker64,<span class="w"> </span>BuildID<span class="o">[</span>sha1<span class="o">]=</span>ae36a11b2a42c6640dc74e4a27ba9681e5ae68d3,<span class="w"> </span>stripped
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="part-4-moving-the-app-and-binaries-to-the-target-device">
+<h2>Part 4: Moving the app and binaries to the target device<a class="headerlink" href="#part-4-moving-the-app-and-binaries-to-the-target-device" title="Permalink to this heading">¶</a></h2>
+<p>In this part we’re going to use <code class="docutils literal notranslate"><span class="pre">rsync</span></code> over SSH to transfer files between your devices. Your target device must be running an SSH server, and you’ll need the following:</p>
+<ul>
+<li><p>Target device IP address</p></li>
+<li><p>Target device username</p></li>
+<li><p>Target device password</p></li>
+<li><p><strong>Step 1:</strong> Enter input_list directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="p">%/*</span><span class="si">}</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Set environment variables based on your target device’s OS:</p>
+<ul>
+<li><p><strong>Option 1:</strong> Linux (SSH)</p>
+<p>In this step you’ll set your target machine’s IP and username for transferring later, as well as the destination path. The target user will need SSH access. Ensure you’re replacing the <code class="docutils literal notranslate"><span class="pre">*_GOES_HERE</span></code> snippets with your info.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_TARGET_ADDR<span class="w"> </span>TARGET_IP_GOES_HERE
+setenvvar<span class="w"> </span>QNN_TARGET_USER<span class="w"> </span>TARGET_USER_GOES_HERE
+setenvvar<span class="w"> </span>QNN_TARGET_DEST<span class="w"> </span>/tmp/qnn
+</pre></div>
+</div>
+</li>
+<li><p><strong>Option 2:</strong> Android (adb)</p>
+<p>For Android we only need to set the target for our sample app and related binaries.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenvvar<span class="w"> </span>QNN_TARGET_DEST<span class="w"> </span>/data/local/tmp/qnn
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 3:</strong> Create new input_list file</p>
+<p>We’re moving our files to a new location, this new input_list will contain our new paths.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This assumes that the input data is in the same directory as your input list. If you have data in sub-folders, you will need to modify this.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>awk<span class="w"> </span>-F<span class="s1">&#39;/&#39;</span><span class="w"> </span>-v<span class="w"> </span><span class="nv">dest</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$QNN_TARGET_DEST</span><span class="s2">&quot;</span><span class="w"> </span><span class="s1">&#39;{print dest &quot;/&quot; $(NF-1) &quot;/&quot; $NF}&#39;</span><span class="w"> </span>input_list.txt<span class="w"> </span>&gt;<span class="w"> </span>input_list_target.txt
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 4</strong>: Create environment variable file for target</p>
+<p>We need to create an environment variable file to locate our files on the new machine.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export QNN_INPUT_LIST=</span><span class="si">${</span><span class="nv">QNN_TARGET_DEST</span><span class="si">}</span><span class="s2">/input_list_target.txt&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>./target_env_vars.env
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export QNN_SAMPLE_APP=</span><span class="si">${</span><span class="nv">QNN_TARGET_DEST</span><span class="si">}</span><span class="s2">/qnn-sample-app&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>./target_env_vars.env
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export QNN_MODEL_PATH=</span><span class="si">${</span><span class="nv">QNN_TARGET_DEST</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="p">##*/</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>./target_env_vars.env
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export QNN_OP_PACKAGE=</span><span class="si">${</span><span class="nv">QNN_TARGET_DEST</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="p">##*/</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>./target_env_vars.env
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 5:</strong> Move files to target device</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The following section assumes your input data is within the same directory as your <code class="docutils literal notranslate"><span class="pre">input_list.txt</span></code>.</p>
+</div>
+<p>Pick the proper OS based on your target device:</p>
+<ul>
+<li><p><strong>Option 1:</strong> Linux</p>
+<p>Pick which of the following target backends you are planning on running the sample app on:</p>
+<ul>
+<li><p><strong>Sub-Option 1:</strong> CPU / x86_64</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span>-av<span class="w"> </span><span class="k">$(</span>awk<span class="w"> </span>-F<span class="s1">&#39;/&#39;</span><span class="w"> </span><span class="s1">&#39;{print $(NF-1)}&#39;</span><span class="w"> </span>input_list_target.txt<span class="k">)</span><span class="w"> </span>input_list_target.txt<span class="w"> </span>target_env_vars.env<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/<span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span>/qnn-sample-app<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/<span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span>/libQnnCpu.so<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_TARGET_USER</span><span class="si">}</span>@<span class="si">${</span><span class="nv">QNN_TARGET_ADDR</span><span class="si">}</span>:<span class="si">${</span><span class="nv">QNN_TARGET_DEST</span><span class="si">}</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Sub-Option 2:</strong> GPU</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span>-av<span class="w"> </span><span class="k">$(</span>awk<span class="w"> </span>-F<span class="s1">&#39;/&#39;</span><span class="w"> </span><span class="s1">&#39;{print $(NF-1)}&#39;</span><span class="w"> </span>input_list_target.txt<span class="k">)</span><span class="w"> </span>input_list_target.txt<span class="w"> </span>target_env_vars.env<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/<span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span>/qnn-sample-app<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/<span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span>/libQnnGpu.so<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_TARGET_USER</span><span class="si">}</span>@<span class="si">${</span><span class="nv">QNN_TARGET_ADDR</span><span class="si">}</span>:<span class="si">${</span><span class="nv">QNN_TARGET_DEST</span><span class="si">}</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Sub-Option 3:</strong> HTP (x86 Emulation)</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span>-av<span class="w"> </span><span class="k">$(</span>awk<span class="w"> </span>-F<span class="s1">&#39;/&#39;</span><span class="w"> </span><span class="s1">&#39;{print $(NF-1)}&#39;</span><span class="w"> </span>input_list_target.txt<span class="k">)</span><span class="w"> </span>input_list_target.txt<span class="w"> </span>target_env_vars.env<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/<span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span>/qnn-sample-app<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/<span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span>/libQnnHtp.so<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_TARGET_USER</span><span class="si">}</span>@<span class="si">${</span><span class="nv">QNN_TARGET_ADDR</span><span class="si">}</span>:<span class="si">${</span><span class="nv">QNN_TARGET_DEST</span><span class="si">}</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Sub-Option 4:</strong> HTP (Hexagon)</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span>-av<span class="w"> </span><span class="k">$(</span>awk<span class="w"> </span>-F<span class="s1">&#39;/&#39;</span><span class="w"> </span><span class="s1">&#39;{print $(NF-1)}&#39;</span><span class="w"> </span>input_list_target.txt<span class="k">)</span><span class="w"> </span>input_list_target.txt<span class="w"> </span>target_env_vars.env<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/<span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span>/qnn-sample-app<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/hexagon-v<span class="si">${</span><span class="nv">HEXAGON_VERSION</span><span class="si">}</span>/libQnnHtp.so<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_TARGET_USER</span><span class="si">}</span>@<span class="si">${</span><span class="nv">QNN_TARGET_ADDR</span><span class="si">}</span>:<span class="si">${</span><span class="nv">QNN_TARGET_DEST</span><span class="si">}</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 2:</strong> Android</p>
+<ul>
+<li><p><strong>Step 1:</strong> Create and run this script (<code class="docutils literal notranslate"><span class="pre">android_adb.sh</span></code>) to copy over all the files needed via adb for the sample app:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">DEST</span><span class="o">=</span>/data/local/tmp/qnn
+
+<span class="c1"># Create the target dir</span>
+adb<span class="w"> </span>shell<span class="w"> </span><span class="s2">&quot;mkdir -p </span><span class="nv">$DEST</span><span class="s2">&quot;</span>
+
+<span class="c1"># Push dirs listed in input_list_target.txt</span>
+<span class="k">for</span><span class="w"> </span>dir<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>awk<span class="w"> </span>-F<span class="s1">&#39;/&#39;</span><span class="w"> </span><span class="s1">&#39;{print $(NF-1)}&#39;</span><span class="w"> </span>input_list_target.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>adb<span class="w"> </span>push<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$dir</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DEST</span><span class="s2">/&quot;</span>
+<span class="k">done</span>
+
+<span class="c1"># Push input_list_target.txt and env file</span>
+adb<span class="w"> </span>push<span class="w"> </span>input_list_target.txt<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DEST</span><span class="s2">/&quot;</span>
+adb<span class="w"> </span>push<span class="w"> </span>target_env_vars.env<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DEST</span><span class="s2">/&quot;</span>
+
+<span class="c1"># Push Sample App binary and libQnnCpu.so</span>
+adb<span class="w"> </span>push<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/examples/QNN/Sample App/Sample App/bin/</span><span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span><span class="s2">/qnn-sample-app&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DEST</span><span class="s2">/&quot;</span>
+adb<span class="w"> </span>push<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s2">/lib/</span><span class="si">${</span><span class="nv">QNN_TARGET_ARCH_AND_OS</span><span class="si">}</span><span class="s2">/</span><span class="nv">$1</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DEST</span><span class="s2">/&quot;</span>
+
+<span class="c1"># Push model and op package</span>
+adb<span class="w"> </span>push<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DEST</span><span class="s2">/&quot;</span>
+adb<span class="w"> </span>push<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DEST</span><span class="s2">/&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Pick which of the following target backends you are planning on running the sample app on:</p>
+<ul>
+<li><p><strong>Sub-Option 1:</strong> CPU</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./android_adb.sh<span class="w"> </span>libQnnCpu.so
+</pre></div>
+</div>
+</li>
+<li><p><strong>Sub-Option 2:</strong> GPU</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./android_adb.sh<span class="w"> </span>libQnnGpu.so
+</pre></div>
+</div>
+</li>
+<li><p><strong>Sub-Option 3:</strong> HTP</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./android_adb.sh<span class="w"> </span>libQnnHtp.so
+</pre></div>
+</div>
+</li>
+<li><p><strong>Sub-Option 4:</strong> DSP</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./android_adb.sh<span class="w"> </span>libQnnDsp.so
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="part-5-run-the-qnn-sample-app">
+<h2>Part 5: Run the QNN Sample App<a class="headerlink" href="#part-5-run-the-qnn-sample-app" title="Permalink to this heading">¶</a></h2>
+<p>At this stage we’ll run the app and generate an output. Below are 2 options: <strong>Host</strong> and <strong>Target</strong>.</p>
+<p>If you want to test your changes on your host machine, follow the “Host Machine” steps. If you want to run the sample app on your target device, follow the “On your Target Device” steps.</p>
+<ul>
+<li><p><strong>Option 1:</strong> On your Host Machine (for testing locally)</p>
+<ul>
+<li><p><strong>Step 1:</strong> Enter the Sample App directory.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Run the Sample App.</p>
+<p>Choose based on the target backend you want to run the Sample App on:</p>
+<ul>
+<li><p><strong>Option 1:</strong> CPU</p>
+<ul>
+<li><p><strong>Sub-Option 1:</strong> Linux (x86_64)</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/x86_64-linux-clang/qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/x86_64-linux-clang/libQnnCpu.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+<li><p><strong>Sub-Option 2:</strong> Android (aarch64)</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/aarch64-android/qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/aarch64-android/libQnnCpu.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 2:</strong> GPU (aarch64)</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For GPU we have the following backends:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnGpuNetRunExtensions.so</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnGpuProfilingReader.so</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnGpu.so</span></code></p></li>
+</ul>
+<p>I’m entirely unsure when we’d use the different backends.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/aarch64-android/qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/aarch64-android/libQnnGpu.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+<li><p><strong>Option 3:</strong> HTP</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For HTP we have the following backends:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">libHtpPrepare.so</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnHtpNetRunExtensions.so</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnHtpOptraceProfilingReader.so</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnHtpProfilingReader.so</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnHtpQemu.so</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnHtp.so</span></code></p></li>
+</ul>
+</div>
+<p>Follow the steps corresponding to the type of HTP system you are working with:</p>
+<ul>
+<li><p><strong>Sub-Option 1:</strong> HTP Emulation (x86_64)</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/x86_64-linux-clang/qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/x86_64-linux-clang/libQnnHtp.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+<li><p><strong>Sub-Option 2:</strong> HTP Hexagon V##</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This backend supports Hexagon <code class="docutils literal notranslate"><span class="pre">v68</span></code>, <code class="docutils literal notranslate"><span class="pre">v69</span></code>, <code class="docutils literal notranslate"><span class="pre">v73</span></code>, <code class="docutils literal notranslate"><span class="pre">v75</span></code>, and <code class="docutils literal notranslate"><span class="pre">v79</span></code>.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/x86_64-linux-clang/qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/hexagon-v<span class="si">${</span><span class="nv">HEXAGON_VERSION</span><span class="si">}</span>/libQnnHtp.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+<li><p><strong>Option 3:</strong> HTP ARM (aarch64)</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/aarch64-android/qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/aarch64-android/libQnnHtp.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 4:</strong> DSP (aarch64)</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For DSP we have the following backends:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnDspNetRunExtensions.so</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnDsp.so</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnDspV66CalculatorStub.so</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libQnnDspV66Stub.so</span></code></p></li>
+</ul>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/examples/QNN/Sample<span class="w"> </span>App/Sample<span class="w"> </span>App/bin/aarch64-android/qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span>/lib/aarch64-android/libQnnDsp.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 2:</strong> On your Target Device</p>
+<p>Choose which target backend you want to run the Sample App on:</p>
+<ul>
+<li><p><strong>Option 1:</strong> CPU</p>
+<ul>
+<li><p><strong>Step 1:</strong> Install <code class="docutils literal notranslate"><span class="pre">libc++1</span></code></p>
+<p>This step assumes you’re running Ubuntu 20.04. If not, try heading to <strong>Step 1</strong>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>install<span class="w"> </span>libc++1
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Enter temporary qnn directory</p>
+<p>In <strong>Part 4</strong> we transferred all our required files into <code class="docutils literal notranslate"><span class="pre">$QNN_TARGET_DEST</span></code>, this destination is different on Linux or Android systems.</p>
+<p>Choose the option based on your target device’s OS:</p>
+<ul>
+<li><p><strong>Sub-Option 1:</strong> Linux</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/tmp/qnn
+</pre></div>
+</div>
+</li>
+<li><p><strong>Sub-Option 2:</strong> Android</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/data/local/tmp/qnn
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 3:</strong> Load the environment variables</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>target_env_vars.env
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 4:</strong> Run the sample app</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span>./libQnnCpu.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 2:</strong> GPU</p>
+<ul>
+<li><p><strong>Step 1:</strong> Enter temporary qnn directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/data/local/tmp/qnn
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Load the environment variables</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>target_env_vars.env
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3:</strong> Run the sample app</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span>./libQnnGpu.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 3:</strong> HTP</p>
+<ul>
+<li><p><strong>Step 1:</strong> Enter temporary qnn directory</p>
+<p>In <strong>Part 4</strong> we transferred all our required files into <code class="docutils literal notranslate"><span class="pre">$QNN_TARGET_DEST</span></code>, this destination is different on Linux or Android systems.</p>
+<p>Choose the option based on your target device’s OS:</p>
+<ul>
+<li><p><strong>Option 1:</strong> Linux</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/tmp/qnn
+</pre></div>
+</div>
+</li>
+<li><p><strong>Option 2:</strong> Android</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/data/local/tmp/qnn
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Step 2:</strong> Load the environment variables</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>target_env_vars.env
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3:</strong> Run the sample app</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span>./libQnnHtp.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>Option 4:</strong> DSP</p>
+<ul>
+<li><p><strong>Step 1:</strong> Enter temporary qnn directory</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/data/local/tmp/qnn
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 2:</strong> Load the environment variables</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>target_env_vars.env
+</pre></div>
+</div>
+</li>
+<li><p><strong>Step 3:</strong> Run the sample app</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./qnn-sample-app<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--backend<span class="w"> </span>./libQnnDsp.so<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--model<span class="w"> </span><span class="si">${</span><span class="nv">QNN_MODEL_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--input_list<span class="w"> </span><span class="si">${</span><span class="nv">QNN_INPUT_LIST</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>--op_packages<span class="w"> </span><span class="si">${</span><span class="nv">QNN_OP_PACKAGE</span><span class="si">}</span>:QnnOpPackage_interfaceProvider
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="conclusion">
+<h2>Conclusion<a class="headerlink" href="#conclusion" title="Permalink to this heading">¶</a></h2>
+<p>With that, you have successfully ran the Sample App on your target device!</p>
+<p>The next steps are to:</p>
+<ol class="arabic simple">
+<li><p>Inspect the source code for the Sample App in order to understand how it uses the QNN API to interact with your model.</p></li>
+<li><p>Integrate similar logic into your on-target application to use your model.</p>
+<ol class="arabic simple">
+<li><p>You can also build off of the Sample App if you don’t have a pre-existing application.</p></li>
+</ol>
+</li>
+</ol>
+<p>You will likely need to leverage the API section to look up what various functions do.</p>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="../sample_app.html" class="btn btn-neutral float-right" title="Sample App Tutorial" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="qnn_tutorial_windows_host_windows_target.html" class="btn btn-neutral float-left" title="CNN to QNN for Windows Host on Windows Target" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2025, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

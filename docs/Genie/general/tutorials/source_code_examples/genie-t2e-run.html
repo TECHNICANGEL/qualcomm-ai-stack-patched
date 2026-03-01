@@ -1,0 +1,281 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>genie-t2e-run Sample Code Tutorial &mdash; Qualcomm® Gen AI Inference Extensions</title>
+  
+
+  
+  <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../../../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../../" src="../../../_static/documentation_options.js"></script>
+        <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js"></script>
+        <script src="../../../_static/jquery.js"></script>
+        <script src="../../../_static/underscore.js"></script>
+        <script src="../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../../_static/doctools.js"></script>
+        <script src="../../../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../../../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Sample genie-app tutorial" href="genie-app.html" />
+    <link rel="prev" title="genie-t2t-run Sample Code Tutorial" href="genie-t2t-run.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../../index.html" class="icon icon-home"> Qualcomm® Gen AI Inference Extensions
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction/introduction.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../setup.html">Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to_use_genie.html">How to Use Genie</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="source_code_examples.html">Source Code Examples</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="library.html">libGenie.so and Genie.dll</a></li>
+<li class="toctree-l3"><a class="reference internal" href="genie-t2t-run.html">genie-t2t-run</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">genie-t2e-run</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prerequisite">Prerequisite</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#building-genie-t2e-run">Building genie-t2e-run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#executing-genie-t2e-run">Executing genie-t2e-run</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="genie-app.html">genie-app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="genai_model.html">Gen AI Transformer Model Library</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../dialog/dialog.html">Genie Dialog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../embedding/embedding.html">Genie Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../engine/engine.html">Genie Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logger/logger.html">Genie Log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profile/profile.html">Genie Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/pipeline.html">Genie Pipeline</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../library/library.html">Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/tools.html">Tools</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Qualcomm® Gen AI Inference Extensions</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../tutorials.html">Tutorials</a> &raquo;</li>
+        
+          <li><a href="source_code_examples.html">Source Code Examples</a> &raquo;</li>
+        
+      <li>genie-t2e-run Sample Code Tutorial</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="genie-t2e-run-sample-code-tutorial">
+<h1>genie-t2e-run Sample Code Tutorial<a class="headerlink" href="#genie-t2e-run-sample-code-tutorial" title="Permalink to this heading">¶</a></h1>
+<div class="section" id="prerequisite">
+<h2>Prerequisite<a class="headerlink" href="#prerequisite" title="Permalink to this heading">¶</a></h2>
+<p><strong>Linux</strong>: Building <em>genie-t2e-run</em> is independent of <em>libGenie.so</em> and these targets can be built in any order. However, <em>libGenie.so</em> will be required for the successful execution of <em>genie-t2e-run</em></p>
+<p><strong>Windows</strong>: Building <em>genie-t2e-run.exe</em> is dependent of <em>Genie.lib</em>. Prior to building <em>genie-t2e-run.exe</em>, we must first copy <em>Genie.lib</em> to the build app’s directory to ensure the linker is able to locate this dependency.</p>
+</div>
+<div class="section" id="building-genie-t2e-run">
+<h2>Building genie-t2e-run<a class="headerlink" href="#building-genie-t2e-run" title="Permalink to this heading">¶</a></h2>
+<p><strong>x86</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">SDK_ROOT</span><span class="si">}</span>/examples/Genie/genie-t2e-run
+make<span class="w"> </span>x86
+</pre></div>
+</div>
+<p>After executing make as shown above, you should be able to see <strong>genie-t2e-run</strong> in <code class="docutils literal notranslate"><span class="pre">bin/x86_64-linux-clang</span></code></p>
+<p><strong>Android</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">SDK_ROOT</span><span class="si">}</span>/examples/Genie/genie-t2e-run
+make<span class="w"> </span>android
+</pre></div>
+</div>
+<p>After executing make as shown above, you should be able to see <strong>genie-t2e-run</strong> in <code class="docutils literal notranslate"><span class="pre">bin/aarch64-android</span></code></p>
+<p><strong>Windows</strong></p>
+<p>Open the <strong>Developer Command Prompt for Visual Studio</strong> and run the following commands:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd </span><span class="p">${</span><span class="n">SDK_ROOT</span><span class="p">}/</span><span class="n">examples</span><span class="p">/</span><span class="n">Genie</span><span class="p">/</span><span class="n">genie-t2e-run</span>
+<span class="n">mkdir</span> <span class="n">build</span> <span class="p">&amp;</span> <span class="nb">cd </span><span class="n">build</span>
+<span class="n">cmake</span> <span class="p">../</span> <span class="n">-A</span> <span class="p">&lt;</span><span class="n">x64</span><span class="p">,</span> <span class="n">ARM64</span><span class="p">&gt;</span>
+<span class="n">cmake</span> <span class="p">-</span><span class="n">-build</span> <span class="p">./</span> <span class="p">-</span><span class="n">-config</span> <span class="n">Release</span>
+</pre></div>
+</div>
+<p>After executing CMake as shown above, you should be able to see <strong>genie-t2e-run.exe</strong> in <code class="docutils literal notranslate"><span class="pre">bin/Release</span></code></p>
+</div>
+<div class="section" id="executing-genie-t2e-run">
+<h2>Executing genie-t2e-run<a class="headerlink" href="#executing-genie-t2e-run" title="Permalink to this heading">¶</a></h2>
+<p>You can follow <strong>QNN GenAITransformer backend workflow</strong> and <strong>QNN HTP backend workflow</strong> for the instructions to run on CPU and HTP respectively.</p>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="genie-app.html" class="btn btn-neutral float-right" title="Sample genie-app tutorial" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="genie-t2t-run.html" class="btn btn-neutral float-left" title="genie-t2t-run Sample Code Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2024, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

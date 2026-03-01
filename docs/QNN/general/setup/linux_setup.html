@@ -1,0 +1,826 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Linux Setup &mdash; Qualcomm® AI Engine Direct</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Windows Setup" href="windows_setup.html" />
+    <link rel="prev" title="Setup" href="../setup.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> Qualcomm® AI Engine Direct
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../setup.html">Setup</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Linux Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#instructions-for-linux-host-ubuntu-wsl-and-other-distros">Instructions for Linux Host (Ubuntu, WSL, and other distros)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-1-install-qualcomm-ai-engine-direct-aka-the-qnn-sdk">Step 1: Install Qualcomm AI Engine Direct (aka the “QNN SDK”)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#set-up-your-environment">Set up your environment</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-2-install-qnn-sdk-dependencies">Step 2: Install QNN SDK dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-3-install-model-frameworks">Step 3: Install Model Frameworks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-4-install-target-device-os-specific-toolchain-code">Step 4: Install Target Device OS-Specific Toolchain Code</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#working-with-an-android-target-device">Working with an Android Target Device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#working-with-a-linux-target-device">Working with a Linux Target Device</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-5-install-dependencies-for-target-hardware-processors">Step 5: Install Dependencies for Target Hardware Processors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#cpu-central-processing-unit">CPU (Central Processing Unit)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gpu-graphical-processing-unit">GPU (Graphical Processing Unit)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#htp-and-dsp">HTP and DSP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lpai-low-power-ai">LPAI (Low Power AI)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-6-optional-additional-packages">Step 6 (Optional): Additional Packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="windows_setup.html">Windows Setup</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../backend.html">Backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../op_packages.html">Op Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../converters.html">Converters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quantization.html">Quantization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../applyencodings.html">QAIRT Quantization Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operations.html">Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tflite_delegate.html">QNN TFLite Delegate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../revision_history.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Qualcomm® AI Engine Direct</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../setup.html">Setup</a> &raquo;</li>
+        
+      <li>Linux Setup</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="linux-setup">
+<h1>Linux Setup<a class="headerlink" href="#linux-setup" title="Permalink to this heading">¶</a></h1>
+<div class="section" id="instructions-for-linux-host-ubuntu-wsl-and-other-distros">
+<span id="id1"></span><h2>Instructions for Linux Host (Ubuntu, WSL, and other distros)<a class="headerlink" href="#instructions-for-linux-host-ubuntu-wsl-and-other-distros" title="Permalink to this heading">¶</a></h2>
+<p>Follow these instructions to install the Qualcomm AI Engine Direct SDK <strong>(commonly referred to as the QNN SDK)</strong> and all necessary dependencies.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This guide is for a host machine running Linux. Ubuntu 22.04 and Ubuntu 20.04 are the supported OS versions. If you are using a Windows machine, please follow the instructions for a Windows setup, <a class="reference internal" href="windows_setup.html"><span class="doc">here</span></a></p>
+</div>
+<p>The QNN SDK allows you to convert an AI model (e.g., a <code class="docutils literal notranslate"><span class="pre">.pt</span></code> model from PyTorch) into instructions that can be run on a target device’s various processing units (CPU, GPU, HTP, cDSP, or LPAI).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To learn about acronyms which are new to you, see the <span class="xref std std-doc">glossary</span>.</p>
+</div>
+<p>You will need the following to use the QNN SDK:</p>
+<blockquote>
+<div><p>Step 1: The QNN SDK binary and its immediate dependencies.</p>
+<p>Step 2: Install QNN SDK Dependencies</p>
+<p>Step 3: Install model frameworks to interpret your AI model files. (e.g., <code class="docutils literal notranslate"><span class="pre">PyTorch</span></code>)</p>
+<p>Step 4: Install Target Device OS-Specific Tool Chain Code</p>
+<p>Step 5: Install Dependencies for Target Hardware Processors</p>
+<p>Step 6 (Optional step): Additional Packages for Evaluating Model Accuracy.</p>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This guide contains many recommendations about specific versions of code to use that have been verified to work.
+Other versions of those dependencies may or may not work, so use them at your own risk.</p>
+</div>
+</div>
+<div class="section" id="step-1-install-qualcomm-ai-engine-direct-aka-the-qnn-sdk">
+<h2>Step 1: Install Qualcomm AI Engine Direct (aka the “QNN SDK”)<a class="headerlink" href="#step-1-install-qualcomm-ai-engine-direct-aka-the-qnn-sdk" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Go to the QNN SDK product page: <a class="reference external" href="https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk">https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk</a></p></li>
+<li><p>Click “Get Software” to download the QNN SDK</p>
+<ol class="loweralpha simple">
+<li><p>Note: The QNN SDK is ~2 GB when unzipped.</p></li>
+</ol>
+</li>
+<li><p>Unzip the downloaded SDK.</p>
+<ol class="loweralpha simple">
+<li><p>The zipped file should have a name like <code class="docutils literal notranslate"><span class="pre">v2.22.6.240515</span></code>.</p></li>
+<li><p>When unzipped, the folder will contain a folder named <code class="docutils literal notranslate"><span class="pre">qairt</span></code> with a sub-folder that has a very similar name to the top-level folder like <code class="docutils literal notranslate"><span class="pre">2.22.6.240515</span></code>.</p></li>
+</ol>
+</li>
+</ol>
+<div class="section" id="set-up-your-environment">
+<h3>Set up your environment<a class="headerlink" href="#set-up-your-environment" title="Permalink to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Open a terminal.</p></li>
+<li><p>Navigate to <code class="docutils literal notranslate"><span class="pre">qairt/&lt;SDK_VERSION&gt;</span></code> inside the unzipped QNN SDK.</p>
+<ol class="loweralpha simple">
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;SDK_VERSION&gt;</span></code> with the name of the file directly under <code class="docutils literal notranslate"><span class="pre">qairt</span></code> - it should look something like <code class="docutils literal notranslate"><span class="pre">2.22.6.240515</span></code>.</p></li>
+</ol>
+</li>
+<li><p>Setup the environment using the below commands:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Run<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>bin
+Run<span class="w"> </span><span class="nb">source</span><span class="w"> </span>./envsetup.sh
+</pre></div>
+</div>
+<p>This will automatically set the environment variable <code class="docutils literal notranslate"><span class="pre">QAIRT_SDK_ROOT</span></code> which points to this SDK.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">envsetup.sh</span></code> script only updates environment variables for the current terminal session.
+If you need to set <code class="docutils literal notranslate"><span class="pre">QAIRT_SDK_ROOT</span></code> again, then just re-run this script. Alternatively, consider
+persisting the environment variables set by the script to your shell environment.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The QNN_SDK_ROOT and SNPE_ROOT environment variables are currently set to QAIRT_SDK_ROOT for backwards
+compatibility. They will be deprecated in favor of QAIRT_SDK_ROOT in a future release. Please update any
+relevant workflows to use QAIRT_SDK_ROOT instead of QNN_SDK_ROOT or SNPE_ROOT.</p>
+</div>
+</div></blockquote>
+</li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">${QAIRT_SDK_ROOT}/bin/check-linux-dependency.sh</span></code>.</p>
+<blockquote>
+<div><p>This will install the Linux build tools.</p>
+<p>When you have installed all the necessary dependencies, the script will say “Done!!”.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As the script is running, you will have to confirm additional downloads by pressing “Enter”.
+The script may take several minutes to complete.</p>
+</div>
+</div></blockquote>
+</li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">${QAIRT_SDK_ROOT}/bin/envcheck</span> <span class="pre">-c</span></code>.</p>
+<blockquote>
+<div><p>This will verify that you have installed the required toolchain successfully.</p>
+</div></blockquote>
+</li>
+</ol>
+</div>
+</div>
+<div class="section" id="step-2-install-qnn-sdk-dependencies">
+<h2>Step 2: Install QNN SDK dependencies<a class="headerlink" href="#step-2-install-qnn-sdk-dependencies" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Install python 3.10 by running the following commands:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>python3.10<span class="w"> </span>python3-distutils<span class="w"> </span>libpython3.10
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Verify the installation worked by running:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>--version
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Ensure you have Python 3.10. The QNN SDK was verified with Python version 3.10.4.</p>
+</div>
+</div></blockquote>
+</li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">${QAIRT_SDK_ROOT}</span></code>.</p></li>
+<li><p>Install <code class="docutils literal notranslate"><span class="pre">python3.10-venv</span></code> if you don’t have it installed already by running:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.10-venv
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Run the following command to create and activate a new virtual environment (you may rename <code class="docutils literal notranslate"><span class="pre">MY_ENV_NAME</span></code> to any name you prefer):</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>MY_ENV_NAME<span class="w"> </span>--without-pip
+<span class="nb">source</span><span class="w"> </span>MY_ENV_NAME/bin/activate
+python3<span class="w"> </span>-m<span class="w"> </span>ensurepip<span class="w"> </span>--upgrade
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>We have to use the flag <code class="docutils literal notranslate"><span class="pre">--without-pip</span></code> on Debian/Ubuntu systems to avoid a crash since venv
+will call <code class="docutils literal notranslate"><span class="pre">ensurepip</span></code> at the system level (which is disabled on Debian/Ubuntu). Once we activate
+our venv, we can then safely call <code class="docutils literal notranslate"><span class="pre">ensurepip</span></code> to create a local pip for installing packages.</p>
+</div>
+</div></blockquote>
+</li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">pip3</span></code> to verify that the virtual environment has a local version of <code class="docutils literal notranslate"><span class="pre">pip3</span></code>.</p>
+<blockquote>
+<div><p>You should see a path that is inside your virtual environment (Ex. <code class="docutils literal notranslate"><span class="pre">/MY_ENV_NAME/bin/pip3</span></code>)</p>
+</div></blockquote>
+</li>
+<li><p>Update all dependencies by running the following command:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QAIRT_SDK_ROOT</span><span class="si">}</span><span class="s2">/bin/check-python-dependency&quot;</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you run into an error with a specific version of a package, run <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">PACKAGE_NAME</span></code>
+to get a more up-to-date version of the package then re-run the above script.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The above installs all required. To install optional packages pass <code class="docutils literal notranslate"><span class="pre">-o|--with-optional</span></code></p>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</div>
+<div class="section" id="step-3-install-model-frameworks">
+<h2>Step 3: Install Model Frameworks<a class="headerlink" href="#step-3-install-model-frameworks" title="Permalink to this heading">¶</a></h2>
+<p>QNN supports the following model frameworks.</p>
+<p>Install the ones that are relevant for the AI model files you want to use.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>You do not need to install <strong>all</strong> packages here.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can install a package by running <code class="docutils literal notranslate"><span class="pre">pip3</span> <span class="pre">install</span> <span class="pre">package==version</span></code>.
+e.g., <code class="docutils literal notranslate"><span class="pre">pip3</span> <span class="pre">install</span> <span class="pre">torch==1.13.1</span></code></p>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Package</p></th>
+<th class="head"><p>Version</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/torch/">torch (SNPE/QNN)</a></p></td>
+<td><p>1.13.1</p></td>
+<td><p>PyTorch is used for building and training deep learning models with a focus on flexibility and speed. Used with .pt files.
+Install by downloading the proper binary from <a class="reference external" href="https://pytorch.org/get-started/previous-versions/#v1130">PyTorch previous versions</a> if pip install does not work.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/torch/">torch (QAIRT)</a></p></td>
+<td><p>2.4.0</p></td>
+<td><p>PyTorch is used for building and training deep learning models with a focus on flexibility and speed. Used with .pt files.
+Install by downloading the proper binary from <a class="reference external" href="https://pytorch.org/get-started/previous-versions/#v240">PyTorch previous versions</a> if pip install does not work.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/torchvision/">torchvision</a></p></td>
+<td><p>0.14.1 (SNPE/QNN) / 0.19.0 (QAIRT)</p></td>
+<td><p>Torchvision is used for computer vision tasks with PyTorch, providing datasets, model architectures, and image transforms.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/tensorflow/">tensorflow</a></p></td>
+<td><p>2.10.1</p></td>
+<td><p>TensorFlow is used for building and training machine learning models, particularly deep learning models. Used with .pb files.
+.. note:: The envcheck script will incorrectly say this file is not installed on Ubuntu.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/tflite/">tflite</a></p></td>
+<td><p>2.18.0</p></td>
+<td><p>TFLite is used for running TensorFlow models on mobile and edge devices with optimized performance. Used with .tflite files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/onnx/">onnx</a></p></td>
+<td><p>1.17.0</p></td>
+<td><p>ONNX stands for Open Neural Network Exchange. It is used for defining and exchanging deep learning models between different frameworks. Used with .onnx files.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/onnxruntime/">onnxruntime</a></p></td>
+<td><p>for ubuntu22.04 - 1.22.0, for ubuntu20.04 - 1.19.2</p></td>
+<td><p>ONNX stands for Open Neural Network Exchange. It is used for running ONNX models with high performance across various hardware platforms. Used with .onnx files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/onnxsim/">onnxsim</a></p></td>
+<td><p>0.4.36</p></td>
+<td><p>Onnxsim is used for simplifying ONNX models to reduce complexity and improve inference efficiency. Used with .onnx files.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can verify your installation by calling <code class="docutils literal notranslate"><span class="pre">${QAIRT_SDK_ROOT}/bin/envcheck</span> <span class="pre">-a</span></code> which will check to see whether these dependencies are installed.
+These are optional, so just verify that the dependencies you intended to install are actually installed.</p>
+</div>
+</div>
+<div class="section" id="step-4-install-target-device-os-specific-toolchain-code">
+<h2>Step 4: Install Target Device OS-Specific Toolchain Code<a class="headerlink" href="#step-4-install-target-device-os-specific-toolchain-code" title="Permalink to this heading">¶</a></h2>
+<p>Depending on the target device’s operating system, there may be additional installation requirements.</p>
+<div class="section" id="working-with-an-android-target-device">
+<span id="android-target"></span><h3>Working with an Android Target Device<a class="headerlink" href="#working-with-an-android-target-device" title="Permalink to this heading">¶</a></h3>
+<p>For working with Android devices, you will need to install a corresponding Android NDK (Native Developer Kit). You can install the recommended version (Android NDK version <code class="docutils literal notranslate"><span class="pre">r26c</span></code>) by following these steps:</p>
+<ol class="arabic">
+<li><p>Download the Android NDK: <a class="reference external" href="https://dl.google.com/android/repository/android-ndk-r26c-linux.zip">Android NDK r26c</a></p></li>
+<li><p>Unzip the file.</p>
+<blockquote>
+<div><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If your environment is in WSL, the Android NDK must be unzipped under $HOME with the WSL <code class="docutils literal notranslate"><span class="pre">unzip</span></code> command.</p>
+</div>
+</div></blockquote>
+</li>
+<li><p>Open a terminal.</p></li>
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;path-to-your-android-ndk-root-folder&gt;</span></code> with the path to the unzipped <code class="docutils literal notranslate"><span class="pre">android-ndk-r26c</span></code> folder then run:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export ANDROID_NDK_ROOT=&quot;&lt;path-to-your-android-ndk-root-folder&gt;&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Add the location of the unzipped file to your PATH by running:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export PATH=&quot;${ANDROID_NDK_ROOT}:${PATH}&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Verify your environment variables by running:</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QAIRT_SDK_ROOT</span><span class="si">}</span>/bin/envcheck<span class="w"> </span>-n
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</div>
+<div class="section" id="working-with-a-linux-target-device">
+<h3>Working with a Linux Target Device<a class="headerlink" href="#working-with-a-linux-target-device" title="Permalink to this heading">¶</a></h3>
+<p>For Linux target devices, you will likely need to use clang++14 to build models for them using the QNN SDK. Later versions may work but have not been verified.</p>
+<p>You can verify if you have <code class="docutils literal notranslate"><span class="pre">clang++14</span></code> by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QAIRT_SDK_ROOT</span><span class="si">}</span>/bin/envcheck<span class="w"> </span>-c
+</pre></div>
+</div>
+<p>If not, please install clang++14 from LLVM: <a class="reference external" href="https://clang.llvm.org/cxx_status.html">Clang++14</a></p>
+</div>
+</div>
+<div class="section" id="step-5-install-dependencies-for-target-hardware-processors">
+<h2>Step 5: Install Dependencies for Target Hardware Processors<a class="headerlink" href="#step-5-install-dependencies-for-target-hardware-processors" title="Permalink to this heading">¶</a></h2>
+<p>Some of the target processors (CPU, GPU, HTP, cDSP, or HTA) require additional dependencies to build models.</p>
+<div class="section" id="cpu-central-processing-unit">
+<h3>CPU (Central Processing Unit)<a class="headerlink" href="#cpu-central-processing-unit" title="Permalink to this heading">¶</a></h3>
+<p>The x86_64 targets are built using clang-14. If working with this kind of target, please install clang++14 from LLVM: <a class="reference external" href="https://clang.llvm.org/cxx_status.html">Clang++14</a></p>
+<p>The ARM CPU targets are built using the Android NDK (see <a class="reference internal" href="#android-target"><span class="std std-ref">working with an Android target</span></a>).</p>
+</div>
+<div class="section" id="gpu-graphical-processing-unit">
+<h3>GPU (Graphical Processing Unit)<a class="headerlink" href="#gpu-graphical-processing-unit" title="Permalink to this heading">¶</a></h3>
+<p>The GPU backend kernels are written based on OpenCL. The GPU operations must be implemented based on OpenCL headers with a minimum version of OpenCL 1.2.</p>
+</div>
+<div class="section" id="htp-and-dsp">
+<h3>HTP and DSP<a class="headerlink" href="#htp-and-dsp" title="Permalink to this heading">¶</a></h3>
+<p>Compiling for both HTP and DSP hardware requires the use of the Qualcomm Hexagon SDK and Hexagon SDK Tools which you can install by following these steps.</p>
+<ol class="arabic">
+<li><p>If you do not already have Qualcomm Package Manager 3 (QPM3) installed, install it by following the steps below:</p>
+<ol class="loweralpha">
+<li><p>Sign into <a class="reference external" href="https://qpm.qualcomm.com/#/main/tools/details/QPM3">Qualcomm Package Manager 3</a></p>
+<blockquote>
+<div><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>You may have to reclick the link after logging in to have it load properly.</p>
+</div>
+</div></blockquote>
+</li>
+<li><p>Download the Linux version of Qualcomm Package Manager 3 (QPM3).</p></li>
+<li><p>Open the installer and click “Install”.</p></li>
+<li><p>Once installed, open “Qualcomm Package Manager”.</p>
+<ol class="lowerroman simple">
+<li><p>For Ubuntu, click “Activities” and search for “Qualcomm” then click the blue application.</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><p>Start QPM3 by running the QPM3 executable.</p></li>
+<li><p>Create a Qualcomm account or log in to your existing one when prompted by QPM3.</p></li>
+<li><p>Once logged in to QPM3, click on “Tools.”</p></li>
+<li><p>Search for “Hexagon SDK” and download the proper version for your target device.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can find the “Hexagon Architecture” of your chip by looking up your chip type in the
+<a class="reference internal" href="../overview.html#tbl-supported-snapdragon-devices"><span class="std std-ref">supported Snapdragon devices” table</span></a>.</p>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Backend</p></th>
+<th class="head"><p>Hexagon Architecture</p></th>
+<th class="head"><p>Hexagon SDK Version</p></th>
+<th class="head"><p>Additional Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HTP</p></td>
+<td><p>V75</p></td>
+<td><p>5.4.0</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>HTP</p></td>
+<td><p>V73</p></td>
+<td><p>5.4.0</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>HTP</p></td>
+<td><p>V69</p></td>
+<td><p>4.3.0</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>HTP</p></td>
+<td><p>V68</p></td>
+<td><p>4.2.0 (5.4.0 for Automotive platform)</p></td>
+<td><p>Not pre-packaged with Hexagon 4.2.0 SDK Tools.</p></td>
+</tr>
+<tr class="row-even"><td><p>DSP</p></td>
+<td><p>V66</p></td>
+<td><p>4.1.0</p></td>
+<td><p>Not pre-packaged with Hexagon SDK Tools.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DSP</p></td>
+<td><p>V65</p></td>
+<td><p>3.5.2</p></td>
+<td><p>Must be downloaded manually
+<a class="reference external" href="https://developer.qualcomm.com/software/hexagon-dsp-sdk/tools">Hexagon DSP SDK Tools</a>
+instead of from QPM3. Not pre-packaged with Hexagon SDK Tools.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Hexagon SDK Tools version 8.4.09/8.4.06/8.3.07 is <strong>not</strong> currently pre-packaged into Hexagon SDK
+version 4.2.0/4.1.0/3.5.2 respectively. It needs to be downloaded separately and placed at the
+location <code class="docutils literal notranslate"><span class="pre">$HEXAGON_SDK_ROOT/tools/HEXAGON_Tools/</span></code>.</p>
+</div>
+</li>
+<li><p>Search for “Hexagon Tools” and download the proper version for your target device.</p>
+<p>Based on your device’s architecture version, use the following table to determine which versions to download.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can find the “Hexagon Architecture” of your chip by looking it up in the
+<a class="reference internal" href="../overview.html#tbl-supported-snapdragon-devices"><span class="std std-ref">supported Snapdragon devices” table</span></a>.</p>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Backend</p></th>
+<th class="head"><p>Hexagon Architecture</p></th>
+<th class="head"><p>Hexagon Tools Version</p></th>
+<th class="head"><p>Additional Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HTP</p></td>
+<td><p>V75</p></td>
+<td><p>8.7.03</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>HTP</p></td>
+<td><p>V73</p></td>
+<td><p>8.6.02</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>HTP</p></td>
+<td><p>V69</p></td>
+<td><p>8.5.03</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>HTP</p></td>
+<td><p>V68</p></td>
+<td><p>8.4.09</p></td>
+<td><p>Not pre-packaged with Hexagon 4.2.0 SDK Tools.</p></td>
+</tr>
+<tr class="row-even"><td><p>DSP</p></td>
+<td><p>V66</p></td>
+<td><p>8.4.06</p></td>
+<td><p>Not pre-packaged.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DSP</p></td>
+<td><p>V65</p></td>
+<td><p>8.3.07</p></td>
+<td><p>Not pre-packaged.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Hexagon SDK Tools version 8.4.09/8.4.06/8.3.07 is <strong>not</strong> currently pre-packaged into
+Hexagon SDK version 4.2.0/4.1.0/3.5.2 respectively. It needs to be downloaded separately
+and placed at the location <code class="docutils literal notranslate"><span class="pre">$HEXAGON_SDK_ROOT/tools/HEXAGON_Tools/</span></code>.</p>
+</div>
+</li>
+<li><p>Install clang++ so you can compile code for HTP/DSP hardware.</p></li>
+<li><p>Follow the instructions at <code class="docutils literal notranslate"><span class="pre">$HEXAGON_SDK_ROOT/docs/readme.html</span></code>
+(where <code class="docutils literal notranslate"><span class="pre">$HEXAGON_SDK_ROOT</span></code> is the location of the Hexagon SDK installation).</p></li>
+</ol>
+</div>
+<div class="section" id="lpai-low-power-ai">
+<h3>LPAI (Low Power AI)<a class="headerlink" href="#lpai-low-power-ai" title="Permalink to this heading">¶</a></h3>
+<p>The LPAI backend is designed for offline model preparation only. In order to use QNN with LPAI,
+you must download the LPAI code using Qualcomm Package Manager.</p>
+<ol class="arabic">
+<li><p>If you do not already have Qualcomm Package Manager 3 (QPM3) installed, install it by following the steps below:</p>
+<ol class="loweralpha">
+<li><p>Sign into <a class="reference external" href="https://qpm.qualcomm.com/#/main/tools/details/QPM3">Qualcomm Package Manager 3</a></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>You may have to reclick the link after logging in to have it load properly.</p>
+</div>
+</li>
+<li><p>Download the Linux version of Qualcomm Package Manager 3 (QPM3).</p></li>
+</ol>
+</li>
+<li><p>Start QPM3 by running the QPM3 executable.</p></li>
+<li><p>Create a Qualcomm account or log in to your existing one when prompted.</p></li>
+<li><p>Once logged in to the Qualcomm Package Manager, open the “Tools” category.</p></li>
+<li><p>Search for “LPAI” and click the “Extract” button.</p>
+<ol class="loweralpha">
+<li><p>This will attempt to install the LPAI code, <strong>but will likely fail</strong> because it is missing the Hexagon SDK dependency.</p></li>
+<li><p>Use the error message to determine which version of the Hexagon SDK you need to install first.</p>
+<ol class="lowerroman simple">
+<li><p>e.g., For v2.4.0 of the LPAI code, it requires version 5.x of the Hexagon SDK.</p></li>
+</ol>
+</li>
+<li><p>Install the necessary version of the Hexagon SDK.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If an installation fails because QPM3 cannot access a folder, move the installation path to one which does not require sudo access.</p>
+</div>
+</li>
+<li><p>Then re-install the LPAI code.</p></li>
+</ol>
+</li>
+</ol>
+</div>
+</div>
+<div class="section" id="step-6-optional-additional-packages">
+<h2>Step 6 (Optional): Additional Packages<a class="headerlink" href="#step-6-optional-additional-packages" title="Permalink to this heading">¶</a></h2>
+<p>For Generative AI and Model Accuracy Evaluation use-cases, you may also need to install some of the following dependencies.</p>
+<p>You can install each relevant package by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip3<span class="w"> </span>install<span class="w"> </span><span class="nv">dependency</span><span class="o">==</span>version
+<span class="c1"># e.g., pip3 install pycocotools==2.0.7</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Package</p></th>
+<th class="head"><p>Version</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/pycocotools/">pycocotools</a></p></td>
+<td><p>2.0.7</p></td>
+<td><p>Use for working with COCO datasets for object detection, segmentation, and keypoint tasks.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/transformers/">transformers</a></p></td>
+<td><p>4.44.0</p></td>
+<td><p>Use for leveraging pre-trained models for various NLP tasks like text classification, translation, and more.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/tokenizers/">tokenizers</a></p></td>
+<td><p>0.19.1</p></td>
+<td><p>Use for efficient tokenization of text data, particularly when dealing with large datasets.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/sacrebleu/">sacrebleu</a></p></td>
+<td><p>2.3.1</p></td>
+<td><p>Use for evaluating the quality of machine translation models.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/scikit-learn/">scikit-learn</a></p></td>
+<td><p>1.3.0</p></td>
+<td><p>Use for implementing machine learning algorithms and models for various predictive tasks.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/OpenNMT-py/">OpenNMT-py</a></p></td>
+<td><p>2.3.0</p></td>
+<td><p>Use for building and training neural machine translation models.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/sentencepiece/">sentencepiece</a></p></td>
+<td><p>0.2.0</p></td>
+<td><p>Use for unsupervised text tokenization and preprocessing for language models.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/onnxruntime-genai/">onnxruntime-genai</a></p></td>
+<td><p>0.8.2</p></td>
+<td><p>Use for running LLMs with ONNX Runtime.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/gguf/">gguf</a></p></td>
+<td><p>0.9.1</p></td>
+<td><p>Use for reading and writing binary files in the GGUF (GGML Universal File) format.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/onnx-graphsurgeon/">onnx-graphsurgeon</a></p></td>
+<td><p>0.5.8</p></td>
+<td><p>Used to modify and create ONNX Models</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pypi.org/project/onnxscript/">onnxscript</a></p></td>
+<td><p>0.3.2</p></td>
+<td><p>Enables developers to author ONNX functions and models in Python.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pypi.org/project/islpy/">islpy</a></p></td>
+<td><p>2025.2.5</p></td>
+<td><p>Used for manipulating sets and relations of integer points bounded by linear constraints.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="next-steps">
+<h2>Next Steps<a class="headerlink" href="#next-steps" title="Permalink to this heading">¶</a></h2>
+<p>Now that you’ve finished setting up QNN SDK and its dependencies, you can use the QNN SDK.
+Follow the <a class="reference internal" href="../tutorial/tutorial_convert_execute_cnn_model.html"><span class="doc">CNN to QNN tutorial</span></a>
+to learn how to transform your AI models, build them for your target device, and use them to
+generate inferences on the information processing cores you choose. Use the QNN SDK to allow
+your AI models to execute on your specific target device’s cores.</p>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="windows_setup.html" class="btn btn-neutral float-right" title="Windows Setup" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../setup.html" class="btn btn-neutral float-left" title="Setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2025, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

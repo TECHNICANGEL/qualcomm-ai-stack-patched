@@ -1,0 +1,760 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>How to Use Genie &mdash; Qualcomm® Gen AI Inference Extensions</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Source Code Examples" href="source_code_examples/source_code_examples.html" />
+    <link rel="prev" title="Setup" href="setup.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> Qualcomm® Gen AI Inference Extensions
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction/introduction.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="setup.html">Setup</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">How to Use Genie</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pre-requisites">Pre-requisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-1-installing-qualcomm-s-package-manager-qpm3">Part 1: Installing Qualcomm’s Package Manager (QPM3)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-2-downloading-the-genai-tutorial-gait">Part 2: Downloading the GenAI Tutorial (GAIT)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-3-read-and-run-the-step-1-notebook">Part 3: Read and run the Step-1 Notebook</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-4-run-the-step-2-notebook">Part 4: Run the Step-2 Notebook</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-5-prepare-the-config-file">Part 5: Prepare the config file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-6-modifying-the-genie-config-json">Part 6: Modifying the Genie config.json</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-7-create-and-activate-the-python-virtual-environment">Part 7: Create and activate the Python virtual environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-8-open-the-notebook">Part 8: Open the notebook</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-9-run-the-notebook">Part 9: Run the notebook</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#summary">Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="source_code_examples/source_code_examples.html">Source Code Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dialog/dialog.html">Genie Dialog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="embedding/embedding.html">Genie Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="engine/engine.html">Genie Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logger/logger.html">Genie Log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile/profile.html">Genie Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline/pipeline.html">Genie Pipeline</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../library/library.html">Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/tools.html">Tools</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Qualcomm® Gen AI Inference Extensions</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="tutorials.html">Tutorials</a> &raquo;</li>
+        
+      <li>How to Use Genie</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="how-to-use-genie">
+<h1>How to Use Genie<a class="headerlink" href="#how-to-use-genie" title="Permalink to this heading">¶</a></h1>
+<p>This tutorial helps you download and configure example code that automates preparing, converting, and using an LLM on a target device with the Genie SDK. Throughout the tutorial we will refer to this example code as the “Jupyter Notebooks” as that is how they are implemented. These code-based tutorials consist of three notebooks that must be run in order:</p>
+<ol class="arabic simple">
+<li><p><strong>Step 1: Preparing your model</strong> - This notebook helps quantize your model and prepare it for execution on the target device. This uses Qualcomm’s AIMET library to do the Quantization. This is also where optimizations like <a class="reference external" href="https://www.cloudflare.com/learning/ai/what-is-lora/">LoRA</a> are done to improve the accuracy / efficiency of your model.</p></li>
+<li><p><strong>Step-2: Converting your model</strong> - The second notebook takes your optimized model and uses the <a class="reference external" href="https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk">QNN SDK (aka the ”AI Engine Direct SDK”)</a> to build it into a format that your target device can execute.</p></li>
+<li><p><strong>Step-3: Configuring Genie and executing your model</strong> - The final notebook shows you how to use the Genie specific settings and configuration files at runtime with your model.</p></li>
+</ol>
+<p>This tutorial currently focuses on explaining how to configure the Genie specific settings in Step-3, but it will also provide some guidance on how to complete Step-1 and Step-2 in order to have the proper files for Step-3.</p>
+<p>These files are downloadable from Qualcomm’s Package Manager (QPM). There are many different Jupyter Notebooks which can help with various use cases.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you run into any problems, you can ask for help in the <a class="reference external" href="https://discord.gg/akBfTuX2bR">Developer Discord</a>.</p>
+</div>
+<div class="section" id="pre-requisites">
+<h2>Pre-requisites<a class="headerlink" href="#pre-requisites" title="Permalink to this heading">¶</a></h2>
+<p>Begin the tutorial by accessing your Linux host machine.</p>
+<p>This tutorial assumes you are working on a Linux host machine (where the Jupyter Notebook code will run) with an Android target device (where your model will execute).</p>
+<p>Based on your situation you may have to modify these steps, and the tutorial will try to call out where those changes will be needed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you are using a Windows machine, you can use WSL to get Linux-like syntax or adapt the commands to PowerShell syntax (ex. using an AI like ChatGPT). If you are using WSL, install the Linux version of files from QPM.</p>
+</div>
+<p>You will need your host machine to be connected to your target device for running the steps in the Step-3 Notebook. If you are using a different target device than Android, you will likely need to change how you move files onto the target devices (ex. using <code class="docutils literal notranslate"><span class="pre">ssh</span></code> instead of <code class="docutils literal notranslate"><span class="pre">adb</span></code>).</p>
+</div>
+<div class="section" id="part-1-installing-qualcomm-s-package-manager-qpm3">
+<h2>Part 1: Installing Qualcomm’s Package Manager (QPM3)<a class="headerlink" href="#part-1-installing-qualcomm-s-package-manager-qpm3" title="Permalink to this heading">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you already have QPM3 installed, skip this section. We need this package manager to extract the downloaded tutorial files we will download later.</p>
+</div>
+<ol class="arabic">
+<li><p>Open a terminal on your host machine (where you are doing your dev work).</p></li>
+<li><p>Check whether you have qpm-cli installed by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>qpm-cli<span class="w"> </span>--help
+</pre></div>
+</div>
+</li>
+<li><p>If you have qpm-cli installed, skip to Part 2: Downloading the GenAI Tutorial.</p></li>
+<li><p>If you do NOT have <code class="docutils literal notranslate"><span class="pre">qpm-cli</span></code> installed, <a class="reference external" href="https://qpm.qualcomm.com/#/main/tools/details/QPM3">click this link</a> and sign into <a class="reference external" href="https://qpm.qualcomm.com/#/main/tools/details/QPM3">Qualcomm Package Manager 3</a> on the browser.</p>
+<ol class="loweralpha simple">
+<li><p>If you do not have an account, you can create one by clicking “Sign up” in the bottom right corner and following the account creation steps.</p></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>After signing in, the site may show an error like “502 bad gateway”, the login will still be successful and you can continue to the next step.</p>
+</div>
+</li>
+<li><p>Click this link after signing in to go directly to the QPM3 desktop download: <a class="reference external" href="https://qpm.qualcomm.com/#/main/tools/details/QPM3">https://qpm.qualcomm.com/#/main/tools/details/QPM3</a></p></li>
+<li><p>Download the version of QPM3 which matches your host machine’s OS.</p>
+<ol class="loweralpha simple">
+<li><p>If you are using another dev machine via <code class="docutils literal notranslate"><span class="pre">ssh</span></code> or some other connection, make sure you download the version that corresponds to your connected device and you can transfer the executable file using <code class="docutils literal notranslate"><span class="pre">scp</span></code>.</p></li>
+</ol>
+</li>
+<li><p>Start QPM3 by running the QPM3 executable / downloaded file.</p>
+<ol class="loweralpha simple">
+<li><p>It should have a name similar to <code class="docutils literal notranslate"><span class="pre">QPM.3.0.92.3.Windows-AnyCPU.exe</span></code> if you are on Windows, with a different extension for Linux (ex. <code class="docutils literal notranslate"><span class="pre">.deb</span></code>).</p></li>
+</ol>
+</li>
+<li><p>This will open an installation wizard, follow all steps it presents to install QPM3.</p>
+<ol class="loweralpha simple">
+<li><p>This will also install the <code class="docutils literal notranslate"><span class="pre">qpm-cli</span></code> tool for installing packages via the CLI.</p></li>
+</ol>
+</li>
+<li><p>Wait for the installation to complete (this can take ~5-10 minutes).</p></li>
+<li><p>Verify the new install was successful by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>qpm-cli<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>You should see a list of options for <code class="docutils literal notranslate"><span class="pre">qpm-cli</span></code> if it was installed properly.</p>
+</li>
+</ol>
+</div>
+<div class="section" id="part-2-downloading-the-genai-tutorial-gait">
+<h2>Part 2: Downloading the GenAI Tutorial (GAIT)<a class="headerlink" href="#part-2-downloading-the-genai-tutorial-gait" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Check if you have Python installed by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>--version
+</pre></div>
+</div>
+</li>
+<li><p>If you do not have Python 3.10, you can install it by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>python3.10<span class="w"> </span>python3-distutils<span class="w"> </span>libpython3.10
+</pre></div>
+</div>
+</li>
+<li><p>Install <a class="reference external" href="https://jupyter.org/install">Jupyter Notebook</a> if you do not have it already by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>notebook
+</pre></div>
+</div>
+</li>
+<li><p>Login to the QPM3 CLI by replacing &lt;username&gt; in the below command with your QualcommID username, then running the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>qpm-cli<span class="w"> </span>--login<span class="w"> </span>&lt;username&gt;
+</pre></div>
+</div>
+</li>
+<li><p>Run this command to set which directory our tutorial files will live in.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can modify this path, but <code class="docutils literal notranslate"><span class="pre">/tmp/genie_tutorial</span></code> is a sensible default.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TUTORIAL_DIR</span><span class="o">=</span><span class="s2">&quot;/tmp/genie_tutorial&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Create the folder by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$TUTORIAL_DIR</span>
+</pre></div>
+</div>
+</li>
+<li><p>Activate the license so we have permission to download the tutorial files by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>qpm-cli<span class="w"> </span>--license-activate<span class="w"> </span>Tutorial_for_Llama_3_x
+</pre></div>
+</div>
+</li>
+<li><p>Install the tutorial files by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>qpm-cli<span class="w"> </span>--install<span class="w"> </span>Tutorial_for_Llama_3_x<span class="w"> </span>--path<span class="w"> </span><span class="nv">$TUTORIAL_DIR</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You will have to confirm during the download by typing <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+</div>
+</li>
+<li><p>Verify the files were installed properly by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span><span class="nv">$TUTORIAL_DIR</span>
+</pre></div>
+</div>
+<p>You should see <code class="docutils literal notranslate"><span class="pre">common</span></code> and <code class="docutils literal notranslate"><span class="pre">model</span></code> folders, along with a few other files.</p>
+</li>
+<li><p>Navigate to the newly installed files by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$TUTORIAL_DIR</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</div>
+<div class="section" id="part-3-read-and-run-the-step-1-notebook">
+<h2>Part 3: Read and run the Step-1 Notebook<a class="headerlink" href="#part-3-read-and-run-the-step-1-notebook" title="Permalink to this heading">¶</a></h2>
+<p>This Notebook helps quantize and prepare your model. This is where optimizations such as LoRA take place. It helps show how you can use AIMET to create an efficient representation of your model, with fine-tuned values.</p>
+<ol class="arabic">
+<li><p>Read the overall README by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="nv">$TUTORIAL_DIR</span>/model/README.md
+</pre></div>
+</div>
+</li>
+<li><p>Follow the instructions in that README for configurations you must do.</p></li>
+<li><p>Read the README.md for Notebook 1 located at:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="nv">$TUTORIAL_DIR</span>/model/Step-1/README.md
+</pre></div>
+</div>
+</li>
+<li><p>Follow the instructions within the Step-1 README.md</p>
+<ol class="arabic simple">
+<li><p>This will help you install necessary dependencies, set up a docker container, and prepare your model for the Step-2 notebook.</p></li>
+<li><p>This will also walk you through running the notebook</p></li>
+</ol>
+</li>
+</ol>
+</div>
+<div class="section" id="part-4-run-the-step-2-notebook">
+<h2>Part 4: Run the Step-2 Notebook<a class="headerlink" href="#part-4-run-the-step-2-notebook" title="Permalink to this heading">¶</a></h2>
+<p>These will help you use the QNN SDK to prepare your model to be executed on a specific target device (ex. Android phone with a GPU). By the end, you should have one or more context binary files that can be used in the Step-3 Notebook to run the model on the target device.</p>
+<ol class="arabic">
+<li><p>Read the README for Step-2</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="nv">$TUTORIAL_DIR</span>/model/Step-2/host_linux/README.md
+</pre></div>
+</div>
+</li>
+<li><p>Follow the steps in the README for Step-2</p></li>
+<li><p>Follow any instructions within the notebook file (<code class="docutils literal notranslate"><span class="pre">$TUTORIAL_DIR/Step-2/host_linux/qnn_model_compile.ipynb</span></code>) and run each frame in order.</p></li>
+</ol>
+<p>The end result should be context binaries that we will copy into the right folder for Step-3’s notebook.</p>
+</div>
+<div class="section" id="part-5-prepare-the-config-file">
+<h2>Part 5: Prepare the config file<a class="headerlink" href="#part-5-prepare-the-config-file" title="Permalink to this heading">¶</a></h2>
+<p>In order to run the Step-3 notebook (which contains the Genie-specific logic) we need to create several configuration files. These will tell the notebook where to find dependencies such as the QAIRT SDK, configure basic information like where to output the files, etc.</p>
+<ol class="arabic">
+<li><p>Check if you have <code class="docutils literal notranslate"><span class="pre">QNN_SDK_ROOT</span></code> set:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$QNN_SDK_ROOT</span>
+</pre></div>
+</div>
+</li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">QNN_SDK_ROOT</span></code> is not set:</p>
+<ol class="loweralpha">
+<li><p>This variable should have been set during the Step-1 Notebook setup, but may have been unset if you are using a new terminal.</p>
+<ol class="lowerroman simple">
+<li><p>If you do not know what the QAIRT SDK is, you can install it by clicking “Get Software” on <a class="reference external" href="https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk">this page</a>.</p></li>
+</ol>
+</li>
+<li><p>Navigate to <code class="docutils literal notranslate"><span class="pre">qairt/&lt;QNN_SDK_ROOT_LOCATION&gt;/bin</span></code> (Ex. <code class="docutils literal notranslate"><span class="pre">qairt/2.22.6.240515/bin</span></code>)</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">./envsetup.sh</span></code> to set the environment variable.</p>
+<ol class="lowerroman">
+<li><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These changes will only apply to the current terminal instance.</p>
+</div>
+</li>
+</ol>
+</li>
+<li><p>Verify that <code class="docutils literal notranslate"><span class="pre">QNN_SDK_ROOT</span></code> is now set. If this does not work you can manually set the value to be the location of <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_ROOT_LOCATION&gt;</span></code> in the above path.</p></li>
+</ol>
+</li>
+<li><p>Set the folder where you want to put the outputs of running Part-2 by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">WORKING_DIR</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$TUTORIAL_DIR</span><span class="s2">/working_dir&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set the <code class="docutils literal notranslate"><span class="pre">BINARIES_PATH</span></code> variable and create the folder structure within your working directory by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">BINARIES_PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$WORKING_DIR</span><span class="s2">/artifacts/serialized_binaries&quot;</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BINARIES_PATH</span>
+</pre></div>
+</div>
+</li>
+<li><p>Copy ALL serialized binary files from running Part-2 (ex. <code class="docutils literal notranslate"><span class="pre">weight_sharing_model_x_of_y.serialized.bin</span></code>) into your working directory by replacing <code class="docutils literal notranslate"><span class="pre">&lt;folder-with-binaries&gt;</span></code> and running the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span>&lt;folder-with-binaries&gt;/*<span class="w"> </span><span class="nv">$BINARIES_PATH</span>
+</pre></div>
+</div>
+</li>
+<li><p>See what your working directory looks like by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tree<span class="w"> </span><span class="nv">$WORKING_DIR</span>
+</pre></div>
+</div>
+<p>This should an output similar to this (with potentially a different number of serialized.bin files):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/tmp/genie_tutorial/working_dir
+├──<span class="w"> </span>artifacts
+│<span class="w">   </span>└──<span class="w"> </span>serialized_binaries
+│<span class="w">       </span>├──<span class="w"> </span>weight_sharing_model_1_of_5.serialized.bin
+│<span class="w">       </span>├──<span class="w"> </span>weight_sharing_model_2_of_5.serialized.bin
+│<span class="w">       </span>├──<span class="w"> </span>weight_sharing_model_3_of_5.serialized.bin
+│<span class="w">       </span>├──<span class="w"> </span>weight_sharing_model_4_of_5.serialized.bin
+│<span class="w">       </span>└──<span class="w"> </span>weight_sharing_model_5_of_5.serialized.bin
+
+<span class="m">2</span><span class="w"> </span>directories,<span class="w"> </span><span class="m">5</span><span class="w"> </span>files
+</pre></div>
+</div>
+</li>
+<li><p>Set the target directory where you want the output artifacts from Part-3 to be saved:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TARGET_DIR</span><span class="o">=</span><span class="s2">&quot;/data/local/tmp/</span><span class="k">$(</span>whoami<span class="k">)</span><span class="s2">/genie_tutorial&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Check if you have <code class="docutils literal notranslate"><span class="pre">adb</span></code> installed by running:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This tutorial assumes you are working with Android target devices. If you are using a target device with a different OS (ex. Linux), you should use ssh instead of <code class="docutils literal notranslate"><span class="pre">adb</span></code> to connect, and may need to modify the code in the notebooks which uses <code class="docutils literal notranslate"><span class="pre">adb</span></code>.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>adb<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>You should see many options for <code class="docutils literal notranslate"><span class="pre">adb</span></code> if it is installed.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">adb</span></code> is NOT installed, you can install it by downloading the Android NDK onto your host machine. See the Setup steps for QNN Part 5 specifically for Android for more details on how to install the Android NDK.</p>
+</div>
+</li>
+<li><p>Connect your target device to your host machine (ex. using a USB connection).</p></li>
+<li><p>Check the device ID of your target device by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>adb<span class="w"> </span>devices
+</pre></div>
+</div>
+<p>You should see your target device and the ID. The ID will look something like <em>d925310.</em></p>
+</li>
+<li><p>Update <code class="docutils literal notranslate"><span class="pre">&lt;YOUR_TARGET_DEVICE_ID&gt;</span></code> below with the device ID from your target device and run the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TARGET_DEVICE_ID</span><span class="o">=</span><span class="s2">&quot;&lt;YOUR_TARGET_DEVICE_ID&gt;&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run the following command which combines all the values we have set so far into a single configuration file:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;{</span>
+<span class="s1">&quot;aimet_path&quot;: &quot;.&quot;,</span>
+<span class="s1">&quot;qnn_sdk_path&quot;: &quot;&#39;</span><span class="si">${</span><span class="nv">QNN_SDK_ROOT</span><span class="si">}</span><span class="s1">&#39;&quot;,</span>
+<span class="s1">&quot;export_dir&quot;: &quot;&#39;</span><span class="si">${</span><span class="nv">WORKING_DIR</span><span class="si">}</span><span class="s1">&#39;&quot;,</span>
+<span class="s1">&quot;target_dir&quot;: &quot;&#39;</span><span class="si">${</span><span class="nv">TARGET_DIR</span><span class="si">}</span><span class="s1">&#39;&quot;,</span>
+<span class="s1">&quot;device_id&quot;: &quot;&#39;</span><span class="si">${</span><span class="nv">TARGET_DEVICE_ID</span><span class="si">}</span><span class="s1">&#39;&quot;,</span>
+<span class="s1">&quot;adb_executable&quot;: &quot;adb&quot;</span>
+<span class="s1">}&#39;</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$TUTORIAL_DIR</span><span class="s2">/model/config/notebookconfig.json&quot;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We are hardcoding the <code class="docutils literal notranslate"><span class="pre">adb_executable</span></code> to be adb for this tutorial. We are also setting <code class="docutils literal notranslate"><span class="pre">aimet_path</span></code> to be the current directory, which is where it should be following Part-1. If you run into an aimet related error though, you may need to modify this in your <code class="docutils literal notranslate"><span class="pre">model/config/notebookconfig.json</span></code></p>
+</div>
+</li>
+<li><p>Check to see that your <code class="docutils literal notranslate"><span class="pre">notebookconfig.json</span></code> was set correctly by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="nv">$TUTORIAL_DIR</span>/model/config/notebookconfig.json
+</pre></div>
+</div>
+<p>You should see the values you set previously for each field in the config file.</p>
+</li>
+</ol>
+</div>
+<div class="section" id="part-6-modifying-the-genie-config-json">
+<h2>Part 6: Modifying the Genie config.json<a class="headerlink" href="#part-6-modifying-the-genie-config-json" title="Permalink to this heading">¶</a></h2>
+<p>Next, we need to configure Genie in order for it to work with our serialized binaries. In this part of the tutorial, we will create and update a Genie JSON configuration file.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you are using a model other than Llama 3, you will need to use Genie’s docs to understand what each field in the config file is for in order to modify it to your situation. Keep in mind that you may need to copy files from your model (ex. tokenizer.json) into the config folder.</p>
+</div>
+<ol class="arabic">
+<li><p>Set a variable for the path to the Genie config folder by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GENIE_CONFIG_FOLDER</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$TUTORIAL_DIR</span><span class="s2">/model/config/genie&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set a variable for the path to our Genie configuration JSON file by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GENIE_CONFIG_FILE</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$GENIE_CONFIG_FOLDER</span><span class="s2">/config.json&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Create the Genie config file by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>touch<span class="w"> </span><span class="nv">$GENIE_CONFIG_FILE</span>
+</pre></div>
+</div>
+</li>
+<li><p>Open the newly created config file, for example using <code class="docutils literal notranslate"><span class="pre">vim</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>vim<span class="w"> </span><span class="nv">$GENIE_CONFIG_FILE</span>
+</pre></div>
+</div>
+</li>
+<li><p>Copy the following template config file into your Genie config file:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you want to configure Genie differently, you can find other example configurations in the <a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/library.html#components">Genie docs’ Library section</a> (by clicking into the features you are interested in seeing configurations for).</p>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;dialog&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;basic&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;context&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;n-vocab&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">128256</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;bos-token&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">128000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;eos-token&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">128001</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;eot-token&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">128009</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;sampler&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;seed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;temp&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;top-k&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;top-p&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.95</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;tokenizer&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;your/path/to/tokenizer_file.json&gt;&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;engine&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;n-threads&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;backend&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;QnnHtp&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;QnnHtp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;use-mmap&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;spill-fill-bufsize&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;mmap-budget&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;poll&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;pos-id-dim&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;cpu-mask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0xe0&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;kv-dim&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;rope-theta&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;extensions&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;htp_backend_ext_config.json&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;binary&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;binary&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ctx-bins&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">&quot;&lt;your-serialized.bin-files-listed-one-after-the-other&gt;&quot;</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>Update the <code class="docutils literal notranslate"><span class="pre">&quot;tokenizer&quot;</span> <span class="pre">&gt;</span> <span class="pre">&quot;path&quot;</span></code> variable with an absolute path to your tokenizer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can search for a <code class="docutils literal notranslate"><span class="pre">tokenizer.json</span></code> file by running <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">.</span> <span class="pre">-type</span> <span class="pre">f</span> <span class="pre">-name</span> <span class="pre">'tokenizer.json'</span></code>. Keep in mind that different models may have slightly different file names for their tokenizer info file.</p>
+</div>
+<p>Ex. Replacing <code class="docutils literal notranslate"><span class="pre">&quot;&lt;your/path/to/tokenizer_file.json&gt;&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">&quot;/tmp/usr/model/tokenizer.json&quot;</span></code></p>
+</li>
+<li><p>Look up the names of your context binary files by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span><span class="nv">$BINARIES_PATH</span>
+</pre></div>
+</div>
+<p>You should see a list of context binary file names such as:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>weight_sharing_model_1_of_5.serialized.bin
+weight_sharing_model_2_of_5.serialized.bin
+weight_sharing_model_3_of_5.serialized.bin
+weight_sharing_model_4_of_5.serialized.bin
+weight_sharing_model_5_of_5.serialized.bin
+</pre></div>
+</div>
+</li>
+<li><p>Update <code class="docutils literal notranslate"><span class="pre">&quot;model&quot;</span> <span class="pre">&gt;</span> <span class="pre">&quot;binary&quot;</span> <span class="pre">&gt;</span> <span class="pre">&quot;ctx-bins&quot;</span></code> with a list of each context binary name in a list of strings.</p>
+<ol class="loweralpha simple">
+<li><p>For example:</p></li>
+</ol>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;binary&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;binary&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ctx-bins&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">&quot;weight_sharing_model_1_of_5.serialized.bin&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">&quot;weight_sharing_model_2_of_5.serialized.bin&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">&quot;weight_sharing_model_3_of_5.serialized.bin&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">&quot;weight_sharing_model_4_of_5.serialized.bin&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">&quot;weight_sharing_model_5_of_5.serialized.bin&quot;</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>We will need to update the Jupyter Notebook for Part 3 to point to our Genie configuration as part of the <code class="docutils literal notranslate"><span class="pre">genie-t2t-run</span></code> command, but we will explain how to do that later once we have opened the Part-3 Notebook.</p></li>
+</ol>
+</div>
+<div class="section" id="part-7-create-and-activate-the-python-virtual-environment">
+<h2>Part 7: Create and activate the Python virtual environment<a class="headerlink" href="#part-7-create-and-activate-the-python-virtual-environment" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">$TUTORIAL_DIR/model/Step-2/host_linux/</span></code></p></li>
+<li><p>Create a Python virtual environment: run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">venv</span> <span class="pre">venv</span></code></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you receive a <strong>Permission Denied</strong> error, run <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code> and check whether venv already exists. If it already exists, you can skip to the next step.</p>
+</div>
+</li>
+<li><p>Activate the virtual environment by running <code class="docutils literal notranslate"><span class="pre">.</span> <span class="pre">venv/bin/activate</span></code></p></li>
+</ol>
+</div>
+<div class="section" id="part-8-open-the-notebook">
+<h2>Part 8: Open the notebook<a class="headerlink" href="#part-8-open-the-notebook" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Set the path to the Step-3 Notebook folder by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">STEP_3_FOLDER</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$TUTORIAL_DIR</span><span class="s2">/model/Step-3/host_linux_target_android_without_native/&quot;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you are using other tutorial notebooks, you may need to specify a different folder after <code class="docutils literal notranslate"><span class="pre">Step-3</span></code> as that folder name changes from tutorial to tutorial. In this case, the provided notebook expects to be running on a linux host, with an android target that is not using native Linux features.</p>
+</div>
+</li>
+<li><p>Navigate to the Step 3 Notebook by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$STEP_3_FOLDER</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run the following command to install all dependencies:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>../../requirements.txt
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+</li>
+<li><p>Open the Jupyter Notebook by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>notebook<span class="w"> </span>--ip<span class="o">=</span>*<span class="w"> </span>--no-browser<span class="w"> </span>--allow-root<span class="w"> </span><span class="p">&amp;</span>
+</pre></div>
+</div>
+<p>If this succeeds it will share multiple ways you can see / interact with the Jupyter Notebook in the terminal.</p>
+</li>
+<li><p>Pick one of the options to see the Jupyter Notebook in the browser.</p></li>
+</ol>
+</div>
+<div class="section" id="part-9-run-the-notebook">
+<h2>Part 9: Run the notebook<a class="headerlink" href="#part-9-run-the-notebook" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Once you’ve opened the URL in your browser, click on <code class="docutils literal notranslate"><span class="pre">qnn_model_execute.ipynb</span></code>.</p></li>
+<li><p>You should see a Jupyter Notebook with the title “QAIRT Model Execution on Android”.</p></li>
+<li><p>Search for where the Genie config file is specified, and set it to the value of your <code class="docutils literal notranslate"><span class="pre">$GENIE_CONFIG_FILE</span></code>.</p>
+<ol class="loweralpha simple">
+<li><p>You can run <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$GENIE_CONFIG_FILE</span></code> in your terminal to recall what the value you set for that was.</p></li>
+</ol>
+</li>
+<li><p>In the top toolbar, click <strong>Run &gt; Run All Cells</strong>.</p></li>
+<li><p>Wait until the Notebook completes running before you click on anything.</p>
+<ol class="loweralpha">
+<li><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The last two steps can take a long time to run, and look like they’ve failed but are executing in the background.</p>
+</div>
+</li>
+<li><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Click on the progress wheel in the top right corner of the toolbar (beside <em>Python 3 (ipykernel)</em>) to see which cells are still running.</p>
+</div>
+</li>
+</ol>
+</li>
+<li><p>When the Notebook is completed, scroll to the results of the final <code class="docutils literal notranslate"><span class="pre">llama3.execute.run()</span></code> command. You should see [Prompt] and [Begin] lines near the bottom of the results.</p>
+<img alt="Terminal output after llama3.execute.run() with [Prompt] and [Begin] markers." src="../../_images/how_to_use_genie_part9_step6.png" />
+</li>
+</ol>
+</div>
+<div class="section" id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Permalink to this heading">¶</a></h2>
+<p>You have now successfully used Genie from start to finish! In order to apply this to your own model and situation going forward, you can use this as a starting point and tweak the notebooks and configuration files to your situation.</p>
+<ol class="arabic simple">
+<li><p>To use a different model, consider starting from different notebooks by searching for “Generative” in <a class="reference external" href="https://qpm.qualcomm.com/#/main/tools/find">QPM3</a> and expanding all results. That will show all notebook tutorials that have been released to date.</p></li>
+<li><p>To quantize and fine-tune your model via Quantization or LoRA using <a class="reference external" href="https://quic.github.io/aimet-pages/releases/latest/index.html">AIMET</a>, modify the Part-1 Notebook.</p></li>
+<li><p>To change how you are preparing the serialized binaries (ex. to spread them out into smaller files that are easier to load into memory), configure and modify the Part-2 Notebook.</p></li>
+<li><p>To change how Genie is used on your target device, configure and modify the Part-3 Notebook.</p></li>
+</ol>
+<p>You can also leverage Genie’s <a class="reference external" href="profile/profile.html">profiling and benchmarking capabilities</a> for further optimization of your model’s performance.</p>
+<p>If you have any questions, you can ask in the <a class="reference external" href="https://discord.gg/akBfTuX2bR">Developer Discord</a>!</p>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="source_code_examples/source_code_examples.html" class="btn btn-neutral float-right" title="Source Code Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="setup.html" class="btn btn-neutral float-left" title="Setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2024, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

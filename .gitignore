@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs
+*.log
+*.txt.log
+
+# Build / Output
+build/
+dist/
+*.exe
+*.dll
+*.so
+*.dylib
+*.bin
+*.dlc
+*.cpp.log
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

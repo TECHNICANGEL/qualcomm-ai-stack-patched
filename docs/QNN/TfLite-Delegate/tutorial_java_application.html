@@ -1,0 +1,371 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Tutorial - Using TFLite Delegate With a Java Application &mdash; Qualcomm® AI Engine Direct</title>
+  
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Tutorial - Running Inference Using the Qualcomm® AI Engine Direct Delegate" href="tutorial_qtld_net_run.html" />
+    <link rel="prev" title="Tutorial - Using TFLite Delegate With a C/C++ Application" href="tutorial_c_application.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Qualcomm® AI Engine Direct
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../general/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/setup.html">Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/backend.html">Backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/op_packages.html">Op Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/converters.html">Converters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/quantization.html">Quantization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/applyencodings.html">QAIRT Quantization Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/operations.html">Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/tflite_delegate.html">QNN TFLite Delegate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/revision_history.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Qualcomm® AI Engine Direct</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../general/tflite_delegate.html">QNN TFLite Delegate</a> &raquo;</li>
+        
+          <li><a href="tutorials.html">Tutorials</a> &raquo;</li>
+        
+      <li>Tutorial - Using TFLite Delegate With a Java Application</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="tutorial-using-tflite-delegate-with-a-java-application">
+<h1>Tutorial - Using TFLite Delegate With a Java Application<a class="headerlink" href="#tutorial-using-tflite-delegate-with-a-java-application" title="Permalink to this heading">¶</a></h1>
+<p>This page will outline the setup required for using the Qualcomm® AI Engine Direct
+Delegate. Currently, only C APIs are provided. Aarch64-Android is supported.
+For other platforms or architectures, please check libraries under <code class="docutils literal notranslate"><span class="pre">lib</span></code> directory.</p>
+<div class="section" id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Qualcomm® AI Engine Direct libraries, which are in Qualcomm® AI Engine Direct SDK,
+<code class="docutils literal notranslate"><span class="pre">lib</span></code> directory. We use $QNN_SDK_ROOT for the root of unzipped Qualcomm® AI Engine Direct SDK.</p></li>
+<li><p>The <a class="reference external" href="https://www.tensorflow.org/lite/guide/android#use_tflite_c_api">TensorFlow Lite Android C API</a>
+integrated into a C/C++ Android application. Check
+<a class="reference external" href="release_notes.html">release notes</a> for the supported TensorFlow version.</p></li>
+<li><p>A Qualcomm device with Android Debug Bridge (ADB) connected.</p></li>
+<li><p>Qualcomm® AI Engine Direct Delegate artifacts.</p></li>
+</ol>
+</div>
+<div class="section" id="android-java-application">
+<h2>Android Java Application<a class="headerlink" href="#android-java-application" title="Permalink to this heading">¶</a></h2>
+<p>The Qualcomm® AI Engine Direct Delegate Java Interface provides an API for Android applications through
+an AAR in the SDK at <code class="docutils literal notranslate"><span class="pre">$QNN_SDK_ROOT/lib/android/qtld-release.aar</span></code>.</p>
+<p>Users can also obtain packages via Maven Central. Taking QNN 2.29.0 as an example,
+please include these packages as dependencies: <code class="docutils literal notranslate"><span class="pre">pkg:maven/com.qualcomm.qti/qnn-runtime&#64;2.29.0</span></code> (<a class="reference external" href="https://central.sonatype.com/artifact/com.qualcomm.qti/qnn-runtime">https://central.sonatype.com/artifact/com.qualcomm.qti/qnn-runtime</a>),
+<code class="docutils literal notranslate"><span class="pre">pkg:maven/com.qualcomm.qti/qnn-litert-delegate&#64;2.29.0</span></code> (<a class="reference external" href="https://central.sonatype.com/artifact/com.qualcomm.qti/qnn-litert-delegate">https://central.sonatype.com/artifact/com.qualcomm.qti/qnn-litert-delegate</a>)</p>
+<p>Following are the steps to create the delegate:</p>
+<ul class="simple">
+<li><p><strong>Step 1</strong>: Setting up the Qualcomm® AI Engine Direct Delegate libraries:</p></li>
+</ul>
+<p>If you are using AAR in the SDK, open the top <code class="docutils literal notranslate"><span class="pre">build.gradle</span></code> and add a library directory as follows:</p>
+<blockquote>
+<div><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>allprojects {
+   repositories {
+      flatDir {
+            dirs &#39;libs&#39;
+      }
+   }
+}
+</pre></div>
+</div>
+<p>Now create the <em>libs</em> folder under <code class="docutils literal notranslate"><span class="pre">app</span></code> and place the AAR there.</p>
+<p>Next, include the AAR into the <code class="docutils literal notranslate"><span class="pre">app</span></code>’s <code class="docutils literal notranslate"><span class="pre">build.gradle</span></code> with the following:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>implementation(name:&#39;qtld-release&#39;, ext:&#39;aar&#39;)
+</pre></div>
+</div>
+<p>Then, add Qualcomm® AI Engine Direct libraries from SDK to your Android APK.
+Please notice that this is different from Qualcomm® AI Engine Direct Delegate libraries,
+which are automatically included in the APK by way of the qtld-release.aar module.
+E.g. Create <code class="docutils literal notranslate"><span class="pre">app/src/main/jniLibs/arm64-v8a</span></code> directory and add the following Qualcomm® AI Engine Direct
+libraries to the directory. Please replace <code class="docutils literal notranslate"><span class="pre">*</span></code> below with the desired DSP/HTP version.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$QNN_SDK_ROOT/lib/aarch64-android/libQnnDsp.so
+$QNN_SDK_ROOT/lib/aarch64-android/libQnnDspV*Stub.so
+$QNN_SDK_ROOT/lib/hexagon-v*/unsigned/libQnnDspV*Skel.so
+$QNN_SDK_ROOT/lib/aarch64-android/libQnnGpu.so
+$QNN_SDK_ROOT/lib/aarch64-android/libQnnHtp.so
+$QNN_SDK_ROOT/lib/aarch64-android/libQnnHtpPrepare.so
+$QNN_SDK_ROOT/lib/aarch64-android/libQnnHtpV*Stub.so
+$QNN_SDK_ROOT/lib/hexagon-v*/unsigned/libQnnHtpV*Skel.so
+$QNN_SDK_ROOT/lib/aarch64-android/libQnnSystem.so
+</pre></div>
+</div>
+</div></blockquote>
+<p>If you are using Maven Central, open the top <code class="docutils literal notranslate"><span class="pre">build.gradle</span></code> and add <code class="docutils literal notranslate"><span class="pre">mavenCentral()</span></code> to the <code class="docutils literal notranslate"><span class="pre">repositories</span></code> block as follows:</p>
+<blockquote>
+<div><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>allprojects {
+   repositories {
+      mavenCentral()
+   }
+}
+</pre></div>
+</div>
+<p>Next, include the packages under app’s <code class="docutils literal notranslate"><span class="pre">build.gradle</span></code>. Taking QNN 2.26.0 as an example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dependencies {
+   implementation &#39;com.qualcomm.qti:qnn-runtime:2.26.0&#39;
+   implementation &#39;com.qualcomm.qti:qnn-tflite-delegate:2.26.0&#39;
+}
+</pre></div>
+</div>
+</div></blockquote>
+<p>Notes: Whether using a manually-packaged QNN or the <code class="docutils literal notranslate"><span class="pre">qnn-runtime</span></code> package from Maven, you can reduce your APK size by removing unused backends.
+E.g. If you are not targeting the GPU backend, you don’t need libQnnGpu.so. Under the app’s <code class="docutils literal notranslate"><span class="pre">build.gradle</span></code>, exclude libQnnGpu.so as follows:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>packagingOptions {
+   exclude &#39;lib/arm64-v8a/libQnnGpu.so&#39;
+}
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Step 2</strong>: Additional Configuration</p></li>
+</ul>
+<p>Under app’s <code class="docutils literal notranslate"><span class="pre">build.gradle</span></code>, please configure to use the legacy packaging as follows:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>packagingOptions {
+     jniLibs.useLegacyPackaging true
+}
+</pre></div>
+</div>
+<p>Grant the app permission to load <code class="docutils literal notranslate"><span class="pre">libcdsprpc.so</span></code>, a requirement for QNN. Mark it as not required in order to maintain compatibility on non-Qualcomm devices.
+Please configure app’s <code class="docutils literal notranslate"><span class="pre">AndroidManifest.xml</span></code> as follows:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;uses-native-library
+    android:name=&quot;libcdsprpc.so&quot;
+    android:required=&quot;false&quot; /&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Step 3</strong>: Prevent ProGuard from eliminating unused function</p></li>
+</ul>
+<p>Users should only be performing this step if ProGuard is set on Qualcomm® AI Engine Direct libraries.
+ProGuard will eliminate code identified as unused but actually used by native code, which will cause runtime errors.
+To prevent this from happening, it is recommended to add the following to the app’s proguard-rules.pro:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-keep class com.qualcomm.qti.** { *; }
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Step 4</strong>: Create a delegate and initialize a TensorFlow Lite Interpreter</p></li>
+</ul>
+<p>An example of using HTP backend is below:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">com.qualcomm.qti.QnnDelegate</span><span class="p">;</span>
+<span class="kd">private</span><span class="w"> </span><span class="n">QnnDelegate</span><span class="w"> </span><span class="n">qnnDelegate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="c1">// Created a default Options</span>
+<span class="w">   </span><span class="n">QnnDelegate</span><span class="p">.</span><span class="na">Options</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">QnnDelegate</span><span class="p">.</span><span class="na">Options</span><span class="p">();</span>
+<span class="w">   </span><span class="c1">// Set the backend and library path</span>
+<span class="w">   </span><span class="n">options</span><span class="p">.</span><span class="na">setBackendType</span><span class="p">(</span><span class="n">QnnDelegate</span><span class="p">.</span><span class="na">Options</span><span class="p">.</span><span class="na">BackendType</span><span class="p">.</span><span class="na">HTP_BACKEND</span><span class="p">);</span>
+<span class="w">   </span><span class="n">options</span><span class="p">.</span><span class="na">setSkelLibraryDir</span><span class="p">(</span><span class="n">activity</span><span class="p">.</span><span class="na">getApplicationInfo</span><span class="p">().</span><span class="na">nativeLibraryDir</span><span class="p">);</span>
+<span class="w">   </span><span class="c1">// Create the Delegate instance.</span>
+<span class="w">   </span><span class="n">qnnDelegate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">QnnDelegate</span><span class="p">(</span><span class="n">options</span><span class="p">);</span>
+<span class="w">   </span><span class="n">tfliteOptions</span><span class="p">.</span><span class="na">addDelegate</span><span class="p">(</span><span class="n">qnnDelegate</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">UnsupportedOperationException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="c1">// Delegate creation failed</span>
+<span class="p">}</span>
+<span class="n">tfliteInterpreter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Interpreter</span><span class="p">(</span><span class="n">tfliteModel</span><span class="p">,</span><span class="w"> </span><span class="n">tfliteOptions</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Note that the $ADSP_LIBRARY_PATH needs to be set only if the Skel library is
+required. The delegate provides the <span class="cpp-expr sig sig-inline cpp"><span class="n">Options</span><span class="p">.</span><span class="n">setSkelLibraryDir</span><span class="p">(</span><span class="p">)</span></span>
+public method for setting $ADSP_LIBRARY_PATH variable for the user.</p>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="tutorial_qtld_net_run.html" class="btn btn-neutral float-right" title="Tutorial - Running Inference Using the Qualcomm® AI Engine Direct Delegate" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="tutorial_c_application.html" class="btn btn-neutral float-left" title="Tutorial - Using TFLite Delegate With a C/C++ Application" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2025, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

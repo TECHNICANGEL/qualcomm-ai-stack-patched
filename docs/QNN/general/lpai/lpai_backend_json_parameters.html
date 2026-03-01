@@ -1,0 +1,471 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>QNN LPAI Backend Configuration Guide &mdash; Qualcomm® AI Engine Direct</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> Qualcomm® AI Engine Direct
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setup.html">Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../backend.html">Backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../op_packages.html">Op Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../converters.html">Converters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quantization.html">Quantization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../applyencodings.html">QAIRT Quantization Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operations.html">Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tflite_delegate.html">QNN TFLite Delegate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../revision_history.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Qualcomm® AI Engine Direct</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>QNN LPAI Backend Configuration Guide</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="qnn-lpai-backend-configuration-guide">
+<span id="qnn-lpai-configuration-guide"></span><h1>QNN LPAI Backend Configuration Guide<a class="headerlink" href="#qnn-lpai-backend-configuration-guide" title="Permalink to this heading">¶</a></h1>
+<p>This document outlines the structure and usage of LPAI backend configuration files employed by QNN tools such as <code class="docutils literal notranslate"><span class="pre">qnn-net-run</span></code> and <code class="docutils literal notranslate"><span class="pre">qnn-context-binary-generator</span></code>.
+These JSON-formatted files enable fine-grained control over model preparation, runtime behavior, debugging, profiling, and internal backend features.</p>
+<div class="section" id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Permalink to this heading">¶</a></h2>
+<p>There are two primary JSON configuration files:</p>
+<ol class="arabic">
+<li><p><strong>Backend Extension Configuration File</strong>
+Specifies the path to the LPAI backend extension shared library and the path to the LPAI backend configuration file.</p>
+<p>Example usage:
+<code class="docutils literal notranslate"><span class="pre">--config_file</span> <span class="pre">&lt;path_to_backend_extension_JSON&gt;</span></code></p>
+<p>Example format:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;backend_extensions&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;shared_library_path&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;path_to_Lpai_extension_shared_library&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;config_file_path&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;path_to_Lpai_extension_config_file&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>LPAI Backend Configuration File</strong>
+Defines all configurable parameters for model generation and execution. This file is parsed by the LPAI backend extension library.</p></li>
+</ol>
+</div>
+<div class="section" id="configuration-schema">
+<h2>Configuration Schema<a class="headerlink" href="#configuration-schema" title="Permalink to this heading">¶</a></h2>
+<p>The configuration is organized into the following sections:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lpai_backend</span></code>: Global backend settings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lpai_graph</span></code>  : Graph generation and execution parameters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lpai_profile</span></code>: Profiling options (optional).</p></li>
+</ul>
+<p>Each section and its parameters are described below.</p>
+<div class="section" id="lpai-backend">
+<h3>lpai_backend<a class="headerlink" href="#lpai-backend" title="Permalink to this heading">¶</a></h3>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_env</span></code> (string):</p>
+<p>Target environment for model execution.</p>
+<p><strong>Options</strong>: <code class="docutils literal notranslate"><span class="pre">arm</span></code>, <code class="docutils literal notranslate"><span class="pre">adsp</span></code>, <code class="docutils literal notranslate"><span class="pre">x86</span></code>
+<strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">adsp</span></code></p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enable_hw_ver</span></code> (string):</p>
+<p>Hardware version of target refer to <a class="reference internal" href="../overview.html#supported-snapdragon-devices"><span class="std std-ref">Supported Snapdragon Devices</span></a>.</p>
+<p><strong>Options</strong>: <code class="docutils literal notranslate"><span class="pre">v5</span></code>, <code class="docutils literal notranslate"><span class="pre">v5_1</span></code>, <code class="docutils literal notranslate"><span class="pre">v6</span></code>
+<strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">v6</span></code></p>
+</li>
+</ul>
+</div>
+<div class="section" id="lpai-graph">
+<h3>lpai_graph<a class="headerlink" href="#lpai-graph" title="Permalink to this heading">¶</a></h3>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">execute</span></code></p>
+<blockquote>
+<div><p>Used by <code class="docutils literal notranslate"><span class="pre">qnn-net-run</span></code> during runtime execution.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fps</span></code> (integer): <a class="reference internal" href="lpai_backend_setup_configuration.html#qnn-lpai-configuration-parameters"><span class="std std-ref">Target frames per second.</span></a> Default: <code class="docutils literal notranslate"><span class="pre">1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ftrt_ratio</span></code> (integer): <a class="reference internal" href="lpai_backend_setup_configuration.html#qnn-lpai-configuration-parameters"><span class="std std-ref">Frame-to-real-time ratio.</span></a> Default: <code class="docutils literal notranslate"><span class="pre">10</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">client_type</span></code> (string): <a class="reference internal" href="lpai_backend_setup_configuration.html#qnn-lpai-real-time"><span class="std std-ref">Type of workload.</span></a> Options: <code class="docutils literal notranslate"><span class="pre">real_time</span></code>, <code class="docutils literal notranslate"><span class="pre">non_real_time</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">real_time</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">affinity</span></code> (string): <a class="reference internal" href="lpai_backend_setup_configuration.html#qnn-lpai-core-selection"><span class="std std-ref">Core affinity policy.</span></a> Options: <code class="docutils literal notranslate"><span class="pre">soft</span></code>, <code class="docutils literal notranslate"><span class="pre">hard</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">soft</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">core_selection</span></code> (integer): <a class="reference internal" href="lpai_backend_setup_configuration.html#qnn-lpai-core-selection"><span class="std std-ref">Specific core number.</span></a> Default: <code class="docutils literal notranslate"><span class="pre">0</span></code></p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div>
+<div class="section" id="lpai-profile-optional">
+<h3>lpai_profile (Optional)<a class="headerlink" href="#lpai-profile-optional" title="Permalink to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">level</span></code> (string): Profiling level: <code class="docutils literal notranslate"><span class="pre">basic</span></code>, <code class="docutils literal notranslate"><span class="pre">detailed</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">basic</span></code> <a class="reference internal" href="lpai_backend_profiler.html#qnn-lpai-profiling"><span class="std std-ref">Lpai Profiling</span></a></p></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="section" id="qnn-lpai-backend-configuration-parameters">
+<span id="qnn-lpai-configuration-parameters"></span><h1>QNN LPAI Backend Configuration Parameters<a class="headerlink" href="#qnn-lpai-backend-configuration-parameters" title="Permalink to this heading">¶</a></h1>
+<div class="section" id="fps-and-ftrt-ratio-information">
+<span id="qnn-lpai-fps-ftrt-ratio"></span><h2>Fps and ftrt_ratio information<a class="headerlink" href="#fps-and-ftrt-ratio-information" title="Permalink to this heading">¶</a></h2>
+<p>These parameters define how a client configures its processing behavior for eNPU hardware.</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt><cite>fps</cite> (Frames Per Second)</dt><dd><ul>
+<li><p>Specifies how frequently inference must be completed.</p></li>
+<li><p>For example, <cite>fps = 10</cite> means the system must process one frame every 100 milliseconds (i.e., 1000 ms / 10).</p></li>
+<li><p>This sets the overall time budget for each frame, including pre-processing, inference, and post-processing.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>ftrt_ratio</cite> (Factor to Real-Time Ratio)</dt><dd><ul>
+<li><p>Determines the hardware configuration to meet the latency requirement for inference.</p></li>
+<li><p>If pre- and post-processing take up most of the frame time (e.g., 80 ms out of 100 ms), only 20 ms remain for inference.</p></li>
+<li><p>To ensure inference completes within this reduced time window, the eNPU must be boosted.</p></li>
+<li><p>Setting <cite>ftrt_ratio = 50</cite> applies a <strong>multiplication factor of 5.0</strong> to the base clock frequency, helping the eNPU meet the tighter latency constraint.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Default Values</dt><dd><ul>
+<li><p><cite>fps = 1</cite> (1 frame per second, allowing 1000 ms per frame)</p></li>
+<li><p><cite>ftrt_ratio = 10</cite> (moderate clock scaling factor)</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<p>These defaults imply a relaxed processing schedule and a balanced performance-power tradeoff.</p>
+</div>
+<div class="section" id="realtime-vs-non-realtime-client">
+<span id="qnn-lpai-real-time"></span><h2>Realtime vs Non-Realtime client<a class="headerlink" href="#realtime-vs-non-realtime-client" title="Permalink to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Real-time: Indicates that the model is intended for real-time use cases, where a specific performance threshold must be met.
+If the required performance cannot be achieved, the finalize function will return an error.</p></li>
+<li><p>Non-real-time: Refers to models without strict performance requirements.
+In these cases, LPAI will make a best-effort attempt to accommodate the workload, and finalize will not fail due to performance limitations.</p></li>
+</ul>
+</div>
+<div class="section" id="core-selection-affinity">
+<span id="qnn-lpai-core-selection"></span><h2>Core Selection &amp; Affinity<a class="headerlink" href="#core-selection-affinity" title="Permalink to this heading">¶</a></h2>
+<p>Any client can set its core selection and affinity setting to the eAI, which will be applied to the offloaded Ops of that client’s model.
+If the client does not set the core selection and affinity, the default is <strong>any core</strong> and <strong>soft affinity</strong>.</p>
+<p>Core selection and affinity settings are defined in the following table:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 23%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Core Selection</p></th>
+<th class="head"><p>Hard Affinity</p></th>
+<th class="head"><p>Soft Affinity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>core_0</p></td>
+<td><p>Offloaded Ops shall be
+executed on core_0 only.</p></td>
+<td><p>Offloaded Ops shall be executed on core_0 if it is available, otherwise on
+core_1 if available. Core availability is defined as whether the core is not
+currently executing any OP, and is determined at runtime.</p></td>
+</tr>
+<tr class="row-odd"><td><p>core_1</p></td>
+<td><p>Offloaded Ops shall be
+executed on core_1 only.</p></td>
+<td><p>Offloaded Ops shall be executed on core_1 if it is available, otherwise on
+core_0 if available. Core availability is defined as whether the core is not
+currently executing any OP, and is determined at runtime.</p></td>
+</tr>
+<tr class="row-even"><td><p>Any</p></td>
+<td><p>Offloaded Ops shall be
+executed on whichever core
+is available.</p></td>
+<td><p>Offloaded Ops shall be executed on whichever core is available. Core
+availability is defined as whether the core is not currently executing any OP,
+and is determined at runtime.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="usage-guidelines">
+<h2>Usage Guidelines<a class="headerlink" href="#usage-guidelines" title="Permalink to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>The recommendation on core selection and affinity is that for models with heavy computational workloads, it is better to use <strong>Core 1 (big core)</strong>. For example, large convNets.</p></li>
+<li><p>How to set the core affinity is a system question, as it requires customers to understand the system’s concurrency level, workload, expected KPI, and power, and to do profiling and tuning based on the overall integrated use case on the given system.</p></li>
+<li><p>When it comes to integration, each customer could have their own guidelines. For example:
+- Dedicate <strong>Core 0 (small core)</strong> to audio use cases
+- Dedicate <strong>Core 1 (big core)</strong> to camera use cases
+- Share both cores across audio and camera use cases</p></li>
+<li><p><strong>Core 1 (big core)</strong> uses slightly more power than <strong>Core 0</strong>, but leads to shorter inference time.</p></li>
+<li><p>Customers cannot shut down any of the cores, as this is not necessary—idle cores will be <strong>power collapsed</strong> automatically.</p></li>
+</ul>
+</div>
+<div class="section" id="full-json-scheme">
+<h2>Full JSON Scheme<a class="headerlink" href="#full-json-scheme" title="Permalink to this heading">¶</a></h2>
+<p>Below is a complete scheme of the LPAI backend configuration file with all supported parameters:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">&quot;lpai_backend&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">      </span><span class="c1">// Selection of targets [options: arm/adsp/x86] [default: adsp] (Simulator or target)</span>
+<span class="w">      </span><span class="c1">// Used by qnn-context-binary-generator during offline generation</span>
+<span class="w">      </span><span class="nt">&quot;target_env&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;adsp&quot;</span><span class="p">,</span>
+
+<span class="w">      </span><span class="c1">// Corresponds to the LPAI hardware version [options: v5/v5_1/v6] [default: v6]</span>
+<span class="w">      </span><span class="c1">// Used by qnn-context-binary-generator during offline generation</span>
+<span class="w">      </span><span class="nt">&quot;enable_hw_ver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;v6&quot;</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="nt">&quot;lpai_graph&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;execute&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">         </span><span class="c1">// Specify the fps rate number, used for clock voting [options: number] [default: 1]</span>
+<span class="w">         </span><span class="c1">// Used by qnn-net-run during execution</span>
+<span class="w">         </span><span class="nt">&quot;fps&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;integer&quot;</span><span class="p">},</span>
+
+<span class="w">         </span><span class="c1">// Specify the ftrt_ratio number [options: number] [default: 10]</span>
+<span class="w">         </span><span class="c1">// Used by qnn-net-run during execution</span>
+<span class="w">         </span><span class="nt">&quot;ftrt_ratio&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;integer&quot;</span><span class="p">},</span>
+
+<span class="w">         </span><span class="c1">// Definition of client type [options: real_time/non_real_time] [default: real_time]</span>
+<span class="w">         </span><span class="c1">// Used by qnn-net-run during execution</span>
+<span class="w">         </span><span class="nt">&quot;client_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">},</span>
+
+<span class="w">         </span><span class="c1">// Definition of affinity type [options: soft/hard] [default: soft]</span>
+<span class="w">         </span><span class="c1">// Used by qnn-net-run during execution</span>
+<span class="w">         </span><span class="nt">&quot;affinity&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">},</span>
+
+<span class="w">         </span><span class="c1">// Specify the core number [options: number] [default: 0]</span>
+<span class="w">         </span><span class="c1">// Used by qnn-net-run during execution</span>
+<span class="w">         </span><span class="nt">&quot;core_selection&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;integer&quot;</span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="full-json-example">
+<h2>Full JSON Example<a class="headerlink" href="#full-json-example" title="Permalink to this heading">¶</a></h2>
+<p>Below is a complete example of the LPAI backend configuration file with all supported parameters:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">&quot;lpai_backend&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;target_env&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;adsp&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;enable_hw_ver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;v6&quot;</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="nt">&quot;lpai_graph&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;execute&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">&quot;fps&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;ftrt_ratio&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;client_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;real_time&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;affinity&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;soft&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="best-practices">
+<h2>Best Practices<a class="headerlink" href="#best-practices" title="Permalink to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Minimal Changes</strong>: Use default values unless specific tuning is required.</p></li>
+<li><p><strong>Validation</strong>: Ensure all values conform to expected types and allowed options.</p></li>
+<li><p><strong>Version Compatibility</strong>: Refer to the <a class="reference internal" href="../overview.html#supported-snapdragon-devices"><span class="std std-ref">Supported Snapdragon Devices</span></a> for supported LPAI versions.</p></li>
+</ul>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2025, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

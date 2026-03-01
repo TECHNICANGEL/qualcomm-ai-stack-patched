@@ -1,0 +1,705 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>QNN LPAI Data Structures and Enumerations &mdash; Qualcomm® AI Engine Direct</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> Qualcomm® AI Engine Direct
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setup.html">Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../backend.html">Backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../op_packages.html">Op Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../converters.html">Converters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quantization.html">Quantization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../applyencodings.html">QAIRT Quantization Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operations.html">Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tflite_delegate.html">QNN TFLite Delegate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../revision_history.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Qualcomm® AI Engine Direct</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>QNN LPAI Data Structures and Enumerations</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="qnn-lpai-data-structures-and-enumerations">
+<span id="qnn-lpai-data-structures-enums"></span><h1>QNN LPAI Data Structures and Enumerations<a class="headerlink" href="#qnn-lpai-data-structures-and-enumerations" title="Permalink to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnbackend-property-t"><span class="std std-ref">QnnBackend_Property</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaibackend-getpropertyoption-t"><span class="std std-ref">QnnLpaiBackend_GetPropertyOption</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnncontext-config-t"><span class="std std-ref">QnnContext_Config</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnncontext-configoption-t"><span class="std std-ref">QnnContext_ConfigOption</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaidevice-deviceinfoextension-t"><span class="std std-ref">QnnLpaiDevice_DeviceInfoExtension</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-mem-t"><span class="std std-ref">QnnLpaiGraph_Mem</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaimem-memtype-t"><span class="std std-ref">QnnLpaiMem_MemType</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnngraph-config-t"><span class="std std-ref">QnnGraph_Config</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-customconfig-t"><span class="std std-ref">QnnLpaiGraph_CustomConfig</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-setconfigoption-t"><span class="std std-ref">QnnLpaiGraph_SetConfigOption</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaibackend-bufferalignmentreq-t"><span class="std std-ref">QnnLpaiBackend_BufferAlignmentReq</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-customproperty-t"><span class="std std-ref">QnnLpaiGraph_CustomProperty</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-getpropertyoption-t"><span class="std std-ref">QnnLpaiGraph_GetPropertyOption</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-coreaffinity-t"><span class="std std-ref">QnnLpaiGraph_CoreAffinity</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-coreaffinitytype-t"><span class="std std-ref">QnnLpaiGraph_CoreAffinityType</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-perfcfg-t"><span class="std std-ref">QnnLpaiGraph_PerfCfg</span></a></p></li>
+<li><p><a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-clientperftype-t"><span class="std std-ref">QnnLpaiGraph_ClientPerfType</span></a></p></li>
+</ul>
+<div class="section" id="qnnbackend-property-t">
+<span id="id1"></span><h2>QnnBackend_Property_t<a class="headerlink" href="#qnnbackend-property-t" title="Permalink to this heading">¶</a></h2>
+<p>This structure provides backend property. This data structure is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_QnnBackend.h.html#file-include-qnn-qnnbackend-h"><span class="std std-ref">QnnBackend</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QnnBackend_PropertyOption_t option</p></td>
+<td><p>Option is used by clients to set or get any backend property.</p></td>
+</tr>
+<tr class="row-odd"><td><p>QnnBackend_CustomProperty_t customProperty</p></td>
+<td><p>Pointer to the backend property requested by client.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaibackend-getpropertyoption-t">
+<span id="id2"></span><h2>QnnLpaiBackend_GetPropertyOption_t<a class="headerlink" href="#qnnlpaibackend-getpropertyoption-t" title="Permalink to this heading">¶</a></h2>
+<p>This enum contains the set of properties supported by the LPAI backend. Objects of this type are to be referenced through <code class="docutils literal notranslate"><span class="pre">QnnBackend_CustomProperty_t</span></code>.
+This enum is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiBackend.h.html#file-include-qnn-lpai-qnnlpaibackend-h"><span class="std std-ref">QnnLpaiBackend</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QNN_LPAI_BACKEND_GET_PROP_ALIGNMENT_REQ</p></td>
+<td><p>Used to get the start address alignment and size
+alignment requirement of buffers.
+Struct: <a class="reference internal" href="lpai_backend_integration.html#qnnlpaibackend-bufferalignmentreq-t"><span class="std std-ref">QnnLpaiBackend_BufferAlignmentReq_t</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>QNN_LPAI_BACKEND_GET_PROP_REQUIRE_PERSISTENT_BINARY</p></td>
+<td><p>Used to query if cached binary buffer needs to be
+persistent until <code class="docutils literal notranslate"><span class="pre">QnnContext_free</span></code> is called. If yes, then
+need to specify <code class="docutils literal notranslate"><span class="pre">QNN_CONTEXT_CONFIG_PERSISTENT_BINARY</span></code>
+during <code class="docutils literal notranslate"><span class="pre">QnnContext_createFromBinary</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>QNN_LPAI_BACKEND_GET_PROP_UNDEFINED</p></td>
+<td><p>Unused</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnncontext-config-t">
+<span id="id3"></span><h2>QnnContext_Config_t<a class="headerlink" href="#qnncontext-config-t" title="Permalink to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="lpai_backend_integration.html#qnncontext-configoption-t"><span class="std std-ref">QnnContext_ConfigOption_t</span></a> structure provides context configuration. This data structure is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_QnnContext.h.html#file-include-qnn-qnncontext-h"><span class="std std-ref">QnnContext</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QnnContext_ConfigOption_t option</p></td>
+<td><p>Provides option to set context configs.
+See <a class="reference internal" href="lpai_backend_integration.html#qnncontext-configoption-t"><span class="std std-ref">QnnContext_ConfigOption_t</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t isPersistentBinary</p></td>
+<td><p>Used with QNN_CONTEXT_CONFIG_PERSISTENT_BINARY</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnncontext-configoption-t">
+<span id="id4"></span><h2>QnnContext_ConfigOption_t<a class="headerlink" href="#qnncontext-configoption-t" title="Permalink to this heading">¶</a></h2>
+<p>This enum defines context config options. This enum has multiple options, but the following option is specific to QNN-LPAI BE.
+This enum is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_QnnContext.h.html#file-include-qnn-qnncontext-h"><span class="std std-ref">QnnContext</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QNN_CONTEXT_CONFIG_PERSISTENT_BINARY</p></td>
+<td><p>Indicates that the context binary pointer is
+available during <code class="docutils literal notranslate"><span class="pre">QnnContext_createFromBinary</span></code>
+and until <code class="docutils literal notranslate"><span class="pre">QnnContext_free</span></code> is called.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaidevice-deviceinfoextension-t">
+<span id="id5"></span><h2>QnnLpaiDevice_DeviceInfoExtension_t<a class="headerlink" href="#qnnlpaidevice-deviceinfoextension-t" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">QnnDevice_getPlatformInfo()</span></code> uses this structure to list the supported device features/information.
+This data structure is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiDevice.h.html#file-include-qnn-lpai-qnnlpaidevice-h"><span class="std std-ref">QnnLpaiDevice</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI/</span></code></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>uint32_t socModel</p></td>
+<td><p>An enum value defined in Qnn Header that represents SoC model</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint32_t arch</p></td>
+<td><p>It shows the architecture of the device</p></td>
+</tr>
+<tr class="row-even"><td><p>const char* domainName</p></td>
+<td><p>It shows the domain name of the device</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaigraph-mem-t">
+<span id="id6"></span><h2>QnnLpaiGraph_Mem_t<a class="headerlink" href="#qnnlpaigraph-mem-t" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">QnnGraph_setConfig()</span></code> API used this structure to set custom configs for scratch and persistent buffer.
+This data structure is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiGraph.h.html#file-include-qnn-lpai-qnnlpaigraph-h"><span class="std std-ref">QnnLpaiGraph</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QnnLpaiMem_MemType_t memType</p></td>
+<td><p>An enum value defined in enum <a class="reference internal" href="lpai_backend_integration.html#qnnlpaimem-memtype-t"><span class="std std-ref">QnnLpaiMem_MemType_t</span></a>
+to memory type of buffer.</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint32_t size</p></td>
+<td><p>Size of buffer</p></td>
+</tr>
+<tr class="row-even"><td><p>void* addr</p></td>
+<td><p>Pointer to buffer</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaimem-memtype-t">
+<span id="id7"></span><h2>QnnLpaiMem_MemType_t<a class="headerlink" href="#qnnlpaimem-memtype-t" title="Permalink to this heading">¶</a></h2>
+<p>This enum contains memory type supported by LPAI backend.
+This enum is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiMem.h.html#file-include-qnn-lpai-qnnlpaimem-h"><span class="std std-ref">QnnLpaiMem</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 62%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QNN_LPAI_MEM_TYPE_DDR</p></td>
+<td><p>Main memory, only available in non-island mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>QNN_LPAI_MEM_TYPE_LLC</p></td>
+<td><p>Last level cache</p></td>
+</tr>
+<tr class="row-even"><td><p>QNN_LPAI_MEM_TYPE_TCM</p></td>
+<td><p>Tightly coupled memory for hardware</p></td>
+</tr>
+<tr class="row-odd"><td><p>QNN_LPAI_MEM_TYPE_UNDEFINED</p></td>
+<td><p>Unused</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnngraph-config-t">
+<span id="id8"></span><h2>QnnGraph_Config_t<a class="headerlink" href="#qnngraph-config-t" title="Permalink to this heading">¶</a></h2>
+<p>This structure provides graph configuration.
+This data structure is declared in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiGraph.h.html#file-include-qnn-lpai-qnnlpaigraph-h"><span class="std std-ref">QnnLpaiGraph</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 39%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QnnGraph_ConfigOption_t option</p></td>
+<td><p>An enum value defined in <code class="docutils literal notranslate"><span class="pre">enum</span> <span class="pre">QnnGraph_ConfigOption_t</span></code>
+to set custom graph configs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>QnnGraph_CustomConfig_t customConfig</p></td>
+<td><p>Pointer to custom graph configs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaigraph-customconfig-t">
+<span id="id9"></span><h2>QnnLpaiGraph_CustomConfig_t<a class="headerlink" href="#qnnlpaigraph-customconfig-t" title="Permalink to this heading">¶</a></h2>
+<p>This structure is used by <code class="docutils literal notranslate"><span class="pre">QnnGraph_setConfig()</span></code> to set backend specific configurations before finalizing the graph.
+This data structure is declared in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiGraph.h.html#file-include-qnn-lpai-qnnlpaigraph-h"><span class="std std-ref">QnnLpaiGraph</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 79%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>uint32_t option</p></td>
+<td><p>An enum value defined in <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-setconfigoption-t"><span class="std std-ref">QnnLpaiGraph_SetConfigOption_t</span></a>
+set backend specific configs to graph</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">| set backend specific configs to graph                          |</div>
+</div>
+</div>
+<div class="section" id="qnnlpaigraph-setconfigoption-t">
+<span id="id10"></span><h2>QnnLpaiGraph_SetConfigOption_t<a class="headerlink" href="#qnnlpaigraph-setconfigoption-t" title="Permalink to this heading">¶</a></h2>
+<p>This enum contains custom configs for LPAI backend graph.
+This enum is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiGraph.h.html#file-include-qnn-lpai-qnnlpaigraph-h"><span class="std std-ref">QnnLpaiGraph</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QNN_LPAI_GRAPH_SET_CFG_SCRATCH_MEM</p></td>
+<td><p>Used to set scratch memory configs. Struct: <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-mem-t"><span class="std std-ref">QnnLpaiGraph_Mem_t</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>QNN_LPAI_GRAPH_SET_CFG_PERSISTENT_MEM</p></td>
+<td><p>Used to set persistent memory configs. Struct: <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-mem-t"><span class="std std-ref">QnnLpaiGraph_Mem_t</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>QNN_LPAI_GRAPH_SET_CFG_PERF_CFG</p></td>
+<td><p>Used to set custom client perf configs. Struct: <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-perfcfg-t"><span class="std std-ref">QnnLpaiGraph_PerfCfg_t</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>QNN_LPAI_GRAPH_SET_CFG_CORE_AFFINITY</p></td>
+<td><p>Used to set core affinity configs. Struct: <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-coreaffinity-t"><span class="std std-ref">QnnLpaiGraph_CoreAffinity_t</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>QNN_LPAI_GRAPH_SET_CFG_UNDEFINED</p></td>
+<td><p>Unused</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaibackend-bufferalignmentreq-t">
+<span id="id11"></span><h2>QnnLpaiBackend_BufferAlignmentReq_t<a class="headerlink" href="#qnnlpaibackend-bufferalignmentreq-t" title="Permalink to this heading">¶</a></h2>
+<p>This structure contains parameters needed to align the start address of buffer and size of buffer.
+This data structure is declared in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiBackend.h.html#file-include-qnn-lpai-qnnlpaibackend-h"><span class="std std-ref">QnnLpaiBackend</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 71%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>uint32_t startAddrAlignment</p></td>
+<td><p>Represents start address alignment of buffer. The start address of the
+buffer must be startAddrAlignment-byte aligned</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint32_t sizeAlignment</p></td>
+<td><p>Represents buffer size alignment. The allocated buffer must be a
+multiple of sizeAlignment bytes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaigraph-customproperty-t">
+<span id="id12"></span><h2>QnnLpaiGraph_CustomProperty_t<a class="headerlink" href="#qnnlpaigraph-customproperty-t" title="Permalink to this heading">¶</a></h2>
+<p>This structure is used by <code class="docutils literal notranslate"><span class="pre">QnnGraph_getProperty()</span></code> API to get backend specific configurations.
+This data structure is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiGraph.h.html#file-include-qnn-lpai-qnnlpaigraph-h"><span class="std std-ref">QnnLpaiGraph</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 81%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>uint32_t option</p></td>
+<td><p>An enum value defined in enum <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-getpropertyoption-t"><span class="std std-ref">QnnLpaiGraph_GetPropertyOption_t</span></a>
+to retrieve backend specific property.</p></td>
+</tr>
+<tr class="row-odd"><td><p>void* property</p></td>
+<td><p>Pointer to custom property</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaigraph-getpropertyoption-t">
+<span id="id13"></span><h2>QnnLpaiGraph_GetPropertyOption_t<a class="headerlink" href="#qnnlpaigraph-getpropertyoption-t" title="Permalink to this heading">¶</a></h2>
+<p>This enum contains the set of properties supported by the LPAI backend. Objects of this type are to be referenced through <code class="docutils literal notranslate"><span class="pre">QnnLpaiGraph_CustomProperty_t</span></code>.
+This enum is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiGraph.h.html#file-include-qnn-lpai-qnnlpaigraph-h"><span class="std std-ref">QnnLpaiGraph</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 49%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QNN_LPAI_GRAPH_GET_PROP_SCRATCH_MEM_SIZE</p></td>
+<td><p>Get the size requirement of scratch memory</p></td>
+</tr>
+<tr class="row-odd"><td><p>QNN_LPAI_GRAPH_GET_PROP_PERSISTENT_MEM_SIZE</p></td>
+<td><p>Get the size requirement of persistent memory</p></td>
+</tr>
+<tr class="row-even"><td><p>QNN_LPAI_GRAPH_GET_PROP_UNDEFINED</p></td>
+<td><p>Unused</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaigraph-coreaffinity-t">
+<span id="id14"></span><h2>QnnLpaiGraph_CoreAffinity_t<a class="headerlink" href="#qnnlpaigraph-coreaffinity-t" title="Permalink to this heading">¶</a></h2>
+<p>This structure is used by <code class="docutils literal notranslate"><span class="pre">QnnGraph_getProperty()</span></code> to get backend specific configurations.
+This data structure is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiGraph.h.html#file-include-qnn-lpai-qnnlpaigraph-h"><span class="std std-ref">QnnLpaiGraph</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QnnLpaiGraph_CoreAffinityType_t affinity</p></td>
+<td><p>Used to set the affinity of selected eNPU core
+<a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-coreaffinitytype-t"><span class="std std-ref">QnnLpaiGraph_CoreAffinityType_t</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>uint32_t coreSelection</p></td>
+<td><p>Pointer to custom property</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaigraph-coreaffinitytype-t">
+<span id="id15"></span><h2>QnnLpaiGraph_CoreAffinityType_t<a class="headerlink" href="#qnnlpaigraph-coreaffinitytype-t" title="Permalink to this heading">¶</a></h2>
+<p>This enum contains the possible set of affinities supported by eNPU HW.
+This enum is defined in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiGraph.h.html#file-include-qnn-lpai-qnnlpaigraph-h"><span class="std std-ref">QnnLpaiGraph</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QNN_LPAI_GRAPH_CORE_AFFINITY_SOFT</p></td>
+<td><p>Used to set affinity to soft.
+Struct: <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-coreaffinity-t"><span class="std std-ref">QnnLpaiGraph_CoreAffinity_t</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>QNN_LPAI_GRAPH_CORE_AFFINITY_HARD</p></td>
+<td><p>Used to set affinity to hard
+Struct: <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-coreaffinity-t"><span class="std std-ref">QnnLpaiGraph_CoreAffinity_t</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>QNN_LPAI_GRAPH_CORE_AFFINITY_UNDEFINED</p></td>
+<td><p>Unused</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaigraph-perfcfg-t">
+<span id="id16"></span><h2>QnnLpaiGraph_PerfCfg_t<a class="headerlink" href="#qnnlpaigraph-perfcfg-t" title="Permalink to this heading">¶</a></h2>
+<p>This structure is used to set Client’s performance requirement for eNPU Usage. User can configure it before finalizing the graph.
+This data structure is declared in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiGraph.h.html#file-include-qnn-lpai-qnnlpaigraph-h"><span class="std std-ref">QnnLpaiGraph</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 44%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>uint32_t fps</p></td>
+<td><p>Used to set frame per second (fps)</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint32_t ftrtRatio</p></td>
+<td><p>Used to set FTRT ratio</p></td>
+</tr>
+<tr class="row-even"><td><p>QnnLpaiGraph_ClientPerfType_t clientType</p></td>
+<td><p>Used to set client type (Real time or Non-real time)
+enum: <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-clientperftype-t"><span class="std std-ref">QnnLpaiGraph_ClientPerfType_t</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="qnnlpaigraph-clientperftype-t">
+<span id="id17"></span><h2>QnnLpaiGraph_ClientPerfType_t<a class="headerlink" href="#qnnlpaigraph-clientperftype-t" title="Permalink to this heading">¶</a></h2>
+<p>This enum contains the type of client which can be configured by user before finalizing the graph.
+This data structure is declared in <a class="reference internal" href="../../api-rst/file_include_QNN_LPAI_QnnLpaiGraph.h.html#file-include-qnn-lpai-qnnlpaigraph-h"><span class="std std-ref">QnnLpaiGraph</span></a> header file present at <code class="docutils literal notranslate"><span class="pre">&lt;QNN_SDK_DIR&gt;/include/QNN/LPAI/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 54%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Desctiption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QNN_LPAI_GRAPH_CLIENT_PERF_TYPE_REAL_TIME</p></td>
+<td><p>Used to set client as REAL TIME.
+Struct: <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-perfcfg-t"><span class="std std-ref">QnnLpaiGraph_PerfCfg_t</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>QNN_LPAI_GRAPH_CLIENT_PERF_TYPE_NON_REAL_TIME</p></td>
+<td><p>Used to set client as NON-REAL TIME
+Struct: <a class="reference internal" href="lpai_backend_integration.html#qnnlpaigraph-perfcfg-t"><span class="std std-ref">QnnLpaiGraph_PerfCfg_t</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>QNN_LPAI_GRAPH_CLIENT_PERF_TYPE__UNDEFINED</p></td>
+<td><p>Unused</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2025, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

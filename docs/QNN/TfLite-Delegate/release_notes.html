@@ -1,0 +1,508 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Release Notes &mdash; Qualcomm® AI Engine Direct</title>
+  
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Revision History" href="../general/revision_history.html" />
+    <link rel="prev" title="Qualcomm® AI Engine Direct Backend Library" href="qnn_libs.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Qualcomm® AI Engine Direct
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../general/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/setup.html">Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/backend.html">Backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/op_packages.html">Op Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/converters.html">Converters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/quantization.html">Quantization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/applyencodings.html">QAIRT Quantization Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/operations.html">Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/tflite_delegate.html">QNN TFLite Delegate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/revision_history.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Qualcomm® AI Engine Direct</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../general/tflite_delegate.html">QNN TFLite Delegate</a> &raquo;</li>
+        
+      <li>Release Notes</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="release-notes">
+<h1>Release Notes<a class="headerlink" href="#release-notes" title="Permalink to this heading">¶</a></h1>
+<p>This page contains the release notes for Qualcomm® AI Engine Direct Delegate:</p>
+<blockquote>
+<div><table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 15%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Version</strong></p></th>
+<th class="head"><p><strong>Release Date</strong></p></th>
+<th class="head"><p><strong>Key Updates</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>v2.40.0</p></td>
+<td><p>10/31/2025</p></td>
+<td><ul class="simple">
+<li><p>Refactor the profiler log parser to address a potential issue</p></li>
+<li><p>Minor fixes</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.39.0</p></td>
+<td><p>09/30/2025</p></td>
+<td><ul class="simple">
+<li><p>Support new SoC</p></li>
+<li><p>Minor fixes</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.38.0</p></td>
+<td><p>08/31/2025</p></td>
+<td><ul class="simple">
+<li><p>Support new SoC</p></li>
+<li><p>Add new java interface option: HTP_OPTIMIZE_FOR_INFERENCE_O3</p></li>
+<li><p>Support Broadcast_to Op</p></li>
+<li><p>Minor fixes</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.37.0</p></td>
+<td><p>07/31/2025</p></td>
+<td><ul class="simple">
+<li><p>Support new SoC</p></li>
+<li><p>Minor fixes</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.36.0</p></td>
+<td><p>06/30/2025</p></td>
+<td><ul class="simple">
+<li><p>Support new SoC</p></li>
+<li><p>Minor fixes</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.35.0</p></td>
+<td><p>05/31/2025</p></td>
+<td><ul class="simple">
+<li><p>Support new SoC</p></li>
+<li><p>Minor fixes</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.34.0</p></td>
+<td><p>04/30/2025</p></td>
+<td><ul class="simple">
+<li><p>Support new SoC</p></li>
+<li><p>Minor fixes</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.33.0</p></td>
+<td><p>03/31/2025</p></td>
+<td><ul class="simple">
+<li><p>Support new SoC</p></li>
+<li><p>Minor fixes</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.32.0</p></td>
+<td><p>02/28/2025</p></td>
+<td><ul class="simple">
+<li><p>Support new SoC</p></li>
+<li><p>Minor fixes</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.31.0</p></td>
+<td><p>01/31/2025</p></td>
+<td><ul class="simple">
+<li><p>Support IrBackend</p></li>
+<li><p>Support EmbeddingLookup op</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.30.0</p></td>
+<td><p>12/31/2024</p></td>
+<td><ul class="simple">
+<li><p>Libraries for Android are compiled to be 16kb page-aligned</p></li>
+<li><p>Support profiler in java interface</p></li>
+<li><p>Support QNN context binary version 3</p></li>
+<li><p><strong>NOTE</strong>: The default HTP precision is changed to HtpFp16</p></li>
+<li><p><strong>NOTE</strong>: some chips don’t support HTP FP16 runtime</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.29.0</p></td>
+<td><p>11/30/2024</p></td>
+<td><ul class="simple">
+<li><p>Minor fixes</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.28.0</p></td>
+<td><p>10/31/2024</p></td>
+<td><ul class="simple">
+<li><p>TFLite renamed to LiteRT (TBD)</p></li>
+<li><p>Revamped QNN Delegate logging</p></li>
+<li><p>Added optimization strategy O3 to java interface</p></li>
+<li><p>Mentioned Maven package and Proguard settings</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.27.0</p></td>
+<td><p>09/30/2024</p></td>
+<td><ul class="simple">
+<li><p>Added $ORIGIN to rpath</p></li>
+<li><p>Added ‘packagin=aar’ in Android aar pom file</p></li>
+<li><p>Fixed bug with HTP device_id affecting cache SHA</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.26.0</p></td>
+<td><p>08/31/2024</p></td>
+<td><ul class="simple">
+<li><p>Added O3 optimization option</p></li>
+<li><p>Added linting profiling option</p></li>
+<li><p>Added device ID setting</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.25.0</p></td>
+<td><p>07/31/2024</p></td>
+<td><ul class="simple">
+<li><p>Finished op-version check</p></li>
+<li><p>Optimized power mode settings</p></li>
+<li><p>Added license files into AAR</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.24.0</p></td>
+<td><p>06/30/2024</p></td>
+<td><ul class="simple">
+<li><p>OP version checks</p></li>
+<li><p>Support TransposeConv2d with fusion</p></li>
+<li><p>JNI statically linked</p></li>
+<li><p>Support StridedSlice offset</p></li>
+<li><p>Removed dynamic symbols</p></li>
+<li><p>Plan to implement TFLite Stable Delegate APIs</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.23.0</p></td>
+<td><p>05/31/2024</p></td>
+<td><ul class="simple">
+<li><p>TF 2.15.0 and NDK26c used</p></li>
+<li><p>Fixed supported operators docs</p></li>
+<li><p>Optimized Square operator</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.22.0</p></td>
+<td><p>04/30/2024</p></td>
+<td><ul class="simple">
+<li><p>Added –htp_disable_conv_hmx option</p></li>
+<li><p>Fixed QnnSaver bug</p></li>
+<li><p>Support 16bit QuantizeOp</p></li>
+<li><p>Support Square op</p></li>
+<li><p>Improved capability detection</p></li>
+<li><p>Plan to upgrade TF and NDK</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.21.0</p></td>
+<td><p>03/31/2024</p></td>
+<td><ul class="simple">
+<li><p>useConvHmx default True</p></li>
+<li><p>TfLiteQnnDelegateDelete() not thread-safe</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.20.0</p></td>
+<td><p>02/29/2024</p></td>
+<td><ul class="simple">
+<li><p>Bug fixes around HTP Prepare</p></li>
+<li><p>useConvHmx to be default True</p></li>
+<li><p>TF upgrade planned</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.19.0</p></td>
+<td><p>01/31/2024</p></td>
+<td><ul class="simple">
+<li><p>Fixed RPC polling</p></li>
+<li><p>Fixed skip nodes warnings</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.18.0</p></td>
+<td><p>12/31/2023</p></td>
+<td><ul class="simple">
+<li><p>Added java API checkCapability()</p></li>
+<li><p>Compiled with NDK r25c</p></li>
+<li><p>Added HTP vtcm size and hvx thread options</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.17.0</p></td>
+<td><p>11/30/2023</p></td>
+<td><ul class="simple">
+<li><p>Added graph priority</p></li>
+<li><p>Snapdragon 8 Gen 3 support</p></li>
+<li><p>Added java interface options</p></li>
+<li><p>Improved fp16 fallback</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.16.0</p></td>
+<td><p>10/06/2023</p></td>
+<td><ul class="simple">
+<li><p>Added Atan2, AddN, Ceil</p></li>
+<li><p>Toolchain change to NDK25c planned</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.15.0</p></td>
+<td><p>09/30/2023</p></td>
+<td><ul class="simple">
+<li><p>Added Conv3d, GatherNd, Elu, L2Pool2D, ScatternNd, Relu_0_to_1, TransposeConv3d, PadV2, OneHot, Cos, Round</p></li>
+<li><p>Added Skip OP API example</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.14.0</p></td>
+<td><p>08/31/2023</p></td>
+<td><ul class="simple">
+<li><p>Added qtld-release.aar</p></li>
+<li><p>Added platform support for aarch64-oe-linux-gcc11.2 and aarch64-ubuntu-gcc9.4</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>v2.13.0</p></td>
+<td><p>07/31/2023</p></td>
+<td><ul class="simple">
+<li><p>Fixed preparation errors</p></li>
+<li><p>Supported implicit group Conv2D</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>v2.12.0</p></td>
+<td><p>06/30/2023</p></td>
+<td><ul class="simple">
+<li><p>Initial release</p></li>
+<li><p>Built with ndk19c</p></li>
+<li><p>Plan to switch to ndk25c</p></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="../general/revision_history.html" class="btn btn-neutral float-right" title="Revision History" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="qnn_libs.html" class="btn btn-neutral float-left" title="Qualcomm® AI Engine Direct Backend Library" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2025, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

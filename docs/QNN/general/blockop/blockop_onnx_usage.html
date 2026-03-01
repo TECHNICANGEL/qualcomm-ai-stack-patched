@@ -1,0 +1,652 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Block Ops ONNX Usage &mdash; Qualcomm® AI Engine Direct</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Block Ops Definitions" href="blockop_definitions.html" />
+    <link rel="prev" title="Block Ops - Usage" href="blockop_usage.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> Qualcomm® AI Engine Direct
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setup.html">Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../backend.html">Backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../op_packages.html">Op Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../converters.html">Converters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quantization.html">Quantization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../applyencodings.html">QAIRT Quantization Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../operations.html">Operations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../OpDef/SupportedOps.html">Supported Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../OpDef/opdef_version_history.html">Op Definition Revision History</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../OpDef/opdef_version_history.html#backend-specific-revision-history">Backend Specific Revision History</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../operations.html#operation-definitions">Operation definitions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../operations.html#block-operators">Block operators</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="blockop_overview.html">Block Op Overview</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="blockop_usage.html">Block Op Usage</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Block Ops ONNX Usage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buffer-usage">Buffer Usage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#maskedsoftmax-usage">MaskedSoftmax Usage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#statefulgru-usage">StatefulGru Usage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#statefullstm-usage">StatefulLstm Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="blockop_definitions.html">Block Op Definitions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../operations.html#backend-supplements">Backend supplements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tflite_delegate.html">QNN TFLite Delegate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../revision_history.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Qualcomm® AI Engine Direct</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../operations.html">Operations</a> &raquo;</li>
+        
+          <li><a href="blockop_usage.html">Block Ops - Usage</a> &raquo;</li>
+        
+      <li>Block Ops ONNX Usage</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="block-ops-onnx-usage">
+<h1>Block Ops ONNX Usage<a class="headerlink" href="#block-ops-onnx-usage" title="Permalink to this heading">¶</a></h1>
+<p>This section describes how to use the Block Ops in models in the source frameworks like ONNX.</p>
+<p>Block ops use the special domain name <strong>qti_aisw</strong>.</p>
+<hr class="docutils" />
+</div>
+<div class="section" id="buffer-usage">
+<h1>Buffer Usage<a class="headerlink" href="#buffer-usage" title="Permalink to this heading">¶</a></h1>
+<p>This section describes how to add a Buffer op in the original ONNX model.</p>
+<p>Most models are not written natively in ONNX, so effort is required to load a model into a human-readable
+format. Various publicly available tools like ONNX Script and ONNX Python API exist for doing this. In these examples we use ONNX Script.</p>
+<div class="section" id="export-onnx-model-to-onnx-script">
+<h2>Export ONNX model to ONNX Script<a class="headerlink" href="#export-onnx-model-to-onnx-script" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">onnx_export</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;my_model.onnx&#39;</span><span class="p">)</span>
+<span class="n">model_code</span> <span class="o">=</span> <span class="n">onnx_export</span><span class="o">.</span><span class="n">export2python</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;my_model.py&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">model_code</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This produces an ONNX Script representation of the model.</p>
+</div>
+<div class="section" id="original-model-onnx-script-code">
+<h2>Original model - ONNX Script code<a class="headerlink" href="#original-model-onnx-script-code" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnx</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorProto</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnx.helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript</span><span class="w"> </span><span class="kn">import</span> <span class="n">script</span><span class="p">,</span> <span class="n">external_tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.values</span><span class="w"> </span><span class="kn">import</span> <span class="n">Opset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FLOAT</span><span class="p">,</span> <span class="n">INT64</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_opset</span><span class="w"> </span><span class="kn">import</span> <span class="n">opset15</span>
+
+<span class="nd">@script</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">MyModel</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">FLOAT</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">]):</span>
+    <span class="n">oneInt64</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value_int</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">data_0</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">oneInt64</span><span class="p">)</span>
+    <span class="n">return_val</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Sub</span><span class="p">(</span><span class="n">oneInt64</span><span class="p">,</span> <span class="n">data_0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">return_val</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="add-a-block-op-buffer">
+<h2>Add a Block Op (Buffer)<a class="headerlink" href="#add-a-block-op-buffer" title="Permalink to this heading">¶</a></h2>
+<p>Using the QNN block op (Buffer) requires that we construct a QnnOnnBlockOp object that uses the same ONNX opset version as the original model.
+Here, opset 15 is used. Additionally, we specify an opset version for QNN’s block ops (only version 1 is accepted right now).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_opset</span><span class="w"> </span><span class="kn">import</span> <span class="n">opset15</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qti.aisw.converters.block_ops.onnx.buffer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Buffer</span>
+
+<span class="n">QnnBufferBlockOp</span> <span class="o">=</span> <span class="n">Buffer</span><span class="p">(</span><span class="n">onnx_opset_version</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">aisw_opset_version</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">QnnBuffer</span> <span class="o">=</span> <span class="n">QnnBufferBlockOp</span><span class="o">.</span><span class="n">getOnnxScriptFunc</span><span class="p">()</span>
+
+<span class="c1"># This can then be used directly in the ONNX Script model definition:</span>
+<span class="nd">@script</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">MyQnnModel</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">],</span> <span class="n">mask</span><span class="p">:</span> <span class="n">INT64</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">FLOAT</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">]):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">MyQnnModel</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">FLOAT</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">]):</span>
+    <span class="n">oneInt64</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value_int</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">data_0</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">oneInt64</span><span class="p">)</span>
+    <span class="n">return_val</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Sub</span><span class="p">(</span><span class="n">oneInt64</span><span class="p">,</span> <span class="n">data_0</span><span class="p">)</span>
+
+    <span class="c1"># Add an additional buffer op here</span>
+    <span class="n">buffer_result</span> <span class="o">=</span> <span class="n">QnnBuffer</span><span class="p">(</span><span class="n">return_val</span><span class="p">,</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value_int</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">buffer_result</span>
+</pre></div>
+</div>
+<p>This model can be exported to standard ONNX.</p>
+</div>
+<div class="section" id="export-and-save">
+<h2>Export and save<a class="headerlink" href="#export-and-save" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">MyQnnModel</span><span class="o">.</span><span class="n">to_model_proto</span><span class="p">()</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+<span class="n">onnx</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;my_model.onnx&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The resulting <em>my_model.onnx</em> file can be used natively on ONNX Runtime or fed to the ONNX converter: <a class="reference internal" href="../converters.html#onnx-conversion"><span class="std std-ref">Onnx Conversion</span></a>
+as part of the QAIRT workflow.</p>
+<hr class="docutils" />
+</div>
+</div>
+<div class="section" id="maskedsoftmax-usage">
+<h1>MaskedSoftmax Usage<a class="headerlink" href="#maskedsoftmax-usage" title="Permalink to this heading">¶</a></h1>
+<p>This section describes how to write and replace a subgraph with an equivalent block op in ONNX.</p>
+<p>Most models are not written natively in ONNX, so effort is required to load a model into a human-readable
+format. Various publicly available tools like ONNX Script and ONNX Python API exist for doing this. In these examples we use ONNX Script.</p>
+<div class="section" id="id1">
+<h2>Export ONNX model to ONNX Script<a class="headerlink" href="#id1" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">onnx_export</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;my_model.onnx&#39;</span><span class="p">)</span>
+<span class="n">model_code</span> <span class="o">=</span> <span class="n">onnx_export</span><span class="o">.</span><span class="n">export2python</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;my_model.py&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">model_code</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This produces an ONNX Script representation of the model.</p>
+</div>
+<div class="section" id="id2">
+<h2>Original model - ONNX Script code<a class="headerlink" href="#id2" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnx</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorProto</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnx.helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript</span><span class="w"> </span><span class="kn">import</span> <span class="n">script</span><span class="p">,</span> <span class="n">external_tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.values</span><span class="w"> </span><span class="kn">import</span> <span class="n">Opset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FLOAT</span><span class="p">,</span> <span class="n">INT64</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_opset</span><span class="w"> </span><span class="kn">import</span> <span class="n">opset15</span>
+
+<span class="nd">@script</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">MyModel</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">],</span> <span class="n">mask</span><span class="p">:</span> <span class="n">INT64</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">FLOAT</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">]):</span>
+    <span class="n">oneInt64</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value_int</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">data_0</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">oneInt64</span><span class="p">)</span>
+    <span class="n">masked_data</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="n">data_0</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+    <span class="n">softmax_result</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Softmax</span><span class="p">(</span><span class="n">masked_data</span><span class="p">)</span>
+    <span class="n">return_val</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Sub</span><span class="p">(</span><span class="n">oneInt64</span><span class="p">,</span> <span class="n">softmax_result</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">return_val</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="replace-with-block-op-maskedsoftmax">
+<h2>Replace with Block Op (MaskedSoftmax)<a class="headerlink" href="#replace-with-block-op-maskedsoftmax" title="Permalink to this heading">¶</a></h2>
+<p>Using the QNN block op (MaskedSoftmax) requires that we construct a QnnOnnBlockOp object that uses the same ONNX opset version as the original model.
+Here, opset 15 is used. Additionally, we specify an opset version for QNN’s block ops (only version 1 is accepted right now).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_opset</span><span class="w"> </span><span class="kn">import</span> <span class="n">opset15</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qti.aisw.converters.block_ops.onnx.masked_softmax</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaskedSoftmax</span>
+
+<span class="n">QnnMaskedSoftmaxBlockOp</span> <span class="o">=</span> <span class="n">MaskedSoftmax</span><span class="p">(</span><span class="n">onnx_opset</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">aisw_opset_version</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">QnnMaskedSoftmax</span> <span class="o">=</span> <span class="n">QnnMaskedSoftmaxBlockOp</span><span class="o">.</span><span class="n">getOnnxScriptFunc</span><span class="p">()</span>
+
+<span class="c1"># This can then be used directly in the ONNX Script model definition:</span>
+<span class="nd">@script</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">MyQnnModel</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">],</span> <span class="n">mask</span><span class="p">:</span> <span class="n">INT64</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">FLOAT</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">]):</span>
+    <span class="n">oneInt64</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value_int</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">data_0</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">oneInt64</span><span class="p">)</span>
+
+    <span class="c1"># Comment out masking and softmax</span>
+    <span class="c1"># masked_data = opset15.Add(data_0, mask)</span>
+    <span class="c1"># softmax_result = opset15.Softmax(masked_data)</span>
+
+    <span class="c1"># Replace with call to QNN Block Op ONNX function</span>
+    <span class="n">softmax_result</span> <span class="o">=</span> <span class="n">QnnMaskedSoftmax</span><span class="p">(</span><span class="n">data_0</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+    <span class="n">return_val</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Sub</span><span class="p">(</span><span class="n">oneInt64</span><span class="p">,</span> <span class="n">softmax_result</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">return_val</span>
+</pre></div>
+</div>
+<p>This model can be exported to standard ONNX.</p>
+</div>
+<div class="section" id="id3">
+<h2>Export and save<a class="headerlink" href="#id3" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">MyQnnModel</span><span class="o">.</span><span class="n">to_model_proto</span><span class="p">()</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+<span class="n">onnx</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;my_model.onnx&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The resulting <em>my_model.onnx</em> file can be used natively on ONNX Runtime or fed to the ONNX converter: <a class="reference internal" href="../converters.html#onnx-conversion"><span class="std std-ref">Onnx Conversion</span></a>
+as part of the QAIRT workflow.</p>
+<hr class="docutils" />
+</div>
+</div>
+<div class="section" id="statefulgru-usage">
+<h1>StatefulGru Usage<a class="headerlink" href="#statefulgru-usage" title="Permalink to this heading">¶</a></h1>
+<p>This section describes how to write and replace a common GRU op with an StatefulGru op in ONNX. When the ‘reset’ value
+is False, the StatefulGru has the same function with common GRU. If the ‘reset’ value is True, internal initial_h state
+is reset by the input initial_h value for each time setp gru layer.</p>
+<p>Most models are not written natively in ONNX, so effort is required to load a model into a human-readable
+format. Various publicly available tools like ONNX Script and ONNX Python API exist for doing this. In these examples we use ONNX Script.</p>
+<div class="section" id="id4">
+<h2>Export ONNX model to ONNX Script<a class="headerlink" href="#id4" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">onnx_export</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;my_model.onnx&#39;</span><span class="p">)</span>
+<span class="n">model_code</span> <span class="o">=</span> <span class="n">onnx_export</span><span class="o">.</span><span class="n">export2python</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;my_model.py&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">model_code</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This produces an ONNX Script representation of the model.</p>
+</div>
+<div class="section" id="id5">
+<h2>Original model - ONNX Script code<a class="headerlink" href="#id5" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnx</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorProto</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnx.helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript</span><span class="w"> </span><span class="kn">import</span> <span class="n">script</span><span class="p">,</span> <span class="n">external_tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.values</span><span class="w"> </span><span class="kn">import</span> <span class="n">Opset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FLOAT</span><span class="p">,</span> <span class="n">INT64</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_opset</span><span class="w"> </span><span class="kn">import</span> <span class="n">opset15</span>
+
+<span class="nd">@script</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">MyModel</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span> <span class="n">W</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span> <span class="n">R</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">B</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">24</span><span class="p">],</span> <span class="n">h</span><span class="p">:</span><span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">FLOAT</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">]):</span>
+    <span class="n">oneInt64</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value_int</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">data_0</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">oneInt64</span><span class="p">)</span>
+    <span class="n">sub_val</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Sub</span><span class="p">(</span><span class="n">oneInt64</span><span class="p">,</span> <span class="n">data_0</span><span class="p">)</span>
+    <span class="n">return_val</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">GRU</span><span class="p">(</span><span class="n">sub_val</span><span class="p">,</span>
+                             <span class="n">W</span><span class="p">,</span>
+                             <span class="n">R</span><span class="p">,</span>
+                             <span class="n">B</span><span class="p">,</span>
+                             <span class="mi">4</span><span class="p">,</span>
+                             <span class="n">h</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">return_val</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="add-a-statefulgru-op">
+<h2>Add a StatefulGru Op<a class="headerlink" href="#add-a-statefulgru-op" title="Permalink to this heading">¶</a></h2>
+<p>Using the QNN StatefulGru op requires that we construct a QnnOnnBlockOp object that uses the same ONNX opset version as the original model.
+Here, opset 15 is used. Additionally, we specify an opset version for QNN’s block ops (only version 1 is accepted right now).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_opset</span><span class="w"> </span><span class="kn">import</span> <span class="n">opset15</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qti.aisw.converters.block_ops.onnx.stateful_gru</span><span class="w"> </span><span class="kn">import</span> <span class="n">StatefulGru</span>
+
+<span class="n">QnnStatefulGruBlockOp</span> <span class="o">=</span> <span class="n">StatefulGru</span><span class="p">(</span><span class="n">onnx_opset_version</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">aisw_opset_version</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">QnnStatefulGru</span> <span class="o">=</span> <span class="n">QnnStatefulGruBlockOp</span><span class="o">.</span><span class="n">getOnnxScriptFunc</span><span class="p">()</span>
+
+<span class="c1"># This can then be used directly in the ONNX Script model definition:</span>
+<span class="nd">@script</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">MyQnnModel</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span> <span class="n">W</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span> <span class="n">R</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">B</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">24</span><span class="p">],</span> <span class="n">h</span><span class="p">:</span><span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">FLOAT</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">]):</span>
+    <span class="n">oneInt64</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value_int</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">data_0</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">oneInt64</span><span class="p">)</span>
+    <span class="n">sub_val</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Sub</span><span class="p">(</span><span class="n">oneInt64</span><span class="p">,</span> <span class="n">data_0</span><span class="p">)</span>
+
+    <span class="n">reset</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">gru_result</span> <span class="o">=</span> <span class="n">QnnStatefulGru</span><span class="p">(</span><span class="n">sub_val</span><span class="p">,</span>
+                                <span class="n">W</span><span class="p">,</span>
+                                <span class="n">R</span><span class="p">,</span>
+                                <span class="mi">4</span><span class="p">,</span>
+                                <span class="n">B</span><span class="p">,</span>
+                                <span class="mi">4</span><span class="p">,</span>
+                                <span class="n">h</span><span class="p">,</span>
+                                <span class="n">reset</span><span class="p">,</span>
+                                <span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">gru_result</span>
+</pre></div>
+</div>
+<p>This model can be exported to standard ONNX.</p>
+</div>
+<div class="section" id="id6">
+<h2>Export and save<a class="headerlink" href="#id6" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">MyQnnModel</span><span class="o">.</span><span class="n">to_model_proto</span><span class="p">()</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+<span class="n">onnx</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;my_model.onnx&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The resulting <em>my_model.onnx</em> file can be used natively on ONNX Runtime or fed to the ONNX converter: <a class="reference internal" href="../converters.html#onnx-conversion"><span class="std std-ref">Onnx Conversion</span></a>
+as part of the QAIRT workflow.</p>
+<p>This section describes how to replace a common GRU op with an StatefulGru op in ONNX.</p>
+</div>
+<div class="section" id="replace-gru-ops-to-statefulgru-ops">
+<h2>Replace Gru ops to StatefulGru ops<a class="headerlink" href="#replace-gru-ops-to-statefulgru-ops" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qti.aisw.converters.block_ops.onnx.stateful_gru</span><span class="w"> </span><span class="kn">import</span> <span class="n">replaceAllOnnxGruWithBlockOp</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;model.onnx&#39;</span><span class="p">)</span>
+<span class="n">new_model</span> <span class="o">=</span> <span class="n">replaceAllOnnxGruWithBlockOp</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="n">onnx</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">new_model</span><span class="p">,</span> <span class="s1">&#39;model_updated.onnx&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="conversion-for-models-including-statefulgru-ops">
+<h2>Conversion for models including StatefulGru ops<a class="headerlink" href="#conversion-for-models-including-statefulgru-ops" title="Permalink to this heading">¶</a></h2>
+<p>Currently, both <code class="docutils literal notranslate"><span class="pre">qnn-onnx-converter</span></code> and <code class="docutils literal notranslate"><span class="pre">qairt-converter</span></code> commands are used to convert a serialized
+ONNX model to an equivalent QNN representation.
+Note: We need to use ‘–target_backend LPAI’ option to make the ops work. ‘–multi_time_steps_lstm’ option
+is disabled later.</p>
+<div class="section" id="example">
+<h3>Example<a class="headerlink" href="#example" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">qnn</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">converter</span><span class="w"> </span><span class="o">--</span><span class="n">input_network</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">onnx</span><span class="w"> </span><span class="o">--</span><span class="n">output_path</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">cpp</span><span class="w"> </span><span class="o">--</span><span class="n">target_backend</span><span class="w"> </span><span class="n">LPAI</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">qairt</span><span class="o">-</span><span class="n">converter</span><span class="w"> </span><span class="o">--</span><span class="n">input_network</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">onnx</span><span class="w"> </span><span class="o">--</span><span class="n">output_path</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">dlc</span><span class="w"> </span><span class="o">--</span><span class="n">target_backend</span><span class="w"> </span><span class="n">LPAI</span>
+</pre></div>
+</div>
+<hr class="docutils" />
+</div>
+</div>
+</div>
+<div class="section" id="statefullstm-usage">
+<h1>StatefulLstm Usage<a class="headerlink" href="#statefullstm-usage" title="Permalink to this heading">¶</a></h1>
+<p>This section describes how to write and replace a common LSTM op with an StatefulLstm op in ONNX. When the ‘reset’ value
+is False, the StatefulLstm has the same function with common LSTM. If the ‘reset’ value is True, internal initial_h and
+initial_c states are reset by the input initial_h and initial_c values for each time setp lstm layer.</p>
+<p>Most models are not written natively in ONNX, so effort is required to load a model into a human-readable
+format. Various publicly available tools like ONNX Script and ONNX Python API exist for doing this. In these examples we use ONNX Script.</p>
+<div class="section" id="id7">
+<h2>Export ONNX model to ONNX Script<a class="headerlink" href="#id7" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">onnx_export</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;my_model.onnx&#39;</span><span class="p">)</span>
+<span class="n">model_code</span> <span class="o">=</span> <span class="n">onnx_export</span><span class="o">.</span><span class="n">export2python</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;my_model.py&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">model_code</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This produces an ONNX Script representation of the model.</p>
+</div>
+<div class="section" id="id8">
+<h2>Original model - ONNX Script code<a class="headerlink" href="#id8" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnx</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorProto</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnx.helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript</span><span class="w"> </span><span class="kn">import</span> <span class="n">script</span><span class="p">,</span> <span class="n">external_tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.values</span><span class="w"> </span><span class="kn">import</span> <span class="n">Opset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FLOAT</span><span class="p">,</span> <span class="n">INT64</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_opset</span><span class="w"> </span><span class="kn">import</span> <span class="n">opset15</span>
+
+<span class="nd">@script</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">MyModel</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span> <span class="n">W</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span> <span class="n">R</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">B</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">24</span><span class="p">],</span> <span class="n">h</span><span class="p">:</span><span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">P</span><span class="p">:</span><span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">FLOAT</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">]):</span>
+    <span class="n">oneInt64</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value_int</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">data_0</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">oneInt64</span><span class="p">)</span>
+    <span class="n">sub_val</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Sub</span><span class="p">(</span><span class="n">oneInt64</span><span class="p">,</span> <span class="n">data_0</span><span class="p">)</span>
+    <span class="n">return_val</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">LSTM</span><span class="p">(</span><span class="n">sub_val</span><span class="p">,</span>
+                              <span class="n">W</span><span class="p">,</span>
+                              <span class="n">R</span><span class="p">,</span>
+                              <span class="n">B</span><span class="p">,</span>
+                              <span class="mi">4</span><span class="p">,</span>
+                              <span class="n">h</span><span class="p">,</span>
+                              <span class="n">h</span><span class="p">,</span>
+                              <span class="n">P</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">return_val</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="add-a-statefullstm-op">
+<h2>Add a StatefulLstm Op<a class="headerlink" href="#add-a-statefullstm-op" title="Permalink to this heading">¶</a></h2>
+<p>Using the QNN StatefulLstm op requires that we construct a QnnOnnBlockOp object that uses the same ONNX opset version as the original model.
+Here, opset 15 is used. Additionally, we specify an opset version for QNN’s block ops (only version 1 is accepted right now).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">onnxscript.onnx_opset</span><span class="w"> </span><span class="kn">import</span> <span class="n">opset15</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qti.aisw.converters.block_ops.onnx.stateful_lstm</span><span class="w"> </span><span class="kn">import</span> <span class="n">StatefulLstm</span>
+
+<span class="n">QnnStatefulLstmBlockOp</span> <span class="o">=</span> <span class="n">StatefulLstm</span><span class="p">(</span><span class="n">onnx_opset_version</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">aisw_opset_version</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">QnnStatefulLstm</span> <span class="o">=</span> <span class="n">QnnStatefulLstmBlockOp</span><span class="o">.</span><span class="n">getOnnxScriptFunc</span><span class="p">()</span>
+
+<span class="c1"># This can then be used directly in the ONNX Script model definition:</span>
+<span class="nd">@script</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">MyQnnModel</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span> <span class="n">W</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span> <span class="n">R</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">B</span><span class="p">:</span> <span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">24</span><span class="p">],</span> <span class="n">h</span><span class="p">:</span><span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">P</span><span class="p">:</span><span class="n">FLOAT</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">FLOAT</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">]):</span>
+    <span class="n">oneInt64</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value_int</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">data_0</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">oneInt64</span><span class="p">)</span>
+    <span class="n">sub_val</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Sub</span><span class="p">(</span><span class="n">oneInt64</span><span class="p">,</span> <span class="n">data_0</span><span class="p">)</span>
+
+    <span class="n">reset</span> <span class="o">=</span> <span class="n">opset15</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">lstm_result</span> <span class="o">=</span> <span class="n">QnnStatefulLstm</span><span class="p">(</span><span class="n">sub_val</span><span class="p">,</span>
+                                  <span class="n">W</span><span class="p">,</span>
+                                  <span class="n">R</span><span class="p">,</span>
+                                  <span class="mi">4</span><span class="p">,</span>
+                                  <span class="n">B</span><span class="p">,</span>
+                                  <span class="mi">4</span><span class="p">,</span>
+                                  <span class="n">h</span><span class="p">,</span>
+                                  <span class="n">h</span><span class="p">,</span>
+                                  <span class="n">P</span><span class="p">,</span>
+                                  <span class="n">reset</span><span class="p">,</span>
+                                  <span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">lstm_result</span>
+</pre></div>
+</div>
+<p>This model can be exported to standard ONNX.</p>
+</div>
+<div class="section" id="id9">
+<h2>Export and save<a class="headerlink" href="#id9" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">MyQnnModel</span><span class="o">.</span><span class="n">to_model_proto</span><span class="p">()</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+<span class="n">onnx</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;my_model.onnx&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The resulting <em>my_model.onnx</em> file can be used natively on ONNX Runtime or fed to the ONNX converter: <a class="reference internal" href="../converters.html#onnx-conversion"><span class="std std-ref">Onnx Conversion</span></a>
+as part of the QAIRT workflow.</p>
+<p>This section describes how to replace a common LSTM op with an StatefulLstm op in ONNX.</p>
+</div>
+<div class="section" id="replace-lstm-ops-to-statefullstm-ops">
+<h2>Replace LSTM ops to StatefulLstm ops<a class="headerlink" href="#replace-lstm-ops-to-statefullstm-ops" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qti.aisw.converters.block_ops.onnx.stateful_lstm</span><span class="w"> </span><span class="kn">import</span> <span class="n">replaceAllOnnxLstmWithBlockOp</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;model.onnx&#39;</span><span class="p">)</span>
+<span class="n">new_model</span> <span class="o">=</span> <span class="n">replaceAllOnnxLstmWithBlockOp</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="n">onnx</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">new_model</span><span class="p">,</span> <span class="s1">&#39;model_updated.onnx&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="conversion-for-models-including-statefullstm-ops">
+<h2>Conversion for models including StatefulLstm ops<a class="headerlink" href="#conversion-for-models-including-statefullstm-ops" title="Permalink to this heading">¶</a></h2>
+<p>Currently, both <code class="docutils literal notranslate"><span class="pre">qnn-onnx-converter</span></code> and <code class="docutils literal notranslate"><span class="pre">qairt-converter</span></code> commands are used to convert a serialized
+ONNX model to an equivalent QNN representation.
+Note: We need to use ‘–target_backend LPAI’ option to make the ops work. ‘–multi_time_steps_lstm’ option
+is disabled later.</p>
+<div class="section" id="id10">
+<h3>Example<a class="headerlink" href="#id10" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">qnn</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">converter</span><span class="w"> </span><span class="o">--</span><span class="n">input_network</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">onnx</span><span class="w"> </span><span class="o">--</span><span class="n">output_path</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">cpp</span><span class="w"> </span><span class="o">--</span><span class="n">target_backend</span><span class="w"> </span><span class="n">LPAI</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">qairt</span><span class="o">-</span><span class="n">converter</span><span class="w"> </span><span class="o">--</span><span class="n">input_network</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">onnx</span><span class="w"> </span><span class="o">--</span><span class="n">output_path</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">dlc</span><span class="w"> </span><span class="o">--</span><span class="n">target_backend</span><span class="w"> </span><span class="n">LPAI</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="blockop_definitions.html" class="btn btn-neutral float-right" title="Block Ops Definitions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="blockop_usage.html" class="btn btn-neutral float-left" title="Block Ops - Usage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2025, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

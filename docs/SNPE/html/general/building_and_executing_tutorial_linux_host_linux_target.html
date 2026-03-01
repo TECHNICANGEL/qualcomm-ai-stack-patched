@@ -1,0 +1,761 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>SNPE Tutorial for Linux Target Device from Linux Host &mdash; Snapdragon Neural Processing Engine SDK</title>
+  
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/custom_css.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="SNPE Tutorial for Windows Target Device from Linux Host" href="building_and_executing_tutorial_linux_host_windows_target.html" />
+    <link rel="prev" title="SNPE Building and Executing a Model Tutorial for Linux Host" href="building_and_executing_tutorial_linux_host.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Qualcomm® Neural Processing SDK
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setup.html">Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="usergroup6.html">Tutorials and Examples</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="building_and_executing_tutorial.html">SNPE Building and Executing Your Model Tutorial</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="building_and_executing_tutorial_linux_host.html">SNPE Building and Executing a Model Tutorial for Linux Host</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="building_and_executing_tutorial_linux_host.html#part-1-tutorial-setup">Part 1: Tutorial Setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="building_and_executing_tutorial_linux_host.html#part-2-download-your-model">Part 2: Download Your Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="building_and_executing_tutorial_linux_host.html#part-3-preparing-input-data-no-action-required">Part 3: Preparing Input Data (No action required)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="building_and_executing_tutorial_linux_host.html#part-4-build-the-dlc-file">Part 4: Build the <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="building_and_executing_tutorial_linux_host.html#optional-part-5-quantization">(Optional) Part 5: Quantization</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="building_and_executing_tutorial_linux_host.html#part-6-transfer-files-to-the-target-device">Part 6: Transfer files to the target device</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="building_and_executing_tutorial_windows_host.html">SNPE Building and Executing Your Model for Windows Host</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_setup.html">Tutorials Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="snpe2_migration_guidelines.html">SNPE1 to SNPE2 Migration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usergroup7.html">Running Nets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usergroup8.html">Code Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usergroup9.html">Application Tips</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup1.html">Network Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup5.html">Input Data and Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup10.html">Benchmarking and Accuracy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup11.html">Debug Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="revision_history.html">Revision History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appx_ref.html">References</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Qualcomm® Neural Processing SDK</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="usergroup6.html">Tutorials and Examples</a> &raquo;</li>
+        
+          <li><a href="building_and_executing_tutorial.html">SNPE Building and Executing Your Model Tutorial</a> &raquo;</li>
+        
+          <li><a href="building_and_executing_tutorial_linux_host.html">SNPE Building and Executing a Model Tutorial for Linux Host</a> &raquo;</li>
+        
+      <li>SNPE Tutorial for Linux Target Device from Linux Host</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="snpe-tutorial-for-linux-target-device-from-linux-host">
+<h1>SNPE Tutorial for Linux Target Device from Linux Host<a class="headerlink" href="#snpe-tutorial-for-linux-target-device-from-linux-host" title="Permalink to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is the second section of <a class="reference external" href="building_and_executing_tutorial_linux_host.html">this</a> tutorial. <strong>Please complete it</strong> if you haven’t already done so.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Please use the same terminal on your host device as you did in the previous section, as it contains environment variables we use throughout these steps.</p>
+</div>
+<div class="section" id="part-6-transfer-files-to-your-target-device">
+<h2>Part 6: Transfer Files to Your Target Device<a class="headerlink" href="#part-6-transfer-files-to-your-target-device" title="Permalink to this heading">¶</a></h2>
+<p>Now that you have a <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> version of your model, the next step is to transfer the built model and all necessary files to the target processor, then to run inferences on it.</p>
+<ol class="arabic simple">
+<li><p>Install all necessary dependencies from <a class="reference external" href="setup_linux.html">Setup</a>.</p></li>
+<li><p>Follow the below SSH setup instructions.</p></li>
+<li><p>Follow the instructions for each specific processor you want to run your model on.</p></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>For cases where the “host machine” and “target device” are the same (ex. you want to build and run model inferences on your Snapdragon for Windows device), you can skip the SSH instructions and instead adapt the steps to handle the files locally.</p>
+</div>
+<div class="section" id="sub-step-1-if-you-havent-already-ensure-that-you-follow-the-processor-specific-setup-instructions">
+<h3>Sub-Step 1: If you haven’t already, ensure that you follow the processor-specific <a class="reference external" href="setup_linux.html">Setup</a> instructions.<a class="headerlink" href="#sub-step-1-if-you-havent-already-ensure-that-you-follow-the-processor-specific-setup-instructions" title="Permalink to this heading">¶</a></h3>
+</div>
+<div class="section" id="sub-step-2-set-up-ssh-on-the-target-device">
+<h3>Sub-Step 2: Set up SSH on the target device.<a class="headerlink" href="#sub-step-2-set-up-ssh-on-the-target-device" title="Permalink to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Ensure that both the host device and the target device are on the same network for this setup.</p>
+<ol class="loweralpha simple">
+<li><p>Otherwise, <code class="docutils literal notranslate"><span class="pre">OpenSSH</span></code> requires port-forwarding to connect.</p></li>
+</ol>
+</li>
+<li><p><strong>On your target device,</strong> install <code class="docutils literal notranslate"><span class="pre">OpenSSH</span></code>.</p>
+<ol class="loweralpha">
+<li><p>Open a terminal.</p></li>
+<li><p>Run the following command to install <code class="docutils literal notranslate"><span class="pre">OpenSSH</span> <span class="pre">Server</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>openssh-server
+</pre></div>
+</div>
+</li>
+<li><p>Type <code class="docutils literal notranslate"><span class="pre">y</span></code> when prompted to confirm.</p></li>
+</ol>
+</li>
+<li><p>Once installed, start the <code class="docutils literal notranslate"><span class="pre">ssh</span></code> server on your target device by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>ssh
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w">  </span>ssh
+</pre></div>
+</div>
+</li>
+<li><p>You can verify that the <code class="docutils literal notranslate"><span class="pre">ssh</span></code> server is live by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can turn off the OpenSSH Server service by running <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">systemctl</span> <span class="pre">stop</span> <span class="pre">ssh</span></code> on your target device.</p>
+</div>
+</li>
+<li><p><strong>On your target device,</strong> get its IP address by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>hostname<span class="w"> </span>-I
+</pre></div>
+</div>
+</li>
+<li><p><strong>On your host machine,</strong> set a console variable for your target device’s <code class="docutils literal notranslate"><span class="pre">ipv4</span></code> address from above (replacing <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> below):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TARGET_IP</span><span class="o">=</span><span class="s2">&quot;127.0.0.1&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set the username you want to use to sign into your target device (you can find it by looking at the path to a user folder like <code class="docutils literal notranslate"><span class="pre">Documents</span></code>):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TARGET_USER</span><span class="o">=</span><span class="s2">&quot;yourusername&quot;</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</div>
+<div class="section" id="sub-step-3-transferring-relevant-files">
+<h3>Sub-Step 3: Transferring Relevant Files<a class="headerlink" href="#sub-step-3-transferring-relevant-files" title="Permalink to this heading">¶</a></h3>
+<p>There are several files we need to transfer over:</p>
+<ol class="arabic simple">
+<li><p>Our model file (ex. <code class="docutils literal notranslate"><span class="pre">inception_v3_model.dlc</span></code>) - The built <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> file containing our model.</p></li>
+<li><p>Input data (ex. <code class="docutils literal notranslate"><span class="pre">notice_sign.raw</span></code>) - Each file here will be used with <code class="docutils literal notranslate"><span class="pre">snpe-net-run</span></code> to do inferences using our model. The paths to these files will be specified by the <code class="docutils literal notranslate"><span class="pre">input_list.txt</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">input_list.txt</span></code> - A list of paths to input data above, one path per line.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libSNPE.so</span></code> - This contains the primary backend logic to interpret the <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> file on your target device.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">snpe-net-run</span></code> - This example application pulls together your <code class="docutils literal notranslate"><span class="pre">.dlc</span></code> file, input data, and the SNPE backend to run inferences using your model.</p>
+<ul class="simple">
+<li><p>For practical applications, you will need to implement your own application using the SNPE API, as <code class="docutils literal notranslate"><span class="pre">snpe-net-run</span></code> is just for testing purposes (it is relatively slow, and not tailored to your use case). See <a class="reference external" href="build_samplecode_windows.html">this tutorial</a> for more details on how to build an application that uses your model on the target device.</p></li>
+</ul>
+</li>
+<li><p>Additional runtimes based on your use case. (Ex. <code class="docutils literal notranslate"><span class="pre">libSnpeHtpV68Stub.so</span></code>):</p>
+<ul class="simple">
+<li><p>(HTP Only) The cached model file (ex. <code class="docutils literal notranslate"><span class="pre">inception_v3_model_cached.dlc</span></code>) - This is generated at the end of <strong>Part 5</strong> (from the previous page) via <code class="docutils literal notranslate"><span class="pre">snpe-dlc-graph-prepare</span></code> in order to speed up inferences on HTP devices.</p></li>
+</ul>
+</li>
+</ol>
+<p>These files work together to allow your model to run on the target device (producing <code class="docutils literal notranslate"><span class="pre">output</span></code> data for each input file).</p>
+</div>
+<div class="section" id="steps-to-transfer-files">
+<h3>Steps to Transfer Files<a class="headerlink" href="#steps-to-transfer-files" title="Permalink to this heading">¶</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Throughout these steps, we will be switching between the <strong>host machine</strong> (where you have SNPE installed) and the <strong>target device</strong> (where your model will be run). Pay attention to the bolded directions indicating which terminal to do commands in.</p>
+</div>
+<ol class="arabic">
+<li><p>Decide what folder you want to use for your destination folder:</p>
+<ul class="simple">
+<li><p>For Android or OE Linux, we recommend you use <code class="docutils literal notranslate"><span class="pre">/data/local/tmp/snpeexample/</span></code>.</p></li>
+<li><p>For other forms of Linux, we recommend you use <code class="docutils literal notranslate"><span class="pre">/tmp/snpeexample/</span></code>.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">/data/local/tmp</span></code> can be written to without any permissions, but is temporary. Being temporary is fine for our example, but may not be fine outside of testing.</p>
+</div>
+</li>
+<li><p><strong>On the target device</strong>, open a terminal or connect over <code class="docutils literal notranslate"><span class="pre">ssh</span></code>.</p></li>
+<li><p>Set a variable for your <code class="docutils literal notranslate"><span class="pre">DESTINATION</span></code> <strong>on the target device</strong> by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DESTINATION</span><span class="o">=</span><span class="s2">&quot;/tmp/snpeexample/&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Make the destination folder(s) <strong>on</strong> <strong>the target device</strong> for transferred files by running the following:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$DESTINATION</span>
+</pre></div>
+</div>
+</li>
+<li><p>On the <strong>host machine</strong>, set an environment variable for the destination folder you chose earlier:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DESTINATION</span><span class="o">=</span><span class="s2">&quot;/tmp/snpeexample/&quot;</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Ensure that the directory you created on your target device matches the <code class="docutils literal notranslate"><span class="pre">DESTINATION</span></code> you set on your host machine!</p>
+</div>
+</li>
+<li><p>Run the following on your <strong>target device</strong> to see which architecture, OS, and gcc version you have:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uname<span class="w"> </span>-m
+cat<span class="w"> </span>/etc/os-release
+gcc<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>You should see an output like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>x86_64
+<span class="nv">PRETTY_NAME</span><span class="o">=</span><span class="s2">&quot;Ubuntu 22.04.4 LTS&quot;</span>
+<span class="nv">NAME</span><span class="o">=</span><span class="s2">&quot;Ubuntu&quot;</span>
+<span class="nv">VERSION_ID</span><span class="o">=</span><span class="s2">&quot;22.04&quot;</span>
+<span class="nv">VERSION</span><span class="o">=</span><span class="s2">&quot;22.04.4 LTS (Jammy Jellyfish)&quot;</span>
+<span class="nv">VERSION_CODENAME</span><span class="o">=</span>jammy
+<span class="nv">ID</span><span class="o">=</span>ubuntu
+<span class="nv">ID_LIKE</span><span class="o">=</span>debian
+<span class="nv">HOME_URL</span><span class="o">=</span><span class="s2">&quot;https://www.ubuntu.com/&quot;</span>
+<span class="nv">SUPPORT_URL</span><span class="o">=</span><span class="s2">&quot;https://help.ubuntu.com/&quot;</span>
+<span class="nv">BUG_REPORT_URL</span><span class="o">=</span><span class="s2">&quot;https://bugs.launchpad.net/ubuntu/&quot;</span>
+<span class="nv">PRIVACY_POLICY_URL</span><span class="o">=</span><span class="s2">&quot;https://www.ubuntu.com/legal/terms-and-policies/privacy-policy&quot;</span>
+<span class="nv">UBUNTU_CODENAME</span><span class="o">=</span>jammy
+gcc<span class="w"> </span><span class="o">(</span>Ubuntu<span class="w"> </span><span class="m">11</span>.4.0-1ubuntu1~22.04<span class="o">)</span><span class="w"> </span><span class="m">11</span>.4.0
+</pre></div>
+</div>
+</li>
+<li><p>Based on your <strong>target device’s</strong> architecture, OS, and gcc version, choose the proper folder:</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 19%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Operating System</strong></p></th>
+<th class="head"><p><strong>Architecture</strong></p></th>
+<th class="head"><p><strong>GCC Version</strong></p></th>
+<th class="head"><p><strong>Folder Name</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Linux (64-bit)</p></td>
+<td><p>x86_64</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>x86_64-linux-clang</p></td>
+</tr>
+<tr class="row-odd"><td><p>Android (64-bit devices)</p></td>
+<td><p>arm64</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>aarch64-android</p></td>
+</tr>
+<tr class="row-even"><td><p>QNX (Qualcomm)</p></td>
+<td><p>arm64</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>aarch64-qnx</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenEmbedded Linux</p></td>
+<td><p>arm64</p></td>
+<td><p>11.2</p></td>
+<td><p>aarch64-oe-linux-gcc11.2</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenEmbedded Linux</p></td>
+<td><p>arm64</p></td>
+<td><p>9.3</p></td>
+<td><p>aarch64-oe-linux-gcc9.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenEmbedded Linux</p></td>
+<td><p>arm64</p></td>
+<td><p>8.2</p></td>
+<td><p>aarch64-oe-linux-gcc8.2</p></td>
+</tr>
+<tr class="row-even"><td><p>Ubuntu Linux</p></td>
+<td><p>arm64</p></td>
+<td><p>9.4</p></td>
+<td><p>aarch64-ubuntu-gcc9.4</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p><strong>On your host machine</strong>, run the following command with the corresponding folder from above to set your <code class="docutils literal notranslate"><span class="pre">TARGET_DEVICE_ARCH</span></code>, for example:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TARGET_DEVICE_ARCH</span><span class="o">=</span><span class="s2">&quot;x86_64-linux-clang&quot;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is similar to what we did earlier when setting <code class="docutils literal notranslate"><span class="pre">HOST_MACHINE_ARCH</span></code> for our host machine’s details. <code class="docutils literal notranslate"><span class="pre">TARGET_DEVICE_ARCH</span></code> helps ensure we’re moving executables and libraries that are built to work with the target device’s architecture / OS / tool stack.</p>
+</div>
+</li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">scp</span></code> to transfer the example built model from your host machine to your target device. The rest of these <code class="docutils literal notranslate"><span class="pre">scp</span></code> commands will be run on your host machine:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span><span class="s2">/examples/Models/InceptionV3/data/inception_v3_model.dlc&quot;</span><span class="w">  </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You will need to sign in when using SSH for each <code class="docutils literal notranslate"><span class="pre">scp</span></code> request.</p>
+</div>
+</li>
+<li><p>Transfer the input data and script from the SNPE examples folder into <code class="docutils literal notranslate"><span class="pre">~\snpe_test_package</span></code> on the target device using <code class="docutils literal notranslate"><span class="pre">scp</span></code> in a similar way:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span><span class="s2">/examples/Models/InceptionV3/data/cropped&quot;</span><span class="w">  </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+scp<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span><span class="s2">/examples/Models/InceptionV3/data/imagenet_slim_labels.txt&quot;</span><span class="w">  </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+scp<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span><span class="s2">/examples/Models/InceptionV3/scripts/show_inceptionv3_classifications.py&quot;</span><span class="w">  </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Transfer the input list with file paths for all files that should be inferenced for our test:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span><span class="s2">/examples/Models/InceptionV3/data/target_raw_list.txt&quot;</span><span class="w">  </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The target_raw_list.txt is generated for our example model via the initialization script <code class="docutils literal notranslate"><span class="pre">$SNPE_ROOT/examples/Models/InceptionV3/</span></code>.</p>
+</div>
+</li>
+<li><p>Transfer the primary runtime <code class="docutils literal notranslate"><span class="pre">libSNPE.so</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SNPE_ROOT</span><span class="s2">/lib/</span><span class="si">${</span><span class="nv">TARGET_DEVICE_ARCH</span><span class="si">}</span><span class="s2">/libSNPE.so&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Transfer <code class="docutils literal notranslate"><span class="pre">snpe-net-run</span></code> to the target device:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SNPE_ROOT</span><span class="s2">/bin/</span><span class="nv">$TARGET_DEVICE_ARCH</span><span class="s2">/snpe-net-run&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Transfer the example interpreter script which is used to turn the direct outputs of <code class="docutils literal notranslate"><span class="pre">snpe-net-run</span></code> into an easy-to-read terminal output. For your applications, you may want to write your own interpreter:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span><span class="s2">/examples/Models/InceptionV3/scripts/show_inceptionv3_classifications.py&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Transfer any additional dependencies based on your use case. It’s worth looking at the <code class="docutils literal notranslate"><span class="pre">.so</span></code> files within these folders to see if they are relevant for your application. They are not needed for the Inception_v3 model:</p>
+<ul>
+<li><p>See all libs which are for SNPE or shared between QNN and SNPE (excludes QNN specific files):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span>/lib/<span class="si">${</span><span class="nv">TARGET_DEVICE_ARCH</span><span class="si">}</span>/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>Qnn
+</pre></div>
+</div>
+</li>
+<li><p>If they’re relevant, write an <code class="docutils literal notranslate"><span class="pre">scp</span></code> command to transfer the value over to <code class="docutils literal notranslate"><span class="pre">&quot;${TARGET_USER}&#64;${TARGET_IP}:${DESTINATION}&quot;</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SNPE_ROOT</span><span class="s2">/lib/</span><span class="si">${</span><span class="nv">TARGET_DEVICE_ARCH</span><span class="si">}</span><span class="s2">/&lt;RELEVANT_FILE&gt;.so&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="section" id="additional-files-to-transfer-for-dsp-htp-aip">
+<h3>Additional files to transfer for DSP / HTP / AIP<a class="headerlink" href="#additional-files-to-transfer-for-dsp-htp-aip" title="Permalink to this heading">¶</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is only required if you plan to use a DSP, HTP, or AIP processor. Otherwise skip to <strong>Part 7</strong> below.</p>
+</div>
+<ol class="arabic">
+<li><p>Determine your target device’s SnapDragon architecture by looking your chipset up in the <a class="reference external" href="overview.html#supported-snapdragon-devices">chipset table</a> and finding the “DSP Hexagon Arch”; for example, “SD 8 Gen 3 (SM8650)” | <code class="docutils literal notranslate"><span class="pre">V66</span></code>.</p></li>
+<li><p>Update the “X” values below and run the commands to set <code class="docutils literal notranslate"><span class="pre">HEXAGON_ARCH</span></code> to match the version number found in the table above.</p>
+<ul>
+<li><p>Only the 2 digits at the end should update, and they should have the same version. Ex. For “V68”, the proper value would be <code class="docutils literal notranslate"><span class="pre">hexagon-v68</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">HEXAGON_VERSION</span><span class="o">=</span><span class="s2">&quot;XX&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HEXAGON_ARCH</span><span class="o">=</span><span class="s2">&quot;hexagon-v</span><span class="si">${</span><span class="nv">HEXAGON_VERSION</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><strong>(DSP Only)</strong> Use <code class="docutils literal notranslate"><span class="pre">scp</span></code> to transfer DSP specific runtimes as well as other necessary executables from your host machine to <code class="docutils literal notranslate"><span class="pre">~\snpe_test_package</span></code> on the target Windows device:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SNPE_ROOT</span><span class="s2">/lib/</span><span class="si">${</span><span class="nv">HEXAGON_ARCH</span><span class="si">}</span><span class="s2">/unsigned/libSnpeDspV</span><span class="si">${</span><span class="nv">HEXAGON_VERSION</span><span class="si">}</span><span class="s2">Skel.so&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+scp<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SNPE_ROOT</span><span class="s2">/lib/</span><span class="si">${</span><span class="nv">TARGET_DEVICE_ARCH</span><span class="si">}</span><span class="s2">/libSnpeDspV</span><span class="si">${</span><span class="nv">HEXAGON_VERSION</span><span class="si">}</span><span class="s2">Stub.so&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>(HTP Only)</strong> If you are planning on using an HTP backend, copy over the <code class="docutils literal notranslate"><span class="pre">HtpPrepare</span></code> library:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SNPE_ROOT</span><span class="s2">/lib/</span><span class="si">${</span><span class="nv">TARGET_DEVICE_ARCH</span><span class="si">}</span><span class="s2">/libSnpeHtpPrepare.so&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>See if any of the other files within the <code class="docutils literal notranslate"><span class="pre">${HEXAGON_ARCH}</span></code> folder are relevant (this command ignores files which are QNN specific):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span><span class="si">${</span><span class="nv">SNPE_ROOT</span><span class="si">}</span>/lib/<span class="si">${</span><span class="nv">HEXAGON_ARCH</span><span class="si">}</span>/unsigned/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>Qnn
+</pre></div>
+</div>
+</li>
+<li><p>If there are any relevant files, write an <code class="docutils literal notranslate"><span class="pre">scp</span></code> command similar to above to transfer the data over to <code class="docutils literal notranslate"><span class="pre">&quot;${TARGET_USER}&#64;${TARGET_IP}:${DESTINATION}&quot;</span></code>.</p></li>
+</ol>
+</div>
+</div>
+<div class="section" id="part-7-executing-your-model-with-snpe-net-run">
+<h2>Part 7: Executing Your Model With <code class="docutils literal notranslate"><span class="pre">snpe-net-run</span></code><a class="headerlink" href="#part-7-executing-your-model-with-snpe-net-run" title="Permalink to this heading">¶</a></h2>
+<p>At this point, we have moved over all the necessary files to use our model to execute inferences on the target device and verify the outcome.</p>
+<div class="section" id="setting-environment-variables">
+<h3>Setting Environment Variables<a class="headerlink" href="#setting-environment-variables" title="Permalink to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Open a terminal in your <strong>target device</strong>:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can alternatively connect to your target device using <code class="docutils literal notranslate"><span class="pre">ssh</span></code> by running: <code class="docutils literal notranslate"><span class="pre">&quot;${TARGET_USER}&#64;${TARGET_IP}&quot;</span></code></p>
+</div>
+</li>
+<li><p>Update the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> to point to where the exectuable (<code class="docutils literal notranslate"><span class="pre">bin</span></code>) files are located:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:<span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>Update the <code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code> to point to where the libraries (<code class="docutils literal notranslate"><span class="pre">lib</span></code>) are located:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="nv">$LD_LIBRARY_PATH</span>:<span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>(DSP Only)</strong> Set the <code class="docutils literal notranslate"><span class="pre">ADSP_LIBRARY_PATH</span></code> to point to where libraries (<code class="docutils literal notranslate"><span class="pre">lib</span></code>) needed by the DSP are located by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ADSP_LIBRARY_PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">;/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp&quot;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ADSP_LIBRARY_PATH</span></code> indicates which folders should be loaded into the <code class="docutils literal notranslate"><span class="pre">DSP</span></code> on the target device, and operates similar to <code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code> (although it is delimited by semicolons instead of colons).</p></li>
+<li><dl class="simple">
+<dt>Each path we add here covers a place where our <code class="docutils literal notranslate"><span class="pre">.so</span></code> files may live:</dt><dd><ul>
+<li><p>The first path is our <code class="docutils literal notranslate"><span class="pre">${DESTINATION}</span></code> which is where we uploaded our files as an example.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/system/lib/rfsa/adsp</span></code> is a default location on some Androids for preinstalled DSP binaries.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/system/vendor/lib/rfsa/adsp</span></code> is where vendor partners sometimes pre-install DSP binaries.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/dsp</span></code> on some platforms DSP files appear directly under <code class="docutils literal notranslate"><span class="pre">/dsp</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="section" id="executing">
+<h3>Executing<a class="headerlink" href="#executing" title="Permalink to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p><strong>From the target device shell,</strong> navigate to the directory containing the test files:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run the following to confirm that the files have been transferred and that you are in the proper folder:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls
+</pre></div>
+</div>
+<p>You should see the files you transferred, like so:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cropped<span class="w">                   </span>libSnpeHtpPrepare.so
+imagenet_slim_labels.txt<span class="w">  </span>libSNPE.so
+inception_v3_model.dlc<span class="w">    </span>show_inceptionv3_classifications.py
+libSnpeDspV66Skel.so<span class="w">      </span>snpe-net-run
+libSnpeDspV66Stub.so<span class="w">      </span>target_raw_list.txt
+</pre></div>
+</div>
+</li>
+<li><p>Run the following command on the target device to execute an inference:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./snpe-net-run<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--container<span class="w"> </span><span class="s2">&quot;./inception_v3_model.dlc&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input_list<span class="w"> </span><span class="s2">&quot;./target_raw_list.txt&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output_dir<span class="w"> </span><span class="s2">&quot;./output&quot;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When calling your application (like <code class="docutils literal notranslate"><span class="pre">snpe-net-run</span></code>) you can decide which processors to use dynamically. In this case, if you wanted to specify a backend you could pass in <code class="docutils literal notranslate"><span class="pre">--use_cpu</span></code>, <code class="docutils literal notranslate"><span class="pre">--use_gpu</span></code>, <code class="docutils literal notranslate"><span class="pre">--use_dsp</span></code>, or <code class="docutils literal notranslate"><span class="pre">--use_aip</span></code> as long as you passed the appropriate backends to this device as part of <strong>Part 6: Transferring Files</strong>. See the <a class="reference external" href="tools.html#snpe-net-run">reference docs</a> for more details.</p>
+</div>
+</li>
+<li><p>Verify that you see an output like this:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>-------------------------------------------------------------------------------
+Model<span class="w"> </span>String:<span class="w"> </span>N/A
+SNPE<span class="w"> </span>v2.33.0.250327124043_117917
+-------------------------------------------------------------------------------
+
+Processing<span class="w"> </span>graph<span class="w"> </span>:<span class="w"> </span>inception_v3_model
+Processing<span class="w"> </span>DNN<span class="w"> </span>input<span class="o">(</span>s<span class="o">)</span>:
+cropped/notice_sign.raw
+Processing<span class="w"> </span>DNN<span class="w"> </span>input<span class="o">(</span>s<span class="o">)</span>:
+cropped/trash_bin.raw
+Processing<span class="w"> </span>DNN<span class="w"> </span>input<span class="o">(</span>s<span class="o">)</span>:
+cropped/plastic_cup.raw
+Processing<span class="w"> </span>DNN<span class="w"> </span>input<span class="o">(</span>s<span class="o">)</span>:
+cropped/chairs.raw
+Successfully<span class="w"> </span>executed<span class="w"> </span>graph<span class="w"> </span>inception_v3_model
+</pre></div>
+</div>
+</li>
+<li><p>(Optional) If you don’t want to install python on your target device, you can <code class="docutils literal notranslate"><span class="pre">scp</span></code> the <code class="docutils literal notranslate"><span class="pre">output</span></code> folder back to your host machine by running:</p>
+<ol class="loweralpha">
+<li><p>This command to extract the <code class="docutils literal notranslate"><span class="pre">output</span></code> folder:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">TARGET_USER</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">TARGET_IP</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">DESTINATION</span><span class="si">}</span><span class="s2">/output&quot;</span><span class="w"> </span>.
+</pre></div>
+</div>
+</li>
+<li><dl class="simple">
+<dt>Run the commands below on your <strong>host machine</strong> instead of your target device.</dt><dd><ul class="simple">
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">python3</span></code> with <code class="docutils literal notranslate"><span class="pre">python</span></code> if you are in a virtual environment (<code class="docutils literal notranslate"><span class="pre">venv</span></code>).</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ol>
+</li>
+<li><p>Interpret the results using <code class="docutils literal notranslate"><span class="pre">show_inceptionv3_classifactions.py</span></code> by running:</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">show_inceptionv3_classifications.py</span></code> does not work because the script expects a different folder structure, you can also try running the alternate script below (which also depends on python), but handles the proper output structure.</p>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>numpy
+python3<span class="w"> </span>show_inceptionv3_classifications.py<span class="w"> </span>-i<span class="w"> </span>target_raw_list.txt<span class="w"> </span>-o<span class="w"> </span>output<span class="w"> </span>-l<span class="w"> </span>imagenet_slim_labels.txt
+</pre></div>
+</div>
+<p>Alternate script:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="nb">echo</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Classification results&quot;</span>
+<span class="nv">idx</span><span class="o">=</span><span class="m">0</span>
+<span class="k">while</span><span class="w"> </span><span class="nv">IFS</span><span class="o">=</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>input_file<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$input_file</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">rawfile</span><span class="o">=</span><span class="s2">&quot;output/Result_</span><span class="si">${</span><span class="nv">idx</span><span class="si">}</span><span class="s2">/InceptionV3/Predictions/Reshape_1:0.raw&quot;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$rawfile</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">printf</span><span class="w"> </span><span class="s2">&quot;%-22s %.6f %3d %s\n&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$input_file</span><span class="s2">&quot;</span><span class="w"> </span><span class="m">0</span>.0<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="s2">&quot;missing_file&quot;</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="nv">python_output</span><span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import numpy as np; a=np.fromfile(&#39;</span><span class="nv">$rawfile</span><span class="s2">&#39;, dtype=np.float32); print(f&#39;{np.max(a)} {np.argmax(a)}&#39;)&quot;</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$python_output</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nb">printf</span><span class="w"> </span><span class="s2">&quot;%-22s %.6f %3d %s\n&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$input_file</span><span class="s2">&quot;</span><span class="w"> </span><span class="m">0</span>.0<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="s2">&quot;parse_error&quot;</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">            </span><span class="nb">read</span><span class="w"> </span>maxval<span class="w"> </span>maxidx<span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$python_output</span><span class="s2">&quot;</span>
+<span class="w">            </span><span class="nv">label</span><span class="o">=</span><span class="k">$(</span>sed<span class="w"> </span><span class="s2">&quot;</span><span class="k">$((</span><span class="nv">maxidx</span><span class="o">+</span><span class="m">1</span><span class="k">))</span><span class="s2">q;d&quot;</span><span class="w"> </span>imagenet_slim_labels.txt<span class="k">)</span>
+<span class="w">            </span><span class="nb">printf</span><span class="w"> </span><span class="s2">&quot;%-22s %.6f %3d %s\n&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$input_file</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$maxval</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$maxidx</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$label</span><span class="s2">&quot;</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span><span class="nv">idx</span><span class="o">=</span><span class="k">$((</span><span class="nv">idx</span><span class="o">+</span><span class="m">1</span><span class="k">))</span>
+<span class="k">done</span><span class="w"> </span>&lt;<span class="w"> </span>target_raw_list.txt
+</pre></div>
+</div>
+</li>
+<li><p>You should see an output that looks like this:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Classification<span class="w"> </span>results
+cropped/notice_sign.raw<span class="w"> </span><span class="m">0</span>.130224<span class="w"> </span><span class="m">459</span><span class="w"> </span>brass
+cropped/trash_bin.raw<span class="w">  </span><span class="m">0</span>.719755<span class="w"> </span><span class="m">413</span><span class="w"> </span>ashcan
+cropped/plastic_cup.raw<span class="w"> </span><span class="m">0</span>.989595<span class="w"> </span><span class="m">648</span><span class="w"> </span>measuring<span class="w"> </span>cup
+cropped/chairs.raw<span class="w">     </span><span class="m">0</span>.380808<span class="w"> </span><span class="m">832</span><span class="w"> </span>studio<span class="w"> </span>couch
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you are using a different model, you will likely want to create your own interpretation script similar to the above to turn the raw output tensors into a human-readable output.</p>
+</div>
+</li>
+</ol>
+<p>With that, you’ve successfully gone through each part to build and execute your AI model on your target device!</p>
+</div>
+</div>
+</div>
+<div class="section" id="in-summary">
+<h1>In Summary<a class="headerlink" href="#in-summary" title="Permalink to this heading">¶</a></h1>
+<p>You have installed SNPE and its dependencies, built your model into a <code class="docutils literal notranslate"><span class="pre">.dlc</span></code>, transferred it onto the target device, and used <code class="docutils literal notranslate"><span class="pre">snpe-net-run</span></code> to execute inferences using the processors you chose!</p>
+<p>When applying this to your own model, be sure to consider the key variables which may change how you use the SNPE tools along the way:</p>
+<ol class="arabic simple">
+<li><p>What model do you want to use?</p>
+<ol class="loweralpha simple">
+<li><p>How will you download it?</p></li>
+<li><p>How will you get the input data?</p></li>
+<li><p>How will you format the input data to feed it into your model?</p></li>
+</ol>
+</li>
+<li><p>Which framework is the model using (ex. ONNX, PyTorch, Tensorflow, etc.)?</p></li>
+<li><p>What is the OS and architecture of your host machine?</p></li>
+<li><p>What is the OS and architecture of your target device?</p></li>
+<li><p>Which processor(s) do you want to use for your AI models?</p></li>
+</ol>
+<p>With those answers, you can adapt this tutorial to work with a model of your choice on your host machine, with any supported target device.</p>
+<p>From here, the most common next steps are to:</p>
+<ol class="arabic simple">
+<li><p>Use this guide to build and execute your own model instead of the example model.</p></li>
+<li><p>Create an application which uses the model on the target device (replacing <code class="docutils literal notranslate"><span class="pre">snpe-net-run</span></code>). See <a class="reference external" href="cplus_plus_tutorial.html">this tutorial</a> for more details (The SNPE API supports <a class="reference external" href="cplus_plus_tutorial.html">C++</a>, <a class="reference external" href="c_tutorial.html">C</a>, or <a class="reference external" href="usergroup8.html">Java</a>).</p></li>
+<li><p>Optimize your model using tools like <code class="docutils literal notranslate"><span class="pre">snpe-bench</span></code> (<a class="reference external" href="tools.html#snpe_bench-py">link</a>).</p></li>
+</ol>
+<p>If you have any questions, consider reaching out on Qualcomm’s Developer Discord <a class="reference external" href="https://discord.com/invite/qualcommdevelopernetwork">here</a>.</p>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="building_and_executing_tutorial_linux_host_windows_target.html" class="btn btn-neutral float-right" title="SNPE Tutorial for Windows Target Device from Linux Host" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="building_and_executing_tutorial_linux_host.html" class="btn btn-neutral float-left" title="SNPE Building and Executing a Model Tutorial for Linux Host" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2023, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

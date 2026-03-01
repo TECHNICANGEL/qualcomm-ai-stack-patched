@@ -1,0 +1,579 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>File QnnHtpSystemContext.h &mdash; Qualcomm® AI Engine Direct</title>
+  
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/custom_css.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/collapsible-lists/css/tree_view.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
+        <script src="../_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Qualcomm® AI Engine Direct
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../general/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/setup.html">Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/backend.html">Backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/op_packages.html">Op Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/converters.html">Converters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/quantization.html">Quantization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/applyencodings.html">QAIRT Quantization Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/operations.html">Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/tflite_delegate.html">QNN TFLite Delegate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/revision_history.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Qualcomm® AI Engine Direct</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>File QnnHtpSystemContext.h</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="file-qnnhtpsystemcontext-h">
+<span id="file-include-qnn-htp-qnnhtpsystemcontext-h"></span><h1>File QnnHtpSystemContext.h<a class="headerlink" href="#file-qnnhtpsystemcontext-h" title="Permalink to this heading">¶</a></h1>
+<p>↰ <a class="reference internal" href="dir_include_QNN_HTP.html#dir-include-qnn-htp"><span class="std std-ref">Parent directory</span></a> (<code class="docutils literal notranslate"><span class="pre">include/QNN/HTP</span></code>)</p>
+<p>QNN HTP component System Context API.</p>
+<div class="contents local topic" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#definition-include-qnn-htp-qnnhtpsystemcontext-h" id="id1">Definition (<code class="docutils literal notranslate"><span class="pre">include/QNN/HTP/QnnHtpSystemContext.h</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#detailed-description" id="id2">Detailed Description</a></p></li>
+<li><p><a class="reference internal" href="#classes" id="id3">Classes</a></p></li>
+<li><p><a class="reference internal" href="#enums" id="id4">Enums</a></p></li>
+<li><p><a class="reference internal" href="#typedefs" id="id5">Typedefs</a></p></li>
+<li><p><a class="reference internal" href="#unions" id="id6">Unions</a></p></li>
+<li><p><a class="reference internal" href="#full-file-listing" id="id7">Full File Listing</a></p></li>
+</ul>
+</div>
+<div class="section" id="definition-include-qnn-htp-qnnhtpsystemcontext-h">
+<h2>Definition (<code class="docutils literal notranslate"><span class="pre">include/QNN/HTP/QnnHtpSystemContext.h</span></code>)<a class="headerlink" href="#definition-include-qnn-htp-qnnhtpsystemcontext-h" title="Permalink to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="program_listing_file_include_QNN_HTP_QnnHtpSystemContext.h.html">Program Listing for File QnnHtpSystemContext.h</a></li>
+</ul>
+</div>
+</div>
+<div class="section" id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Permalink to this heading">¶</a></h2>
+<blockquote>
+<div><p>The interfaces in this file work with the top level QNN
+API and supplements QnnSystemContext.h for HTP backend</p>
+</div></blockquote>
+</div>
+<div class="section" id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Permalink to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="structQnnHtpSystemContext__ContextBlobInfo__t.html#exhale-struct-structqnnhtpsystemcontext-contextblobinfo-t"><span class="std std-ref">Struct QnnHtpSystemContext_ContextBlobInfo_t</span></a></p></li>
+<li><p><a class="reference internal" href="structQnnHtpSystemContext__ContextBlobInfoV1__t.html#exhale-struct-structqnnhtpsystemcontext-contextblobinfov1-t"><span class="std std-ref">Struct QnnHtpSystemContext_ContextBlobInfoV1_t</span></a></p></li>
+<li><p><a class="reference internal" href="structQnnHtpSystemContext__GraphBlobInfo__t.html#exhale-struct-structqnnhtpsystemcontext-graphblobinfo-t"><span class="std std-ref">Struct QnnHtpSystemContext_GraphBlobInfo_t</span></a></p></li>
+<li><p><a class="reference internal" href="structQnnHtpSystemContext__GraphBlobInfoV1__t.html#exhale-struct-structqnnhtpsystemcontext-graphblobinfov1-t"><span class="std std-ref">Struct QnnHtpSystemContext_GraphBlobInfoV1_t</span></a></p></li>
+<li><p><a class="reference internal" href="structQnnHtpSystemContext__GraphBlobInfoV2__t.html#exhale-struct-structqnnhtpsystemcontext-graphblobinfov2-t"><span class="std std-ref">Struct QnnHtpSystemContext_GraphBlobInfoV2_t</span></a></p></li>
+<li><p><a class="reference internal" href="structQnnHtpSystemContext__HwBlobInfo__t.html#exhale-struct-structqnnhtpsystemcontext-hwblobinfo-t"><span class="std std-ref">Struct QnnHtpSystemContext_HwBlobInfo_t</span></a></p></li>
+<li><p><a class="reference internal" href="structQnnHtpSystemContext__HwBlobInfoV1.html#exhale-struct-structqnnhtpsystemcontext-hwblobinfov1"><span class="std std-ref">Struct QnnHtpSystemContext_HwBlobInfoV1</span></a></p></li>
+</ul>
+</div>
+<div class="section" id="enums">
+<h2>Enums<a class="headerlink" href="#enums" title="Permalink to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="enum_QnnHtpSystemContext_8h_1ab2dabcb1ed7bdd2236827b8ad1c51911.html#exhale-enum-qnnhtpsystemcontext-8h-1ab2dabcb1ed7bdd2236827b8ad1c51911"><span class="std std-ref">Enum QnnHtpSystemContext_ContextInfoBlobVersion_t</span></a></p></li>
+<li><p><a class="reference internal" href="enum_QnnHtpSystemContext_8h_1a347eb030593e00f53b256267b1bcb438.html#exhale-enum-qnnhtpsystemcontext-8h-1a347eb030593e00f53b256267b1bcb438"><span class="std std-ref">Enum QnnHtpSystemContext_GraphInfoBlobVersion_t</span></a></p></li>
+<li><p><a class="reference internal" href="enum_QnnHtpSystemContext_8h_1aa9f9a33e597cd5c260fe13b1af41cb07.html#exhale-enum-qnnhtpsystemcontext-8h-1aa9f9a33e597cd5c260fe13b1af41cb07"><span class="std std-ref">Enum QnnHtpSystemContext_HwInfoBlobVersion_t</span></a></p></li>
+</ul>
+</div>
+<div class="section" id="typedefs">
+<h2>Typedefs<a class="headerlink" href="#typedefs" title="Permalink to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="typedef_QnnHtpSystemContext_8h_1afd85c9b1f09e3d661b2584e53dab4497.html#exhale-typedef-qnnhtpsystemcontext-8h-1afd85c9b1f09e3d661b2584e53dab4497"><span class="std std-ref">Typedef QnnHtpSystemContext_HwBlobInfoV1_t</span></a></p></li>
+</ul>
+</div>
+<div class="section" id="unions">
+<h2>Unions<a class="headerlink" href="#unions" title="Permalink to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="unionQnnHtpSystemContext__ContextBlobInfo__t_1_1unnamed.html#exhale-union-unionqnnhtpsystemcontext-contextblobinfo-t-1-1unnamed"><span class="std std-ref">Union QnnHtpSystemContext_ContextBlobInfo_t::unnamed</span></a></p></li>
+<li><p><a class="reference internal" href="unionQnnHtpSystemContext__GraphBlobInfo__t_1_1unnamed.html#exhale-union-unionqnnhtpsystemcontext-graphblobinfo-t-1-1unnamed"><span class="std std-ref">Union QnnHtpSystemContext_GraphBlobInfo_t::unnamed</span></a></p></li>
+<li><p><a class="reference internal" href="unionQnnHtpSystemContext__HwBlobInfo__t_1_1unnamed.html#exhale-union-unionqnnhtpsystemcontext-hwblobinfo-t-1-1unnamed"><span class="std std-ref">Union QnnHtpSystemContext_HwBlobInfo_t::unnamed</span></a></p></li>
+</ul>
+</div>
+<div class="section" id="full-file-listing">
+<h2>Full File Listing<a class="headerlink" href="#full-file-listing" title="Permalink to this heading">¶</a></h2>
+<p>QNN HTP component System Context API. </p>
+<p><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="w">   </span><span class="n">The</span><span class="w"> </span><span class="n">interfaces</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="n">work</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="n">QNN</span>
+<span class="w">   </span><span class="n">API</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">supplements</span><span class="w"> </span><span class="n">QnnSystemContext</span><span class="p">.</span><span class="n">h</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">HTP</span><span class="w"> </span><span class="n">backend</span>
+</pre></div>
+</div>
+ </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-typedefs">Typedefs</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv434QnnHtpSystemContext_HwBlobInfoV1_t">
+<span id="_CPPv334QnnHtpSystemContext_HwBlobInfoV1_t"></span><span id="_CPPv234QnnHtpSystemContext_HwBlobInfoV1_t"></span><span id="QnnHtpSystemContext_HwBlobInfoV1_t"></span><span class="target" id="QnnHtpSystemContext_8h_1afd85c9b1f09e3d661b2584e53dab4497"></span><span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="structQnnHtpSystemContext__HwBlobInfoV1.html#_CPPv432QnnHtpSystemContext_HwBlobInfoV1" title="QnnHtpSystemContext_HwBlobInfoV1"><span class="n"><span class="pre">QnnHtpSystemContext_HwBlobInfoV1</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_HwBlobInfoV1_t</span></span></span><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv439QnnHtpSystemContext_HwInfoBlobVersion_t">
+<span id="_CPPv339QnnHtpSystemContext_HwInfoBlobVersion_t"></span><span id="_CPPv239QnnHtpSystemContext_HwInfoBlobVersion_t"></span><span class="target" id="QnnHtpSystemContext_8h_1aa9f9a33e597cd5c260fe13b1af41cb07"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_HwInfoBlobVersion_t</span></span></span><a class="headerlink" href="#_CPPv439QnnHtpSystemContext_HwInfoBlobVersion_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N39QnnHtpSystemContext_HwInfoBlobVersion_t46QNN_SYSTEM_CONTEXT_HTP_HW_INFO_BLOB_VERSION_V1E">
+<span id="_CPPv3N39QnnHtpSystemContext_HwInfoBlobVersion_t46QNN_SYSTEM_CONTEXT_HTP_HW_INFO_BLOB_VERSION_V1E"></span><span id="_CPPv2N39QnnHtpSystemContext_HwInfoBlobVersion_t46QNN_SYSTEM_CONTEXT_HTP_HW_INFO_BLOB_VERSION_V1E"></span><span class="target" id="QnnHtpSystemContext_8h_1aa9f9a33e597cd5c260fe13b1af41cb07a9d650c4d55267541262c984744359c3d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QNN_SYSTEM_CONTEXT_HTP_HW_INFO_BLOB_VERSION_V1</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0x01</span></span><a class="headerlink" href="#_CPPv4N39QnnHtpSystemContext_HwInfoBlobVersion_t46QNN_SYSTEM_CONTEXT_HTP_HW_INFO_BLOB_VERSION_V1E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N39QnnHtpSystemContext_HwInfoBlobVersion_t45QNN_SYSTEM_CONTEXT_HTP_HW_INFO_BLOB_UNDEFINEDE">
+<span id="_CPPv3N39QnnHtpSystemContext_HwInfoBlobVersion_t45QNN_SYSTEM_CONTEXT_HTP_HW_INFO_BLOB_UNDEFINEDE"></span><span id="_CPPv2N39QnnHtpSystemContext_HwInfoBlobVersion_t45QNN_SYSTEM_CONTEXT_HTP_HW_INFO_BLOB_UNDEFINEDE"></span><span class="target" id="QnnHtpSystemContext_8h_1aa9f9a33e597cd5c260fe13b1af41cb07ad72087483282f65684ea823e07299d33"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QNN_SYSTEM_CONTEXT_HTP_HW_INFO_BLOB_UNDEFINED</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0x7FFFFFFF</span></span><a class="headerlink" href="#_CPPv4N39QnnHtpSystemContext_HwInfoBlobVersion_t45QNN_SYSTEM_CONTEXT_HTP_HW_INFO_BLOB_UNDEFINEDE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv442QnnHtpSystemContext_GraphInfoBlobVersion_t">
+<span id="_CPPv342QnnHtpSystemContext_GraphInfoBlobVersion_t"></span><span id="_CPPv242QnnHtpSystemContext_GraphInfoBlobVersion_t"></span><span class="target" id="QnnHtpSystemContext_8h_1a347eb030593e00f53b256267b1bcb438"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_GraphInfoBlobVersion_t</span></span></span><a class="headerlink" href="#_CPPv442QnnHtpSystemContext_GraphInfoBlobVersion_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N42QnnHtpSystemContext_GraphInfoBlobVersion_t49QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_VERSION_V1E">
+<span id="_CPPv3N42QnnHtpSystemContext_GraphInfoBlobVersion_t49QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_VERSION_V1E"></span><span id="_CPPv2N42QnnHtpSystemContext_GraphInfoBlobVersion_t49QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_VERSION_V1E"></span><span class="target" id="QnnHtpSystemContext_8h_1a347eb030593e00f53b256267b1bcb438adff1a369d70d6aac4233269bf2e989d9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_VERSION_V1</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0x01</span></span><a class="headerlink" href="#_CPPv4N42QnnHtpSystemContext_GraphInfoBlobVersion_t49QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_VERSION_V1E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N42QnnHtpSystemContext_GraphInfoBlobVersion_t49QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_VERSION_V2E">
+<span id="_CPPv3N42QnnHtpSystemContext_GraphInfoBlobVersion_t49QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_VERSION_V2E"></span><span id="_CPPv2N42QnnHtpSystemContext_GraphInfoBlobVersion_t49QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_VERSION_V2E"></span><span class="target" id="QnnHtpSystemContext_8h_1a347eb030593e00f53b256267b1bcb438a27ffbd31b13d0bf53b4dc5feb6c9fa1f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_VERSION_V2</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0x02</span></span><a class="headerlink" href="#_CPPv4N42QnnHtpSystemContext_GraphInfoBlobVersion_t49QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_VERSION_V2E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N42QnnHtpSystemContext_GraphInfoBlobVersion_t48QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_UNDEFINEDE">
+<span id="_CPPv3N42QnnHtpSystemContext_GraphInfoBlobVersion_t48QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_UNDEFINEDE"></span><span id="_CPPv2N42QnnHtpSystemContext_GraphInfoBlobVersion_t48QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_UNDEFINEDE"></span><span class="target" id="QnnHtpSystemContext_8h_1a347eb030593e00f53b256267b1bcb438a9101db530360c146ce71899f46ef4a2d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_UNDEFINED</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0x7FFFFFFF</span></span><a class="headerlink" href="#_CPPv4N42QnnHtpSystemContext_GraphInfoBlobVersion_t48QNN_SYSTEM_CONTEXT_HTP_GRAPH_INFO_BLOB_UNDEFINEDE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv444QnnHtpSystemContext_ContextInfoBlobVersion_t">
+<span id="_CPPv344QnnHtpSystemContext_ContextInfoBlobVersion_t"></span><span id="_CPPv244QnnHtpSystemContext_ContextInfoBlobVersion_t"></span><span class="target" id="QnnHtpSystemContext_8h_1ab2dabcb1ed7bdd2236827b8ad1c51911"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_ContextInfoBlobVersion_t</span></span></span><a class="headerlink" href="#_CPPv444QnnHtpSystemContext_ContextInfoBlobVersion_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N44QnnHtpSystemContext_ContextInfoBlobVersion_t51QNN_SYSTEM_CONTEXT_HTP_CONTEXT_INFO_BLOB_VERSION_V1E">
+<span id="_CPPv3N44QnnHtpSystemContext_ContextInfoBlobVersion_t51QNN_SYSTEM_CONTEXT_HTP_CONTEXT_INFO_BLOB_VERSION_V1E"></span><span id="_CPPv2N44QnnHtpSystemContext_ContextInfoBlobVersion_t51QNN_SYSTEM_CONTEXT_HTP_CONTEXT_INFO_BLOB_VERSION_V1E"></span><span class="target" id="QnnHtpSystemContext_8h_1ab2dabcb1ed7bdd2236827b8ad1c51911a8c0b1a955f20160b23a00e898582ed63"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QNN_SYSTEM_CONTEXT_HTP_CONTEXT_INFO_BLOB_VERSION_V1</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0x01</span></span><a class="headerlink" href="#_CPPv4N44QnnHtpSystemContext_ContextInfoBlobVersion_t51QNN_SYSTEM_CONTEXT_HTP_CONTEXT_INFO_BLOB_VERSION_V1E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N44QnnHtpSystemContext_ContextInfoBlobVersion_t50QNN_SYSTEM_CONTEXT_HTP_CONTEXT_INFO_BLOB_UNDEFINEDE">
+<span id="_CPPv3N44QnnHtpSystemContext_ContextInfoBlobVersion_t50QNN_SYSTEM_CONTEXT_HTP_CONTEXT_INFO_BLOB_UNDEFINEDE"></span><span id="_CPPv2N44QnnHtpSystemContext_ContextInfoBlobVersion_t50QNN_SYSTEM_CONTEXT_HTP_CONTEXT_INFO_BLOB_UNDEFINEDE"></span><span class="target" id="QnnHtpSystemContext_8h_1ab2dabcb1ed7bdd2236827b8ad1c51911abc33985200b7cfad0b6024e15b3fe1b4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QNN_SYSTEM_CONTEXT_HTP_CONTEXT_INFO_BLOB_UNDEFINED</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0x7FFFFFFF</span></span><a class="headerlink" href="#_CPPv4N44QnnHtpSystemContext_ContextInfoBlobVersion_t50QNN_SYSTEM_CONTEXT_HTP_CONTEXT_INFO_BLOB_UNDEFINEDE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv432QnnHtpSystemContext_HwBlobInfoV1">
+<span id="_CPPv332QnnHtpSystemContext_HwBlobInfoV1"></span><span id="_CPPv232QnnHtpSystemContext_HwBlobInfoV1"></span><span id="QnnHtpSystemContext_HwBlobInfoV1"></span><span class="target" id="structQnnHtpSystemContext__HwBlobInfoV1"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_HwBlobInfoV1</span></span></span><a class="headerlink" href="#_CPPv432QnnHtpSystemContext_HwBlobInfoV1" title="Permalink to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;QnnHtpSystemContext.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N32QnnHtpSystemContext_HwBlobInfoV114graphListIndexE">
+<span id="_CPPv3N32QnnHtpSystemContext_HwBlobInfoV114graphListIndexE"></span><span id="_CPPv2N32QnnHtpSystemContext_HwBlobInfoV114graphListIndexE"></span><span id="QnnHtpSystemContext_HwBlobInfoV1::graphListIndex__uint32_t"></span><span class="target" id="structQnnHtpSystemContext__HwBlobInfoV1_1a604e2d28df8b5c52d034bff721412dbb"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">graphListIndex</span></span></span><a class="headerlink" href="#_CPPv4N32QnnHtpSystemContext_HwBlobInfoV114graphListIndexE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N32QnnHtpSystemContext_HwBlobInfoV119spillFillBufferSizeE">
+<span id="_CPPv3N32QnnHtpSystemContext_HwBlobInfoV119spillFillBufferSizeE"></span><span id="_CPPv2N32QnnHtpSystemContext_HwBlobInfoV119spillFillBufferSizeE"></span><span id="QnnHtpSystemContext_HwBlobInfoV1::spillFillBufferSize__uint64_t"></span><span class="target" id="structQnnHtpSystemContext__HwBlobInfoV1_1ad07746095a72a51b8647f97118855a0b"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spillFillBufferSize</span></span></span><a class="headerlink" href="#_CPPv4N32QnnHtpSystemContext_HwBlobInfoV119spillFillBufferSizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv432QnnHtpSystemContext_HwBlobInfo_t">
+<span id="_CPPv332QnnHtpSystemContext_HwBlobInfo_t"></span><span id="_CPPv232QnnHtpSystemContext_HwBlobInfo_t"></span><span id="QnnHtpSystemContext_HwBlobInfo_t"></span><span class="target" id="structQnnHtpSystemContext__HwBlobInfo__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_HwBlobInfo_t</span></span></span><a class="headerlink" href="#_CPPv432QnnHtpSystemContext_HwBlobInfo_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;QnnHtpSystemContext.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N32QnnHtpSystemContext_HwBlobInfo_t7versionE">
+<span id="_CPPv3N32QnnHtpSystemContext_HwBlobInfo_t7versionE"></span><span id="_CPPv2N32QnnHtpSystemContext_HwBlobInfo_t7versionE"></span><span id="QnnHtpSystemContext_HwBlobInfo_t::version__QnnHtpSystemContext_HwInfoBlobVersion_t"></span><span class="target" id="structQnnHtpSystemContext__HwBlobInfo__t_1ac502bcd31f0517848c63ad60955991c1"></span><a class="reference internal" href="#_CPPv439QnnHtpSystemContext_HwInfoBlobVersion_t" title="QnnHtpSystemContext_HwInfoBlobVersion_t"><span class="n"><span class="pre">QnnHtpSystemContext_HwInfoBlobVersion_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">version</span></span></span><a class="headerlink" href="#_CPPv4N32QnnHtpSystemContext_HwBlobInfo_t7versionE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp union">
+<dt class="sig sig-object cpp" id="_CPPv4N32QnnHtpSystemContext_HwBlobInfo_t7unnamedE">
+<span id="_CPPv3N32QnnHtpSystemContext_HwBlobInfo_t7unnamedE"></span><span id="_CPPv2N32QnnHtpSystemContext_HwBlobInfo_t7unnamedE"></span><span class="target" id="unionQnnHtpSystemContext__HwBlobInfo__t_1_1unnamed"></span><span class="k"><span class="pre">union</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unnamed</span></span></span><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;QnnHtpSystemContext.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N32QnnHtpSystemContext_HwBlobInfo_t7unnamed27contextBinaryHwInfoBlobV1_tE">
+<span id="_CPPv3N32QnnHtpSystemContext_HwBlobInfo_t7unnamed27contextBinaryHwInfoBlobV1_tE"></span><span id="_CPPv2N32QnnHtpSystemContext_HwBlobInfo_t7unnamed27contextBinaryHwInfoBlobV1_tE"></span><span id="QnnHtpSystemContext_HwBlobInfo_t::unnamed::contextBinaryHwInfoBlobV1_t__QnnHtpSystemContext_HwBlobInfoV1_t"></span><span class="target" id="unionQnnHtpSystemContext__HwBlobInfo__t_1_1unnamed_1abffd49bfc803ad4c7ae758a8888d3129"></span><a class="reference internal" href="typedef_QnnHtpSystemContext_8h_1afd85c9b1f09e3d661b2584e53dab4497.html#_CPPv434QnnHtpSystemContext_HwBlobInfoV1_t" title="QnnHtpSystemContext_HwBlobInfoV1_t"><span class="n"><span class="pre">QnnHtpSystemContext_HwBlobInfoV1_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contextBinaryHwInfoBlobV1_t</span></span></span><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv437QnnHtpSystemContext_GraphBlobInfoV1_t">
+<span id="_CPPv337QnnHtpSystemContext_GraphBlobInfoV1_t"></span><span id="_CPPv237QnnHtpSystemContext_GraphBlobInfoV1_t"></span><span id="QnnHtpSystemContext_GraphBlobInfoV1_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV1__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_GraphBlobInfoV1_t</span></span></span><a class="headerlink" href="#_CPPv437QnnHtpSystemContext_GraphBlobInfoV1_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;QnnHtpSystemContext.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV1_t19spillFillBufferSizeE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV1_t19spillFillBufferSizeE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV1_t19spillFillBufferSizeE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV1_t::spillFillBufferSize__uint64_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV1__t_1aaa8106360690fde199d131f8559db621"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spillFillBufferSize</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV1_t19spillFillBufferSizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV1_t8vtcmSizeE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV1_t8vtcmSizeE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV1_t8vtcmSizeE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV1_t::vtcmSize__uint32_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV1__t_1a34904f26ff48e45e00b3aef57b9c0afc"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vtcmSize</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV1_t8vtcmSizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV1_t17optimizationLevelE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV1_t17optimizationLevelE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV1_t17optimizationLevelE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV1_t::optimizationLevel__uint32_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV1__t_1ad4938d2f8c79dd1fd0b379d33598db10"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">optimizationLevel</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV1_t17optimizationLevelE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV1_t7htpDlbcE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV1_t7htpDlbcE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV1_t7htpDlbcE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV1_t::htpDlbc__uint8_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV1__t_1ac9aec47b0030e512321abd488bd9844c"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">htpDlbc</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV1_t7htpDlbcE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV1_t13numHvxThreadsE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV1_t13numHvxThreadsE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV1_t13numHvxThreadsE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV1_t::numHvxThreads__uint64_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV1__t_1a572ce21502f4a1d6ff2a85c03f2eade3"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">numHvxThreads</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV1_t13numHvxThreadsE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv437QnnHtpSystemContext_GraphBlobInfoV2_t">
+<span id="_CPPv337QnnHtpSystemContext_GraphBlobInfoV2_t"></span><span id="_CPPv237QnnHtpSystemContext_GraphBlobInfoV2_t"></span><span id="QnnHtpSystemContext_GraphBlobInfoV2_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV2__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_GraphBlobInfoV2_t</span></span></span><a class="headerlink" href="#_CPPv437QnnHtpSystemContext_GraphBlobInfoV2_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;QnnHtpSystemContext.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t7versionE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV2_t7versionE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV2_t7versionE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV2_t::version__QnnHtpSystemContext_GraphInfoBlobVersion_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV2__t_1a76259173d80ff144ba90c11e6ba82316"></span><a class="reference internal" href="#_CPPv442QnnHtpSystemContext_GraphInfoBlobVersion_t" title="QnnHtpSystemContext_GraphInfoBlobVersion_t"><span class="n"><span class="pre">QnnHtpSystemContext_GraphInfoBlobVersion_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">version</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t7versionE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t18nativeKChannelSizeE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV2_t18nativeKChannelSizeE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV2_t18nativeKChannelSizeE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV2_t::nativeKChannelSize__uint64_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV2__t_1aa9f6e4b0efeda600530424675921833b"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nativeKChannelSize</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t18nativeKChannelSizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t18nativeVChannelSizeE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV2_t18nativeVChannelSizeE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV2_t18nativeVChannelSizeE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV2_t::nativeVChannelSize__uint64_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV2__t_1ac1d06e0f9060403c9932b922d4a336c7"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nativeVChannelSize</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t18nativeVChannelSizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t13isSafeShareIOE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV2_t13isSafeShareIOE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV2_t13isSafeShareIOE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV2_t::isSafeShareIO__uint32_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV2__t_1ab1f803b3a2571b5c5a907bc4c5fd7a0d"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isSafeShareIO</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t13isSafeShareIOE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t12ioTensorSizeE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV2_t12ioTensorSizeE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV2_t12ioTensorSizeE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV2_t::ioTensorSize__uint64_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV2__t_1a9f928efd25314f2813094afacf85e651"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ioTensorSize</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t12ioTensorSizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t10opDataSizeE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV2_t10opDataSizeE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV2_t10opDataSizeE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV2_t::opDataSize__uint64_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV2__t_1a4d3d1099923fd2c8a7a1518ab11dcd0a"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">opDataSize</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t10opDataSizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t9constSizeE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV2_t9constSizeE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV2_t9constSizeE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV2_t::constSize__uint64_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV2__t_1af972c9ef8484a0ea910c61f9c807f856"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">constSize</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t9constSizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t13ddrTensorSizeE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV2_t13ddrTensorSizeE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV2_t13ddrTensorSizeE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV2_t::ddrTensorSize__uint64_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV2__t_1a668091f31849dea93e0fd0800fcaae64"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ddrTensorSize</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t13ddrTensorSizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t17sharedWeightsSizeE">
+<span id="_CPPv3N37QnnHtpSystemContext_GraphBlobInfoV2_t17sharedWeightsSizeE"></span><span id="_CPPv2N37QnnHtpSystemContext_GraphBlobInfoV2_t17sharedWeightsSizeE"></span><span id="QnnHtpSystemContext_GraphBlobInfoV2_t::sharedWeightsSize__uint64_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfoV2__t_1acea592d89c0ebfb883a655586f46418f"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sharedWeightsSize</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_GraphBlobInfoV2_t17sharedWeightsSizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv435QnnHtpSystemContext_GraphBlobInfo_t">
+<span id="_CPPv335QnnHtpSystemContext_GraphBlobInfo_t"></span><span id="_CPPv235QnnHtpSystemContext_GraphBlobInfo_t"></span><span id="QnnHtpSystemContext_GraphBlobInfo_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfo__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_GraphBlobInfo_t</span></span></span><a class="headerlink" href="#_CPPv435QnnHtpSystemContext_GraphBlobInfo_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;QnnHtpSystemContext.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N35QnnHtpSystemContext_GraphBlobInfo_t7versionE">
+<span id="_CPPv3N35QnnHtpSystemContext_GraphBlobInfo_t7versionE"></span><span id="_CPPv2N35QnnHtpSystemContext_GraphBlobInfo_t7versionE"></span><span id="QnnHtpSystemContext_GraphBlobInfo_t::version__QnnHtpSystemContext_GraphInfoBlobVersion_t"></span><span class="target" id="structQnnHtpSystemContext__GraphBlobInfo__t_1afffd015c3b0d49d30aacdf4015d05716"></span><a class="reference internal" href="#_CPPv442QnnHtpSystemContext_GraphInfoBlobVersion_t" title="QnnHtpSystemContext_GraphInfoBlobVersion_t"><span class="n"><span class="pre">QnnHtpSystemContext_GraphInfoBlobVersion_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">version</span></span></span><a class="headerlink" href="#_CPPv4N35QnnHtpSystemContext_GraphBlobInfo_t7versionE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp union">
+<dt class="sig sig-object cpp" id="_CPPv4N35QnnHtpSystemContext_GraphBlobInfo_t7unnamedE">
+<span id="_CPPv3N35QnnHtpSystemContext_GraphBlobInfo_t7unnamedE"></span><span id="_CPPv2N35QnnHtpSystemContext_GraphBlobInfo_t7unnamedE"></span><span class="target" id="unionQnnHtpSystemContext__GraphBlobInfo__t_1_1unnamed"></span><span class="k"><span class="pre">union</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unnamed</span></span></span><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;QnnHtpSystemContext.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N35QnnHtpSystemContext_GraphBlobInfo_t7unnamed28contextBinaryGraphBlobInfoV1E">
+<span id="_CPPv3N35QnnHtpSystemContext_GraphBlobInfo_t7unnamed28contextBinaryGraphBlobInfoV1E"></span><span id="_CPPv2N35QnnHtpSystemContext_GraphBlobInfo_t7unnamed28contextBinaryGraphBlobInfoV1E"></span><span id="QnnHtpSystemContext_GraphBlobInfo_t::unnamed::contextBinaryGraphBlobInfoV1__QnnHtpSystemContext_GraphBlobInfoV1_t"></span><span class="target" id="unionQnnHtpSystemContext__GraphBlobInfo__t_1_1unnamed_1aadaf196b4b40adb23808e0668378fb99"></span><a class="reference internal" href="structQnnHtpSystemContext__GraphBlobInfoV1__t.html#_CPPv437QnnHtpSystemContext_GraphBlobInfoV1_t" title="QnnHtpSystemContext_GraphBlobInfoV1_t"><span class="n"><span class="pre">QnnHtpSystemContext_GraphBlobInfoV1_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contextBinaryGraphBlobInfoV1</span></span></span><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv439QnnHtpSystemContext_ContextBlobInfoV1_t">
+<span id="_CPPv339QnnHtpSystemContext_ContextBlobInfoV1_t"></span><span id="_CPPv239QnnHtpSystemContext_ContextBlobInfoV1_t"></span><span id="QnnHtpSystemContext_ContextBlobInfoV1_t"></span><span class="target" id="structQnnHtpSystemContext__ContextBlobInfoV1__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_ContextBlobInfoV1_t</span></span></span><a class="headerlink" href="#_CPPv439QnnHtpSystemContext_ContextBlobInfoV1_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;QnnHtpSystemContext.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N39QnnHtpSystemContext_ContextBlobInfoV1_t7dspArchE">
+<span id="_CPPv3N39QnnHtpSystemContext_ContextBlobInfoV1_t7dspArchE"></span><span id="_CPPv2N39QnnHtpSystemContext_ContextBlobInfoV1_t7dspArchE"></span><span id="QnnHtpSystemContext_ContextBlobInfoV1_t::dspArch__uint32_t"></span><span class="target" id="structQnnHtpSystemContext__ContextBlobInfoV1__t_1afe292d186c542eaaf048330998880c1c"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dspArch</span></span></span><a class="headerlink" href="#_CPPv4N39QnnHtpSystemContext_ContextBlobInfoV1_t7dspArchE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>An integer representation of SocUtility::DspArch. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv437QnnHtpSystemContext_ContextBlobInfo_t">
+<span id="_CPPv337QnnHtpSystemContext_ContextBlobInfo_t"></span><span id="_CPPv237QnnHtpSystemContext_ContextBlobInfo_t"></span><span id="QnnHtpSystemContext_ContextBlobInfo_t"></span><span class="target" id="structQnnHtpSystemContext__ContextBlobInfo__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QnnHtpSystemContext_ContextBlobInfo_t</span></span></span><a class="headerlink" href="#_CPPv437QnnHtpSystemContext_ContextBlobInfo_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;QnnHtpSystemContext.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_ContextBlobInfo_t7versionE">
+<span id="_CPPv3N37QnnHtpSystemContext_ContextBlobInfo_t7versionE"></span><span id="_CPPv2N37QnnHtpSystemContext_ContextBlobInfo_t7versionE"></span><span id="QnnHtpSystemContext_ContextBlobInfo_t::version__QnnHtpSystemContext_ContextInfoBlobVersion_t"></span><span class="target" id="structQnnHtpSystemContext__ContextBlobInfo__t_1ad9c9c7c3ad18a9476d22942711d75965"></span><a class="reference internal" href="#_CPPv444QnnHtpSystemContext_ContextInfoBlobVersion_t" title="QnnHtpSystemContext_ContextInfoBlobVersion_t"><span class="n"><span class="pre">QnnHtpSystemContext_ContextInfoBlobVersion_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">version</span></span></span><a class="headerlink" href="#_CPPv4N37QnnHtpSystemContext_ContextBlobInfo_t7versionE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp union">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_ContextBlobInfo_t7unnamedE">
+<span id="_CPPv3N37QnnHtpSystemContext_ContextBlobInfo_t7unnamedE"></span><span id="_CPPv2N37QnnHtpSystemContext_ContextBlobInfo_t7unnamedE"></span><span class="target" id="unionQnnHtpSystemContext__ContextBlobInfo__t_1_1unnamed"></span><span class="k"><span class="pre">union</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unnamed</span></span></span><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;QnnHtpSystemContext.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37QnnHtpSystemContext_ContextBlobInfo_t7unnamed30contextBinaryContextBlobInfoV1E">
+<span id="_CPPv3N37QnnHtpSystemContext_ContextBlobInfo_t7unnamed30contextBinaryContextBlobInfoV1E"></span><span id="_CPPv2N37QnnHtpSystemContext_ContextBlobInfo_t7unnamed30contextBinaryContextBlobInfoV1E"></span><span id="QnnHtpSystemContext_ContextBlobInfo_t::unnamed::contextBinaryContextBlobInfoV1__QnnHtpSystemContext_ContextBlobInfoV1_t"></span><span class="target" id="unionQnnHtpSystemContext__ContextBlobInfo__t_1_1unnamed_1aada2eda9eab652554f326f0a3ff95683"></span><a class="reference internal" href="structQnnHtpSystemContext__ContextBlobInfoV1__t.html#_CPPv439QnnHtpSystemContext_ContextBlobInfoV1_t" title="QnnHtpSystemContext_ContextBlobInfoV1_t"><span class="n"><span class="pre">QnnHtpSystemContext_ContextBlobInfoV1_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contextBinaryContextBlobInfoV1</span></span></span><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2025, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

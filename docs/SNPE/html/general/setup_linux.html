@@ -1,0 +1,768 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Linux Setup &mdash; Snapdragon Neural Processing Engine SDK</title>
+  
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/custom_css.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Windows Setup" href="setup_windows.html" />
+    <link rel="prev" title="Setup" href="setup.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Qualcomm® Neural Processing SDK
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                v2.40.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="setup.html">Setup</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Linux Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#instructions-for-linux-host-ubuntu-wsl-and-other-distros"><strong>Instructions for Linux Host (Ubuntu, WSL, and other distros)</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-1-install-the-qualcomm-neural-processing-engine-aka-snpe">Part 1: Install the <strong>Qualcomm Neural Processing Engine (aka “SNPE”)</strong></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#set-up-your-environment">Set up your environment</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#part-2-install-snpe-sdk-dependencies">Part 2: Install SNPE SDK dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-3-install-model-frameworks">Part 3: Install Model Frameworks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-4-install-target-device-os-specific-toolchain-code">Part 4: Install Target Device OS-Specific Toolchain Code</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#working-with-an-android-target-device">Working with an Android Target Device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#working-with-a-linux-target-device">Working with a Linux Target Device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#oe-linux">OE Linux</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#part-5-install-dependencies-for-target-hardware-processors">Part 5: Install Dependencies for Target Hardware Processors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#cpu-central-processing-unit">CPU (Central Processing Unit)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gpu-graphics-processing-unit">GPU (Graphics Processing Unit)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dsp">DSP</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="setup_windows.html">Windows Setup</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup6.html">Tutorials and Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup1.html">Network Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup5.html">Input Data and Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup10.html">Benchmarking and Accuracy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usergroup11.html">Debug Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="revision_history.html">Revision History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appx_ref.html">References</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Qualcomm® Neural Processing SDK</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="setup.html">Setup</a> &raquo;</li>
+        
+      <li>Linux Setup</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="linux-setup">
+<h1>Linux Setup<a class="headerlink" href="#linux-setup" title="Permalink to this heading">¶</a></h1>
+<div class="section" id="instructions-for-linux-host-ubuntu-wsl-and-other-distros">
+<h2><strong>Instructions for Linux Host (Ubuntu, WSL, and other distros)</strong><a class="headerlink" href="#instructions-for-linux-host-ubuntu-wsl-and-other-distros" title="Permalink to this heading">¶</a></h2>
+<p>Follow these instructions to install the Qualcomm Neural Processing SDK <strong>(commonly referred to as SNPE)</strong> and all necessary dependencies.</p>
+<p>SNPE allows you to convert an AI model (e.g., a <code class="docutils literal notranslate"><span class="pre">.pt</span></code> model from PyTorch) into instructions that can be run on a target device’s various processing units (CPU, GPU, DSP).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This guide is for a host machine running Linux. If you’re using a Windows machine, please follow the instructions for the <a class="reference external" href="setup_windows.html">Windows setup</a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>SNPE is verified with the Ubuntu 22.04 LTS (Focal) Linux host operating system and the Windows Subsystem for Linux (WSL2) environment, version 1.1.3.0 (currently limited to Linux host runnable artifacts such as converters, model generation and run tools).</p>
+</div>
+<p>There are several parts to this guide to install SNPE and all its corresponding dependencies:</p>
+<ul class="simple">
+<li><p>Part 1: Install the SNPE SDK.</p></li>
+<li><p>Part 2: Install SNPE dependencies.</p></li>
+<li><p>Part 3: Install model frameworks to interpret your AI model files (e.g., <code class="docutils literal notranslate"><span class="pre">PyTorch</span></code>).</p></li>
+<li><p>Part 4: Install Target Device OS-Specific Toolchain Code.</p></li>
+<li><p>Part 5: Install Dependencies for Target Hardware Processors.</p></li>
+</ul>
+<p>These steps will require admin access in order to run some of the installation commands.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To learn about acronyms which are new to you, see the <a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/general_glossary.html">glossary</a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This guide contains many recommendations about specific versions of code to use that have been verified to work. Other versions of those dependencies may or may not work, so use them at your own risk.</p>
+</div>
+</div>
+<div class="section" id="part-1-install-the-qualcomm-neural-processing-engine-aka-snpe">
+<h2>Part 1: Install the <strong>Qualcomm Neural Processing Engine (aka “SNPE”)</strong><a class="headerlink" href="#part-1-install-the-qualcomm-neural-processing-engine-aka-snpe" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Go to the <a class="reference external" href="https://www.qualcomm.com/developer/software/neural-processing-sdk-for-ai">SNPE product page</a>.</p></li>
+<li><p>Click “Get Software” to download the SNPE SDK (this will install the QAIRT SDK which contains SNPE inside).</p>
+<ol class="loweralpha simple">
+<li><p>The zipped file should have a name like <code class="docutils literal notranslate"><span class="pre">v2.32.0.250228</span></code>.</p></li>
+<li><p><strong>Note:</strong> the SNPE SDK is ~ 2.5GB when unzipped.</p></li>
+</ol>
+</li>
+<li><p>Unzip the downloaded SDK into the folder where you want the SDK to live.</p></li>
+</ol>
+<div class="section" id="set-up-your-environment">
+<h3>Set up your environment<a class="headerlink" href="#set-up-your-environment" title="Permalink to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Open a terminal.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Please keep this terminal open, as it will contain environment variables you’ll need in later steps and tutorials.</p>
+</div>
+</li>
+<li><p>Navigate inside the unzipped SNPE SDK to <code class="docutils literal notranslate"><span class="pre">/qairt/&lt;SNPE_VERSION&gt;/bin</span></code>.</p>
+<ol class="loweralpha simple">
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;SNPE_VERSION&gt;</span></code> with the name of the folder directly under <code class="docutils literal notranslate"><span class="pre">qairt</span></code>.</p>
+<ul class="simple">
+<li><p>It should look almost identical to the zipped folder name (ex. <code class="docutils literal notranslate"><span class="pre">2.32.0.250228</span></code>).</p></li>
+<li><p>Example: <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/path/to/unzipped/sdk/qairt/2.32.0.250228/bin</span></code></p></li>
+</ul>
+</li>
+</ol>
+</li>
+<li><p>To set important environment variables like <code class="docutils literal notranslate"><span class="pre">QAIRT_SDK_ROOT</span></code> run:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>./envsetup.sh
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">envsetup.sh</span></code> script only updates environment variables for the current terminal session.</p>
+</div>
+</li>
+<li><p>To copy install the core Linux build tools, run:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>chmod<span class="w"> </span>+x<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QAIRT_SDK_ROOT</span><span class="si">}</span><span class="s2">/bin/check-linux-dependency.sh&quot;</span>
+sudo<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QAIRT_SDK_ROOT</span><span class="si">}</span><span class="s2">/bin/check-linux-dependency.sh&quot;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>If you see “Done!!”, then the installation has completed successfully.</p></li>
+<li><p>If you do not see that message, you may need to re-run the command after it installs key packages (like build-essential, cmake, etc.).</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As the script is running, you may have to confirm additional downloads by pressing “Enter”. The script may take several minutes to complete.</p>
+</div>
+</li>
+<li><p>Run the following command to verify that you have installed the required toolchain successfully:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QAIRT_SDK_ROOT</span><span class="si">}</span><span class="s2">/bin/envcheck&quot;</span><span class="w"> </span>-c
+</pre></div>
+</div>
+<ul>
+<li><p>This will verify that you have installed the required toolchain successfully. You should see something like this:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Checking<span class="w"> </span>Clang<span class="w"> </span>Environment
+--------------------------------------------------------------
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>Found<span class="w"> </span>clang++<span class="w"> </span>at<span class="w"> </span>/usr/bin/clang++
+--------------------------------------------------------------
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ol>
+</div>
+</div>
+<div class="section" id="part-2-install-snpe-sdk-dependencies">
+<h2>Part 2: Install SNPE SDK dependencies<a class="headerlink" href="#part-2-install-snpe-sdk-dependencies" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Check whether you have Python 3.10 installed by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">compgen</span><span class="w"> </span>-c<span class="w"> </span>python<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;^python[0-9\.]*$&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-V<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq
+</pre></div>
+</div>
+<ul>
+<li><p>You should see <code class="docutils literal notranslate"><span class="pre">python3.10</span></code> if you have it installed.</p></li>
+<li><p><strong>If you do not have Python 3.10</strong>, you can install it by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>python3.10<span class="w"> </span>python3-distutils<span class="w"> </span>libpython3.10
+</pre></div>
+</div>
+</li>
+<li><p>Verify the installation worked by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>--version
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>You should see <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">3.10</span></code> as one of the options.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Run the following to check if you have <code class="docutils literal notranslate"><span class="pre">python3.10-venv</span></code> installed:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>dpkg<span class="w"> </span>-l<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>python3.10-venv
+</pre></div>
+</div>
+</li>
+<li><p>If you do not have <code class="docutils literal notranslate"><span class="pre">python3.10-venv</span></code> installed, you can install it by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.10-venv
+</pre></div>
+</div>
+</li>
+<li><p>Create and activate a new virtual environment:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">QAIRT_SDK_ROOT</span><span class="si">}</span>/bin
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv<span class="w"> </span>--without-pip
+<span class="nb">source</span><span class="w"> </span>venv/bin/activate
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If your environment is in WSL, <code class="docutils literal notranslate"><span class="pre">&lt;PYTHON3.10_VENV_ROOT&gt;</span></code> must be under <code class="docutils literal notranslate"><span class="pre">$HOME</span></code>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>We have to use the flag <code class="docutils literal notranslate"><span class="pre">--without-pip</span></code> on Debian/Ubuntu systems to avoid a crash since venv will call <code class="docutils literal notranslate"><span class="pre">ensurepip</span></code> at the system level (which is disabled on these distros). Once we activate our venv, we can safely run <code class="docutils literal notranslate"><span class="pre">ensurepip</span></code> to create a local pip for installing packages.</p>
+</div>
+</li>
+<li><p>Install <code class="docutils literal notranslate"><span class="pre">pip3</span></code> in your virtual environment (see warning above for why):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>ensurepip<span class="w"> </span>--upgrade
+</pre></div>
+</div>
+</li>
+<li><p>Verify <code class="docutils literal notranslate"><span class="pre">pip3</span></code> is installed by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>pip3
+</pre></div>
+</div>
+<ol class="loweralpha simple">
+<li><p>You should see a path that is inside your virtual environment (e.g., <code class="docutils literal notranslate"><span class="pre">/venv/bin/pip3</span></code>)</p></li>
+</ol>
+</li>
+<li><p>Update all dependencies by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">QAIRT_SDK_ROOT</span><span class="si">}</span><span class="s2">/bin/check-python-dependency&quot;</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you run into an error with a specific version of a package, run <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">PACKAGE_NAME</span></code> to get a more up-to-date version of the package then re-run the script above.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="section" id="part-3-install-model-frameworks">
+<h2>Part 3: Install Model Frameworks<a class="headerlink" href="#part-3-install-model-frameworks" title="Permalink to this heading">¶</a></h2>
+<p>SNPE supports the following model frameworks.</p>
+<ol class="arabic">
+<li><p>Install the packages from the below table that are relevant for the AI model files you want to use.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can install a package by running <code class="docutils literal notranslate"><span class="pre">pip3</span> <span class="pre">install</span> <span class="pre">package==version</span></code>. e.g., <code class="docutils literal notranslate"><span class="pre">pip3</span> <span class="pre">install</span> <span class="pre">torch==2.4.0</span></code></p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>You do not need to install <strong>all</strong> packages here.</p>
+</div>
+</li>
+</ol>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Framework</p></th>
+<th class="head"><p><strong>Package</strong></p></th>
+<th class="head"><p><strong>Version</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PyTorch</p></td>
+<td><p><a class="reference external" href="https://pypi.org/project/torch/">torch</a></p></td>
+<td><p>2.4.0</p></td>
+<td><p>PyTorch is used for building and training deep learning models with a focus on flexibility and speed. Used with <code class="docutils literal notranslate"><span class="pre">.pt</span></code> files. Install by downloading the proper binary from <a class="reference external" href="https://pytorch.org/get-started/previous-versions/#v1130">PyTorch previous versions</a> if <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> does not work. <strong>THIS REQUIRES INSTALLING ONNX 1.17.0.</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>TensorFlow</p></td>
+<td><p><a class="reference external" href="https://pypi.org/project/tensorflow/">tensorflow</a></p></td>
+<td><p>2.10.1</p></td>
+<td><p>TensorFlow is used for building and training machine learning models, particularly deep learning models. Used with <code class="docutils literal notranslate"><span class="pre">.pb</span></code> files.
+⚠️ The envcheck script may incorrectly say this file is not installed on Ubuntu. If you would like to use <code class="docutils literal notranslate"><span class="pre">tensorflow</span> <span class="pre">1.15.1</span></code>, you must install Python 3.6.8 by rerunning the Python installation steps above with that version.</p></td>
+</tr>
+<tr class="row-even"><td><p>TFLite</p></td>
+<td><p><a class="reference external" href="https://pypi.org/project/tflite/">tflite</a></p></td>
+<td><p>2.18.0</p></td>
+<td><p>TFLite is used for running TensorFlow models on mobile and edge devices with optimized performance. Used with <code class="docutils literal notranslate"><span class="pre">.tflite</span></code> files.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ONNX</p></td>
+<td><p><a class="reference external" href="https://pypi.org/project/onnx/">onnx</a></p></td>
+<td><p>1.17.0</p></td>
+<td><p>ONNX stands for Open Neural Network Exchange. It is used for defining and exchanging deep learning models between different frameworks. Used with <code class="docutils literal notranslate"><span class="pre">.onnx</span></code> files.</p></td>
+</tr>
+<tr class="row-even"><td><p>ONNX Runtime</p></td>
+<td><p><a class="reference external" href="https://pypi.org/project/onnxruntime/">onnxruntime</a></p></td>
+<td><p>for ubuntu22.04 - 1.22.0, for ubuntu20.04 - 1.19.2</p></td>
+<td><p>ONNX stands for Open Neural Network Exchange. It is used for running ONNX models with high performance across various hardware platforms. Used with <code class="docutils literal notranslate"><span class="pre">.onnx</span></code> files.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can verify your installation by running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">&lt;model&gt;&quot;</span></code> (replacing <code class="docutils literal notranslate"><span class="pre">&lt;model&gt;</span></code> with the import you downloaded above).
+If the script executes without any errors, the package is installed correctly.</p>
+</div>
+</div>
+<div class="section" id="part-4-install-target-device-os-specific-toolchain-code">
+<h2>Part 4: Install Target Device OS-Specific Toolchain Code<a class="headerlink" href="#part-4-install-target-device-os-specific-toolchain-code" title="Permalink to this heading">¶</a></h2>
+<p>Depending on the target device’s operating system there may be additional installation requirements. These dependencies are mostly used for cross-compilation.</p>
+<p>You only need to read the section that corresponds to your target device OS. SNPE supports versions of Android, Linux, OE Linux, and Windows target devices.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For Windows target devices, you do not need to do any additional installations, you can skip to Part 5.</p>
+</div>
+<div class="section" id="working-with-an-android-target-device">
+<h3>Working with an Android Target Device<a class="headerlink" href="#working-with-an-android-target-device" title="Permalink to this heading">¶</a></h3>
+<p>For working with Android devices, you will need to install a corresponding Android NDK (Native Developer Kit). You can install the recommended version (Android NDK version <code class="docutils literal notranslate"><span class="pre">r26c</span></code>) by following these steps:</p>
+<ol class="arabic">
+<li><p>Download the Android NDK: <a class="reference external" href="https://dl.google.com/android/repository/android-ndk-r26c-linux.zip">Android NDK r26c</a></p></li>
+<li><p>Unzip the file.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If your environment is in WSL, the Android NDK must be unzipped under <code class="docutils literal notranslate"><span class="pre">$HOME</span></code> with the WSL <code class="docutils literal notranslate"><span class="pre">unzip</span></code> command.</p>
+</div>
+</li>
+<li><p>Copy the path to your unzipped Android NDK root (the folder should be named <code class="docutils literal notranslate"><span class="pre">android-ndk-r26c</span></code>).</p></li>
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;path-to-your-android-ndk-root-folder&gt;</span></code> with the path to the unzipped <code class="docutils literal notranslate"><span class="pre">android-ndk-r26c</span></code> folder, then run:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export ANDROID_NDK_ROOT=&quot;&lt;path-to-your-android-ndk-root-folder&gt;&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+</pre></div>
+</div>
+</li>
+<li><p>Add the location of the unzipped file to your PATH by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export PATH=&quot;${ANDROID_NDK_ROOT}:${PATH}&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+</pre></div>
+</div>
+</li>
+<li><p>Verify your environment variables by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QAIRT_SDK_ROOT</span><span class="si">}</span>/bin/envcheck<span class="w"> </span>-n
+</pre></div>
+</div>
+</li>
+<li><p>Install Java 8 by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>openjdk-8-jdk
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Java 8 has been verified with SNPE, other versions may not work as expected. Java is essential if you want to use SNPE with an Android application.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="section" id="working-with-a-linux-target-device">
+<h3>Working with a Linux Target Device<a class="headerlink" href="#working-with-a-linux-target-device" title="Permalink to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Verify if you have <code class="docutils literal notranslate"><span class="pre">clang++</span></code> by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">QAIRT_SDK_ROOT</span><span class="si">}</span>/bin/envcheck<span class="w"> </span>-c
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Checking<span class="w"> </span>Clang<span class="w"> </span>Environment
+--------------------------------------------------------------
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>Found<span class="w"> </span>clang++<span class="w"> </span>at<span class="w"> </span>/usr/bin/clang++
+--------------------------------------------------------------
+</pre></div>
+</div>
+</li>
+<li><p>If you don’t, you will likely need to use <code class="docutils literal notranslate"><span class="pre">clang++14</span></code> to build models for Linux target devices using SNPE (later versions may work but have not been verified).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For more information, see <a class="reference external" href="https://clang.llvm.org/cxx_status.html">C++ Support in Clang</a>.</p>
+</div>
+<ol class="loweralpha">
+<li><p>To install <code class="docutils literal notranslate"><span class="pre">clang++14</span></code>, run:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>wget<span class="w"> </span>gpg<span class="w"> </span>lsb-release
+wget<span class="w"> </span>https://apt.llvm.org/llvm.sh
+chmod<span class="w"> </span>+x<span class="w"> </span>llvm.sh
+sudo<span class="w"> </span>./llvm.sh<span class="w"> </span><span class="m">14</span>
+</pre></div>
+</div>
+</li>
+<li><p>To verify if you have <code class="docutils literal notranslate"><span class="pre">clang++14</span></code>, run:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/usr/bin/clang++<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>You should see something like:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Ubuntu<span class="w"> </span>clang<span class="w"> </span>version<span class="w"> </span><span class="m">14</span>.0.6
+Target:<span class="w"> </span>x86_64-pc-linux-gnu
+Thread<span class="w"> </span>model:<span class="w"> </span>posix
+InstalledDir:<span class="w"> </span>/usr/bin
+</pre></div>
+</div>
+</li>
+</ol>
+</li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">make</span></code> is not already installed on your system, install it by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>make
+</pre></div>
+</div>
+</li>
+</ol>
+</div>
+<div class="section" id="oe-linux">
+<h3>OE Linux<a class="headerlink" href="#oe-linux" title="Permalink to this heading">¶</a></h3>
+<p>Some Linux target devices, such as those based on <strong>Yocto Kirkstone</strong>, require cross-compilation using a GCC-based toolchain. The Qualcomm Neural Processing SDK has been verified to work with <strong>GCC 11.2</strong> for these systems.</p>
+<p>If you do not already have the required toolchain installed or available in your system <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, follow these steps to download and install the cross-compiler using Qualcomm’s eSDK:</p>
+<ol class="arabic">
+<li><p>Download the SDK package:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://artifacts.codelinaro.org/artifactory/qli-ci/flashable-binaries/qimpsdk/qcm6490/x86/qcom-6.6.28-QLI.1.1-Ver.1.1_qim-product-sdk-1.1.3.zip
+</pre></div>
+</div>
+</li>
+<li><p>Unzip the downloaded archive:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unzip<span class="w"> </span>qcom-6.6.28-QLI.1.1-Ver.1.1_qim-product-sdk-1.1.3.zip
+</pre></div>
+</div>
+</li>
+<li><p>Update permissions:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">umask</span><span class="w"> </span>a+rx
+</pre></div>
+</div>
+</li>
+<li><p>Navigate into the installation script folder:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>./target/qcm6490/sdk
+</pre></div>
+</div>
+</li>
+<li><p>Run the toolchain installer script:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sh<span class="w"> </span>qcom-wayland-x86_64-qcom-multimedia-image-armv8-2a-qcm6490-toolchain-ext-1.0.sh
+</pre></div>
+</div>
+<p>You can install the packages it asks you to install with a command like this:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>&lt;your<span class="w"> </span>packages<span class="w"> </span>separated<span class="w"> </span>by<span class="w"> </span>spaces&gt;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When it asks you where to install the toolchain, type Enter twice for default paths.</p>
+</div>
+</li>
+<li><p>When the installation is complete successfully, you should see the following text:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="k">done</span>
+SDK<span class="w"> </span>has<span class="w"> </span>been<span class="w"> </span>successfully<span class="w"> </span><span class="nb">set</span><span class="w"> </span>up<span class="w"> </span>and<span class="w"> </span>is<span class="w"> </span>ready<span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>used.
+Each<span class="w"> </span><span class="nb">time</span><span class="w"> </span>you<span class="w"> </span>wish<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>the<span class="w"> </span>SDK<span class="w"> </span><span class="k">in</span><span class="w"> </span>a<span class="w"> </span>new<span class="w"> </span>shell<span class="w"> </span>session,<span class="w"> </span>you<span class="w"> </span>need<span class="w"> </span>to<span class="w"> </span><span class="nb">source</span><span class="w"> </span>the<span class="w"> </span>environment<span class="w"> </span>setup<span class="w"> </span>script<span class="w"> </span>e.g.
+<span class="w"> </span>$<span class="w"> </span>.<span class="w"> </span>/home/usr/qcom-wayland_sdk/environment-setup-armv8-2a-qcom-linux
+</pre></div>
+</div>
+</li>
+<li><p>Copy the path to <code class="docutils literal notranslate"><span class="pre">qcom-wayland_sdk</span></code> from the installation output.</p>
+<ol class="loweralpha simple">
+<li><p>Ex. <code class="docutils literal notranslate"><span class="pre">/home/usr/qcom-wayland_sdk/</span></code></p></li>
+<li><p>Do NOT copy the last piece of the path <code class="docutils literal notranslate"><span class="pre">environment-setup-armv8-2a-qcom-linux</span></code>.</p></li>
+</ol>
+</li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">ESDK_ROOT</span></code> to the path at the bottom of your installation output (like above) by running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ESDK_ROOT</span><span class="o">=</span><span class="s2">&quot;&lt;path-to-qcom-wayland_sdk&gt;&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set your eSDK root and source the toolchain environment:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$ESDK_ROOT</span>
+<span class="nb">source</span><span class="w"> </span>environment-setup-armv8-2a-qcom-linux
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you see an error like <code class="docutils literal notranslate"><span class="pre">...environment-setup-armv8-2a-qcom-linux:</span> <span class="pre">Not</span> <span class="pre">a</span> <span class="pre">directory</span></code>, go back to <strong>Step 7</strong> and reset your ESDK_ROOT to just the path to <code class="docutils literal notranslate"><span class="pre">qcom-wayland_sdk</span></code> NOT the path to the <code class="docutils literal notranslate"><span class="pre">environment-setup...</span></code> script.</p>
+</div>
+</li>
+</ol>
+<p>This sets up the correct cross-compilation environment to build and deploy models for Yocto-based Linux targets.</p>
+</div>
+</div>
+<div class="section" id="part-5-install-dependencies-for-target-hardware-processors">
+<h2>Part 5: Install Dependencies for Target Hardware Processors<a class="headerlink" href="#part-5-install-dependencies-for-target-hardware-processors" title="Permalink to this heading">¶</a></h2>
+<p>Some of the target processors (CPU, GPU, or DSP) require additional dependencies to build models.</p>
+<div class="section" id="cpu-central-processing-unit">
+<h3>CPU (Central Processing Unit)<a class="headerlink" href="#cpu-central-processing-unit" title="Permalink to this heading">¶</a></h3>
+<p>The x86_64 targets are built using <code class="docutils literal notranslate"><span class="pre">clang-14</span></code>. If you’re using this kind of target, please install <code class="docutils literal notranslate"><span class="pre">clang++14</span></code>.</p>
+<ol class="arabic simple">
+<li><p>To install <code class="docutils literal notranslate"><span class="pre">clang++14</span></code>, follow the <strong>“Working with a Linux Device”</strong> steps above.</p></li>
+<li><p>ARM CPU targets are built using the Android NDK (see the Working with an Android Target Device section above).</p></li>
+</ol>
+</div>
+<div class="section" id="gpu-graphics-processing-unit">
+<h3>GPU (Graphics Processing Unit)<a class="headerlink" href="#gpu-graphics-processing-unit" title="Permalink to this heading">¶</a></h3>
+<p>The GPU backend kernels are written based on OpenCL. The GPU operations must be implemented based on OpenCL headers with a minimum version of OpenCL 1.2.</p>
+</div>
+<div class="section" id="dsp">
+<h3>DSP<a class="headerlink" href="#dsp" title="Permalink to this heading">¶</a></h3>
+<p>Compiling for DSP hardware requires the use of the Qualcomm Hexagon SDK and Hexagon SDK Tools which you can install by following these steps:</p>
+<ol class="arabic">
+<li><p>If you do not already have Qualcomm Package Manager 3 (QPM3) installed, install it by following the steps below:</p>
+<ol class="loweralpha simple">
+<li><p><a class="reference external" href="https://myaccount.qualcomm.com/login?TYPE=33554433&amp;REALMOID=06-0006f786-a2f4-1c10-ad60-90840a310000&amp;GUID=&amp;SMAUTHREASON=0&amp;METHOD=GET&amp;SMAGENTNAME=-SM-3povwZYzFq7kK5igjUBYgAdpxIaTZVkPnsewLqmuJzlQ75llbe6K2%2fAof8H6S9Ca&amp;TARGET=-SM-HTTPS%3a%2f%2fopenid%2equalcomm%2ecom%2faffwebservices%2fredirectjsp%2fredirect_openid%2ejsp%3fresponse_type%3dcode%26client_id%3d000abfc2--73ce--1d40--90c3--90840a310000%26redirect_uri%3dhttps%3a%2f%2fmyid%2equalcomm%2ecom%2fapi%2floggedIn%26scope%3dopenid%2bprofile%26state%3daHR0cHM6Ly9teWFjY291bnQucXVhbGNvbW0uY29tL3Byb2ZpbGU%3d%26SMPORTALURL%3dhttps-%3A-%2F-%2Fopenid%2equalcomm%2ecom-%2Faffwebservices-%2FCASSO-%2Foidc-%2Fauthorize">Create an account or sign in with your Qualcomm ID</a></p></li>
+<li><p>Go to the <a class="reference external" href="https://qpm.qualcomm.com/#/main/tools/details/QPM3">Qualcomm Package Manager 3</a> download page. You must be signed in.</p></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>You may have to click the link again after logging in to have it load properly. If you just created an account, this may take up to 10 minutes to fully register your new account.</p>
+</div>
+<ol class="loweralpha" start="3">
+<li><p>Download the Linux version of Qualcomm Package Manager 3 (QPM3).</p>
+<ol class="lowerroman simple">
+<li><p>The downloaded file will have a name similar to: <code class="docutils literal notranslate"><span class="pre">QualcommPackageManager3.3.0.121.7.Linux-x86.deb</span></code>.</p></li>
+</ol>
+</li>
+<li><p>Install the <code class="docutils literal notranslate"><span class="pre">.deb</span></code> (replacing the path with the path to the downloaded QPM3 file):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>./&lt;path-to-your-downloaded-.deb&gt;
+</pre></div>
+</div>
+</li>
+</ol>
+</li>
+<li><p>Start the Qualcomm Package Manager 3 App (from the activities section).</p></li>
+<li><p>Log in with your Qualcomm ID within the QPM 3 app when prompted.</p></li>
+<li><p>Once logged in to QPM3, click on “Tools.”</p></li>
+<li><p>Look up which “Hexagon Architecture” your chip supports in the <a class="reference external" href="https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/QNN_general_overview.html#tbl-supported-snapdragon-devices">supported Snapdragon devices table</a> (it should look like “V00”).</p></li>
+<li><p>Use the Hexagon Architecture you just looked up to determine which version of the “Hexagon SDK” you need from this table:</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Hexagon Architecture</strong></p></th>
+<th class="head"><p><strong>Hexagon SDK Version</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>V75</p></td>
+<td><p>5.4.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>V73</p></td>
+<td><p>5.4.0</p></td>
+</tr>
+<tr class="row-even"><td><p>V69</p></td>
+<td><p>4.3.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>v68</p></td>
+<td><p>4.2.0</p></td>
+</tr>
+<tr class="row-even"><td><p>v66</p></td>
+<td><p>4.1.0</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p>Search for “Hexagon SDK” in QPM3.</p></li>
+<li><p>Download the proper version for your target device based on the table above.</p>
+<ol class="loweralpha simple">
+<li><p>You will have to accept terms and conditions to use the downloaded files.</p></li>
+<li><p>You will likely want to leave the files in the default location.</p></li>
+<li><p>The download should pre-select which add-ons are relevant. You may download the “Full NDK” as an alternative to the “Minimal NDK” depending on your use case.</p></li>
+</ol>
+</li>
+<li><p>Write down the path to the Hexagon SDK, you will need it later.</p></li>
+<li><p>In QPM3, go back to the search bar and search for “Hexagon Toolchain”.</p></li>
+<li><p>Based on your Hexagon Architecture, choose the corresponding version of the Hexagon Toolchain to click into:</p></li>
+</ol>
+<blockquote>
+<div><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Hexagon SDK tools version 8.7.03/8.6.02/8.5.03/8.4.09/8.4.06 is <strong>not</strong> currently pre-packaged into Hexagon SDK version 5.4.0/4.3.0/4.2.0/4.1.0 respectively.
+It needs to be downloaded separately and placed at the location <code class="docutils literal notranslate"><span class="pre">$HEXAGON_SDK_ROOT/tools/HEXAGON_Tools/</span></code>.</p>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="12">
+<li><p>Download the corresponding version of the “Hexagon Toolchain”.</p></li>
+<li><p>Ensure you have installed <code class="docutils literal notranslate"><span class="pre">clang++</span></code> so you can compile code for DSP hardware (see the <strong>“Working with a Linux Target”</strong> section above).</p></li>
+<li><p>Follow the rest of the instructions at <code class="docutils literal notranslate"><span class="pre">$HEXAGON_SDK_ROOT/docs/readme.html</span></code> (where <code class="docutils literal notranslate"><span class="pre">$HEXAGON_SDK_ROOT</span></code> is the location of the Hexagon SDK installation) to complete the installation.</p></li>
+</ol>
+</div>
+</div>
+<div class="section" id="next-steps">
+<h2>Next Steps<a class="headerlink" href="#next-steps" title="Permalink to this heading">¶</a></h2>
+<p>Now that you’ve finished setting up SNPE and its dependencies, you can start using SNPE. Follow the <a class="reference external" href="building_and_executing_tutorial.html">“Building and Executing a Model” Tutorial</a> to learn how to transform your AI models, build them for your target device, and use them to generate inferences on the information processing cores you choose. Use SNPE to allow your AI models to execute on your specific target device’s cores.</p>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="setup_windows.html" class="btn btn-neutral float-right" title="Windows Setup" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="setup.html" class="btn btn-neutral float-left" title="Setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2023, Qualcomm Technologies, Inc..
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>
