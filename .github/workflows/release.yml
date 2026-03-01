@@ -1,0 +1,44 @@
+name: Release Patched SDK
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Package SDK (Zip)
+        run: |
+          zip -r qualcomm-ai-stack-patched-${{ github.ref_name }}.zip . -x "*.git*" "*.github*"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: qualcomm-ai-stack-patched-${{ github.ref_name }}.zip
+          name: Release ${{ github.ref_name }} (Patched)
+          body: |
+            ## Qualcomm AI Stack SDK - Patched Version ${{ github.ref_name }}
+
+            This release contains critical memory corruption fixes for the Qualcomm AI Stack model converter tools.
+
+            ### Key Patches Included:
+            - **Python-based Shape Re-inference**: Robust topological pass to fix C++ memory corruption.
+            - **Memory Corruption Prevention**: Python-side caching of critical tensor metadata.
+            - **Op-Specific Robustness**: Fixed Conv2D, MatMul, and BatchNorm transformations.
+            - **Stability Fixes**: Removed unstable C++ calls in the graph optimization layer.
+
+            ### Support the Developer
+            If these fixes helped your project, consider making a donation:
+            [Donate via PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=drifterself01@gmail.com&currency_code=USD&source=url)
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
