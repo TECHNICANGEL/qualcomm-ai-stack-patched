@@ -34,3 +34,11 @@ Refer to `bin/envsetup.ps1` (Windows) or `bin/envsetup.sh` (Linux) to set up you
 Individual READMEs for QNN and Genie are available in the root directory:
 - `QNN_README.txt`
 - `GENIE_README.txt`
+
+## Support the Project
+
+If these patches saved you hours of debugging or prevented a system crash, consider supporting the continued maintenance of this repository.
+
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=drifterself01@gmail.com&currency_code=USD&source=url)
+
+**PayPal Account:** `drifterself01@gmail.com`
